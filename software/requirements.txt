@@ -1,0 +1,9 @@
+numpy>=1.24.0
+pyserial>=3.5
+
+# Optional Raspberry Pi 5 IMU dependencies (uncomment on Pi 5):
+# adafruit-blinka>=8.20.0
+# adafruit-circuitpython-bno08x>=1.2.4
+
+# Optional gamepad support:
+# pygame>=2.5.0

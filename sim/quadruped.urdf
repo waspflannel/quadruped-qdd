@@ -1,0 +1,578 @@
+<?xml version="1.0"?>
+<!--
+  Lean DIY QDD 12-DOF Quadruped URDF
+  ==================================
+  Coordinate convention: Right-handed, X-forward, Y-left, Z-up.
+  Exact shared dimensions:
+    - Standing footprint:    580 mm (L) x 300 mm (W) x 380 mm (H)
+    - Hip-to-hip spacing:    400 mm longitudinal (x = +/-0.200 m) x 180 mm lateral (y = +/-0.090 m)
+    - Lateral hip offset:    60 mm (foot stance plane at y = +/-0.150 m -> 300 mm stance width)
+    - Leg links:             210 mm upper thigh x 210 mm lower shin + R=22 mm spherical TPU feet
+    - Chassis:               Two 16 mm OD x 460 mm CF tubes (130 mm apart, y = +/-0.065 m, z = +0.056 m)
+                             + 4 corner QDD hip mounts + central 24V battery / Pi 5 / Teensy 4.1 tray
+    - 12x QDD actuators:     ~D84 mm x 42 mm matte dark housing + burnt-orange anodized rings + rear FOC PCB
+  Total mass: ~7.8 kg
+-->
+<robot name="quadruped_qdd">
+
+  <!-- ===================== MATERIALS ===================== -->
+  <material name="carbon_fiber">
+    <color rgba="0.12 0.12 0.13 1.0"/>
+  </material>
+  <material name="qdd_housing">
+    <color rgba="0.15 0.16 0.18 1.0"/>
+  </material>
+  <material name="burnt_orange">
+    <color rgba="0.85 0.33 0.11 1.0"/>
+  </material>
+  <material name="petg_cf">
+    <color rgba="0.20 0.21 0.23 1.0"/>
+  </material>
+  <material name="pcb_green">
+    <color rgba="0.08 0.36 0.18 1.0"/>
+  </material>
+  <material name="battery_wrap">
+    <color rgba="0.10 0.14 0.24 1.0"/>
+  </material>
+  <material name="tpu_foot">
+    <color rgba="0.08 0.08 0.09 1.0"/>
+  </material>
+
+  <!-- ===================== BASE CHASSIS ===================== -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.0 0.0 0.015" rpy="0 0 0"/>
+      <mass value="3.40"/>
+      <inertia ixx="0.0185" ixy="0.0" ixz="0.0" iyy="0.0620" iyz="0.0" izz="0.0720"/>
+    </inertial>
+
+    <!-- Left 16 mm OD x 460 mm Carbon-Fiber Longitudinal Tube -->
+    <visual name="cf_tube_left">
+      <origin xyz="0.0 0.065 0.056" rpy="0 1.5707963 0"/>
+      <geometry><cylinder radius="0.008" length="0.460"/></geometry>
+      <material name="carbon_fiber"/>
+    </visual>
+    <collision name="cf_tube_left_col">
+      <origin xyz="0.0 0.065 0.056" rpy="0 1.5707963 0"/>
+      <geometry><cylinder radius="0.008" length="0.460"/></geometry>
+    </collision>
+
+    <!-- Right 16 mm OD x 460 mm Carbon-Fiber Longitudinal Tube -->
+    <visual name="cf_tube_right">
+      <origin xyz="0.0 -0.065 0.056" rpy="0 1.5707963 0"/>
+      <geometry><cylinder radius="0.008" length="0.460"/></geometry>
+      <material name="carbon_fiber"/>
+    </visual>
+    <collision name="cf_tube_right_col">
+      <origin xyz="0.0 -0.065 0.056" rpy="0 1.5707963 0"/>
+      <geometry><cylinder radius="0.008" length="0.460"/></geometry>
+    </collision>
+
+    <!-- Central Electronics Tray -->
+    <visual name="electronics_tray">
+      <origin xyz="0.0 0.0 0.048" rpy="0 0 0"/>
+      <geometry><box size="0.220 0.118 0.006"/></geometry>
+      <material name="petg_cf"/>
+    </visual>
+    <collision name="chassis_core_col">
+      <origin xyz="0.0 0.0 0.025" rpy="0 0 0"/>
+      <geometry><box size="0.340 0.150 0.080"/></geometry>
+    </collision>
+
+    <!-- 24V (6S) LiPo Battery Pack (slung low for low CG) -->
+    <visual name="battery_24v">
+      <origin xyz="0.0 0.0 -0.006" rpy="0 0 0"/>
+      <geometry><box size="0.145 0.052 0.048"/></geometry>
+      <material name="battery_wrap"/>
+    </visual>
+
+    <!-- Raspberry Pi 5 (85 x 56 mm) -->
+    <visual name="raspberry_pi_5">
+      <origin xyz="0.042 0.0 0.059" rpy="0 0 0"/>
+      <geometry><box size="0.085 0.056 0.016"/></geometry>
+      <material name="pcb_green"/>
+    </visual>
+
+    <!-- Teensy 4.1 (61 x 18 mm) -->
+    <visual name="teensy_41">
+      <origin xyz="-0.050 0.018 0.055" rpy="0 0 0"/>
+      <geometry><box size="0.061 0.018 0.008"/></geometry>
+      <material name="pcb_green"/>
+    </visual>
+
+    <!-- 4x Corner HAA QDD Actuators (mounted on chassis at x=+/-0.132, y=+/-0.090, z=0) -->
+    <visual name="fl_haa_motor">
+      <origin xyz="0.132 0.090 0.0" rpy="0 1.5707963 0"/>
+      <geometry><cylinder radius="0.042" length="0.042"/></geometry>
+      <material name="qdd_housing"/>
+    </visual>
+    <visual name="fl_haa_ring">
+      <origin xyz="0.150 0.090 0.0" rpy="0 1.5707963 0"/>
+      <geometry><cylinder radius="0.043" length="0.005"/></geometry>
+      <material name="burnt_orange"/>
+    </visual>
+    <visual name="fr_haa_motor">
+      <origin xyz="0.132 -0.090 0.0" rpy="0 1.5707963 0"/>
+      <geometry><cylinder radius="0.042" length="0.042"/></geometry>
+      <material name="qdd_housing"/>
+    </visual>
+    <visual name="fr_haa_ring">
+      <origin xyz="0.150 -0.090 0.0" rpy="0 1.5707963 0"/>
+      <geometry><cylinder radius="0.043" length="0.005"/></geometry>
+      <material name="burnt_orange"/>
+    </visual>
+    <visual name="rl_haa_motor">
+      <origin xyz="-0.132 0.090 0.0" rpy="0 1.5707963 0"/>
+      <geometry><cylinder radius="0.042" length="0.042"/></geometry>
+      <material name="qdd_housing"/>
+    </visual>
+    <visual name="rl_haa_ring">
+      <origin xyz="-0.150 0.090 0.0" rpy="0 1.5707963 0"/>
+      <geometry><cylinder radius="0.043" length="0.005"/></geometry>
+      <material name="burnt_orange"/>
+    </visual>
+    <visual name="rr_haa_motor">
+      <origin xyz="-0.132 -0.090 0.0" rpy="0 1.5707963 0"/>
+      <geometry><cylinder radius="0.042" length="0.042"/></geometry>
+      <material name="qdd_housing"/>
+    </visual>
+    <visual name="rr_haa_ring">
+      <origin xyz="-0.150 -0.090 0.0" rpy="0 1.5707963 0"/>
+      <geometry><cylinder radius="0.043" length="0.005"/></geometry>
+      <material name="burnt_orange"/>
+    </visual>
+  </link>
+
+  <!-- ===================== FRONT-LEFT LEG (FL: sx=+1, sy=+1) ===================== -->
+  <joint name="fl_haa_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="fl_hip_link"/>
+    <origin xyz="0.200 0.090 0.0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.65" upper="0.65" effort="18.0" velocity="22.0"/>
+    <dynamics damping="0.15" friction="0.05"/>
+  </joint>
+
+  <link name="fl_hip_link">
+    <inertial>
+      <origin xyz="0.0 0.024 0.0" rpy="0 0 0"/>
+      <mass value="0.34"/>
+      <inertia ixx="0.00035" ixy="0.0" ixz="0.0" iyy="0.00048" iyz="0.0" izz="0.00035"/>
+    </inertial>
+    <visual name="fl_hip_bracket">
+      <origin xyz="-0.024 0.012 0.0" rpy="0 0 0"/>
+      <geometry><box size="0.052 0.044 0.036"/></geometry>
+      <material name="petg_cf"/>
+    </visual>
+    <visual name="fl_hfe_motor">
+      <origin xyz="0.0 0.024 0.0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.042" length="0.042"/></geometry>
+      <material name="qdd_housing"/>
+    </visual>
+    <visual name="fl_hfe_ring">
+      <origin xyz="0.0 0.042 0.0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.043" length="0.005"/></geometry>
+      <material name="burnt_orange"/>
+    </visual>
+    <collision name="fl_hfe_col">
+      <origin xyz="0.0 0.024 0.0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.042" length="0.042"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="fl_hfe_joint" type="revolute">
+    <parent link="fl_hip_link"/>
+    <child link="fl_thigh_link"/>
+    <origin xyz="0.0 0.060 0.0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.20" upper="2.40" effort="18.0" velocity="22.0"/>
+    <dynamics damping="0.15" friction="0.05"/>
+  </joint>
+
+  <link name="fl_thigh_link">
+    <inertial>
+      <origin xyz="0.0 0.0 -0.095" rpy="0 0 0"/>
+      <mass value="0.48"/>
+      <inertia ixx="0.0024" ixy="0.0" ixz="0.0" iyy="0.0025" iyz="0.0" izz="0.00045"/>
+    </inertial>
+    <visual name="fl_thigh_beam">
+      <origin xyz="0.0 -0.005 -0.105" rpy="0 0 0"/>
+      <geometry><box size="0.032 0.016 0.210"/></geometry>
+      <material name="petg_cf"/>
+    </visual>
+    <visual name="fl_kfe_motor">
+      <origin xyz="0.0 0.006 -0.092" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.042" length="0.042"/></geometry>
+      <material name="qdd_housing"/>
+    </visual>
+    <visual name="fl_kfe_ring">
+      <origin xyz="0.0 0.024 -0.092" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.043" length="0.005"/></geometry>
+      <material name="burnt_orange"/>
+    </visual>
+    <collision name="fl_thigh_col">
+      <origin xyz="0.0 0.0 -0.105" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.022" length="0.200"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="fl_kfe_joint" type="revolute">
+    <parent link="fl_thigh_link"/>
+    <child link="fl_shin_link"/>
+    <origin xyz="0.0 0.0 -0.210" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.65" upper="-0.35" effort="18.0" velocity="22.0"/>
+    <dynamics damping="0.12" friction="0.04"/>
+  </joint>
+
+  <link name="fl_shin_link">
+    <inertial>
+      <origin xyz="0.0 0.0 -0.105" rpy="0 0 0"/>
+      <mass value="0.18"/>
+      <inertia ixx="0.00075" ixy="0.0" ixz="0.0" iyy="0.00075" iyz="0.0" izz="0.00008"/>
+    </inertial>
+    <visual name="fl_shin_beam">
+      <origin xyz="0.0 0.0 -0.105" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.011" length="0.210"/></geometry>
+      <material name="carbon_fiber"/>
+    </visual>
+    <visual name="fl_foot_sphere">
+      <origin xyz="0.0 0.0 -0.210" rpy="0 0 0"/>
+      <geometry><sphere radius="0.022"/></geometry>
+      <material name="tpu_foot"/>
+    </visual>
+    <collision name="fl_shin_col">
+      <origin xyz="0.0 0.0 -0.105" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.012" length="0.190"/></geometry>
+    </collision>
+    <collision name="fl_foot_col">
+      <origin xyz="0.0 0.0 -0.210" rpy="0 0 0"/>
+      <geometry><sphere radius="0.022"/></geometry>
+    </collision>
+  </link>
+
+  <!-- ===================== FRONT-RIGHT LEG (FR: sx=+1, sy=-1) ===================== -->
+  <joint name="fr_haa_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="fr_hip_link"/>
+    <origin xyz="0.200 -0.090 0.0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.65" upper="0.65" effort="18.0" velocity="22.0"/>
+    <dynamics damping="0.15" friction="0.05"/>
+  </joint>
+
+  <link name="fr_hip_link">
+    <inertial>
+      <origin xyz="0.0 -0.024 0.0" rpy="0 0 0"/>
+      <mass value="0.34"/>
+      <inertia ixx="0.00035" ixy="0.0" ixz="0.0" iyy="0.00048" iyz="0.0" izz="0.00035"/>
+    </inertial>
+    <visual name="fr_hip_bracket">
+      <origin xyz="-0.024 -0.012 0.0" rpy="0 0 0"/>
+      <geometry><box size="0.052 0.044 0.036"/></geometry>
+      <material name="petg_cf"/>
+    </visual>
+    <visual name="fr_hfe_motor">
+      <origin xyz="0.0 -0.024 0.0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.042" length="0.042"/></geometry>
+      <material name="qdd_housing"/>
+    </visual>
+    <visual name="fr_hfe_ring">
+      <origin xyz="0.0 -0.042 0.0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.043" length="0.005"/></geometry>
+      <material name="burnt_orange"/>
+    </visual>
+    <collision name="fr_hfe_col">
+      <origin xyz="0.0 -0.024 0.0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.042" length="0.042"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="fr_hfe_joint" type="revolute">
+    <parent link="fr_hip_link"/>
+    <child link="fr_thigh_link"/>
+    <origin xyz="0.0 -0.060 0.0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.20" upper="2.40" effort="18.0" velocity="22.0"/>
+    <dynamics damping="0.15" friction="0.05"/>
+  </joint>
+
+  <link name="fr_thigh_link">
+    <inertial>
+      <origin xyz="0.0 0.0 -0.095" rpy="0 0 0"/>
+      <mass value="0.48"/>
+      <inertia ixx="0.0024" ixy="0.0" ixz="0.0" iyy="0.0025" iyz="0.0" izz="0.00045"/>
+    </inertial>
+    <visual name="fr_thigh_beam">
+      <origin xyz="0.0 0.005 -0.105" rpy="0 0 0"/>
+      <geometry><box size="0.032 0.016 0.210"/></geometry>
+      <material name="petg_cf"/>
+    </visual>
+    <visual name="fr_kfe_motor">
+      <origin xyz="0.0 -0.006 -0.092" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.042" length="0.042"/></geometry>
+      <material name="qdd_housing"/>
+    </visual>
+    <visual name="fr_kfe_ring">
+      <origin xyz="0.0 -0.024 -0.092" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.043" length="0.005"/></geometry>
+      <material name="burnt_orange"/>
+    </visual>
+    <collision name="fr_thigh_col">
+      <origin xyz="0.0 0.0 -0.105" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.022" length="0.200"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="fr_kfe_joint" type="revolute">
+    <parent link="fr_thigh_link"/>
+    <child link="fr_shin_link"/>
+    <origin xyz="0.0 0.0 -0.210" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.65" upper="-0.35" effort="18.0" velocity="22.0"/>
+    <dynamics damping="0.12" friction="0.04"/>
+  </joint>
+
+  <link name="fr_shin_link">
+    <inertial>
+      <origin xyz="0.0 0.0 -0.105" rpy="0 0 0"/>
+      <mass value="0.18"/>
+      <inertia ixx="0.00075" ixy="0.0" ixz="0.0" iyy="0.00075" iyz="0.0" izz="0.00008"/>
+    </inertial>
+    <visual name="fr_shin_beam">
+      <origin xyz="0.0 0.0 -0.105" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.011" length="0.210"/></geometry>
+      <material name="carbon_fiber"/>
+    </visual>
+    <visual name="fr_foot_sphere">
+      <origin xyz="0.0 0.0 -0.210" rpy="0 0 0"/>
+      <geometry><sphere radius="0.022"/></geometry>
+      <material name="tpu_foot"/>
+    </visual>
+    <collision name="fr_shin_col">
+      <origin xyz="0.0 0.0 -0.105" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.012" length="0.190"/></geometry>
+    </collision>
+    <collision name="fr_foot_col">
+      <origin xyz="0.0 0.0 -0.210" rpy="0 0 0"/>
+      <geometry><sphere radius="0.022"/></geometry>
+    </collision>
+  </link>
+
+  <!-- ===================== REAR-LEFT LEG (RL: sx=-1, sy=+1) ===================== -->
+  <joint name="rl_haa_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="rl_hip_link"/>
+    <origin xyz="-0.200 0.090 0.0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.65" upper="0.65" effort="18.0" velocity="22.0"/>
+    <dynamics damping="0.15" friction="0.05"/>
+  </joint>
+
+  <link name="rl_hip_link">
+    <inertial>
+      <origin xyz="0.0 0.024 0.0" rpy="0 0 0"/>
+      <mass value="0.34"/>
+      <inertia ixx="0.00035" ixy="0.0" ixz="0.0" iyy="0.00048" iyz="0.0" izz="0.00035"/>
+    </inertial>
+    <visual name="rl_hip_bracket">
+      <origin xyz="0.024 0.012 0.0" rpy="0 0 0"/>
+      <geometry><box size="0.052 0.044 0.036"/></geometry>
+      <material name="petg_cf"/>
+    </visual>
+    <visual name="rl_hfe_motor">
+      <origin xyz="0.0 0.024 0.0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.042" length="0.042"/></geometry>
+      <material name="qdd_housing"/>
+    </visual>
+    <visual name="rl_hfe_ring">
+      <origin xyz="0.0 0.042 0.0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.043" length="0.005"/></geometry>
+      <material name="burnt_orange"/>
+    </visual>
+    <collision name="rl_hfe_col">
+      <origin xyz="0.0 0.024 0.0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.042" length="0.042"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="rl_hfe_joint" type="revolute">
+    <parent link="rl_hip_link"/>
+    <child link="rl_thigh_link"/>
+    <origin xyz="0.0 0.060 0.0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.20" upper="2.40" effort="18.0" velocity="22.0"/>
+    <dynamics damping="0.15" friction="0.05"/>
+  </joint>
+
+  <link name="rl_thigh_link">
+    <inertial>
+      <origin xyz="0.0 0.0 -0.095" rpy="0 0 0"/>
+      <mass value="0.48"/>
+      <inertia ixx="0.0024" ixy="0.0" ixz="0.0" iyy="0.0025" iyz="0.0" izz="0.00045"/>
+    </inertial>
+    <visual name="rl_thigh_beam">
+      <origin xyz="0.0 -0.005 -0.105" rpy="0 0 0"/>
+      <geometry><box size="0.032 0.016 0.210"/></geometry>
+      <material name="petg_cf"/>
+    </visual>
+    <visual name="rl_kfe_motor">
+      <origin xyz="0.0 0.006 -0.092" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.042" length="0.042"/></geometry>
+      <material name="qdd_housing"/>
+    </visual>
+    <visual name="rl_kfe_ring">
+      <origin xyz="0.0 0.024 -0.092" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.043" length="0.005"/></geometry>
+      <material name="burnt_orange"/>
+    </visual>
+    <collision name="rl_thigh_col">
+      <origin xyz="0.0 0.0 -0.105" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.022" length="0.200"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="rl_kfe_joint" type="revolute">
+    <parent link="rl_thigh_link"/>
+    <child link="rl_shin_link"/>
+    <origin xyz="0.0 0.0 -0.210" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.65" upper="-0.35" effort="18.0" velocity="22.0"/>
+    <dynamics damping="0.12" friction="0.04"/>
+  </joint>
+
+  <link name="rl_shin_link">
+    <inertial>
+      <origin xyz="0.0 0.0 -0.105" rpy="0 0 0"/>
+      <mass value="0.18"/>
+      <inertia ixx="0.00075" ixy="0.0" ixz="0.0" iyy="0.00075" iyz="0.0" izz="0.00008"/>
+    </inertial>
+    <visual name="rl_shin_beam">
+      <origin xyz="0.0 0.0 -0.105" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.011" length="0.210"/></geometry>
+      <material name="carbon_fiber"/>
+    </visual>
+    <visual name="rl_foot_sphere">
+      <origin xyz="0.0 0.0 -0.210" rpy="0 0 0"/>
+      <geometry><sphere radius="0.022"/></geometry>
+      <material name="tpu_foot"/>
+    </visual>
+    <collision name="rl_shin_col">
+      <origin xyz="0.0 0.0 -0.105" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.012" length="0.190"/></geometry>
+    </collision>
+    <collision name="rl_foot_col">
+      <origin xyz="0.0 0.0 -0.210" rpy="0 0 0"/>
+      <geometry><sphere radius="0.022"/></geometry>
+    </collision>
+  </link>
+
+  <!-- ===================== REAR-RIGHT LEG (RR: sx=-1, sy=-1) ===================== -->
+  <joint name="rr_haa_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="rr_hip_link"/>
+    <origin xyz="-0.200 -0.090 0.0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.65" upper="0.65" effort="18.0" velocity="22.0"/>
+    <dynamics damping="0.15" friction="0.05"/>
+  </joint>
+
+  <link name="rr_hip_link">
+    <inertial>
+      <origin xyz="0.0 -0.024 0.0" rpy="0 0 0"/>
+      <mass value="0.34"/>
+      <inertia ixx="0.00035" ixy="0.0" ixz="0.0" iyy="0.00048" iyz="0.0" izz="0.00035"/>
+    </inertial>
+    <visual name="rr_hip_bracket">
+      <origin xyz="0.024 -0.012 0.0" rpy="0 0 0"/>
+      <geometry><box size="0.052 0.044 0.036"/></geometry>
+      <material name="petg_cf"/>
+    </visual>
+    <visual name="rr_hfe_motor">
+      <origin xyz="0.0 -0.024 0.0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.042" length="0.042"/></geometry>
+      <material name="qdd_housing"/>
+    </visual>
+    <visual name="rr_hfe_ring">
+      <origin xyz="0.0 -0.042 0.0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.043" length="0.005"/></geometry>
+      <material name="burnt_orange"/>
+    </visual>
+    <collision name="rr_hfe_col">
+      <origin xyz="0.0 -0.024 0.0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.042" length="0.042"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="rr_hfe_joint" type="revolute">
+    <parent link="rr_hip_link"/>
+    <child link="rr_thigh_link"/>
+    <origin xyz="0.0 -0.060 0.0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.20" upper="2.40" effort="18.0" velocity="22.0"/>
+    <dynamics damping="0.15" friction="0.05"/>
+  </joint>
+
+  <link name="rr_thigh_link">
+    <inertial>
+      <origin xyz="0.0 0.0 -0.095" rpy="0 0 0"/>
+      <mass value="0.48"/>
+      <inertia ixx="0.0024" ixy="0.0" ixz="0.0" iyy="0.0025" iyz="0.0" izz="0.00045"/>
+    </inertial>
+    <visual name="rr_thigh_beam">
+      <origin xyz="0.0 0.005 -0.105" rpy="0 0 0"/>
+      <geometry><box size="0.032 0.016 0.210"/></geometry>
+      <material name="petg_cf"/>
+    </visual>
+    <visual name="rr_kfe_motor">
+      <origin xyz="0.0 -0.006 -0.092" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.042" length="0.042"/></geometry>
+      <material name="qdd_housing"/>
+    </visual>
+    <visual name="rr_kfe_ring">
+      <origin xyz="0.0 -0.024 -0.092" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.043" length="0.005"/></geometry>
+      <material name="burnt_orange"/>
+    </visual>
+    <collision name="rr_thigh_col">
+      <origin xyz="0.0 0.0 -0.105" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.022" length="0.200"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="rr_kfe_joint" type="revolute">
+    <parent link="rr_thigh_link"/>
+    <child link="rr_shin_link"/>
+    <origin xyz="0.0 0.0 -0.210" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.65" upper="-0.35" effort="18.0" velocity="22.0"/>
+    <dynamics damping="0.12" friction="0.04"/>
+  </joint>
+
+  <link name="rr_shin_link">
+    <inertial>
+      <origin xyz="0.0 0.0 -0.105" rpy="0 0 0"/>
+      <mass value="0.18"/>
+      <inertia ixx="0.00075" ixy="0.0" ixz="0.0" iyy="0.00075" iyz="0.0" izz="0.00008"/>
+    </inertial>
+    <visual name="rr_shin_beam">
+      <origin xyz="0.0 0.0 -0.105" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.011" length="0.210"/></geometry>
+      <material name="carbon_fiber"/>
+    </visual>
+    <visual name="rr_foot_sphere">
+      <origin xyz="0.0 0.0 -0.210" rpy="0 0 0"/>
+      <geometry><sphere radius="0.022"/></geometry>
+      <material name="tpu_foot"/>
+    </visual>
+    <collision name="rr_shin_col">
+      <origin xyz="0.0 0.0 -0.105" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.012" length="0.190"/></geometry>
+    </collision>
+    <collision name="rr_foot_col">
+      <origin xyz="0.0 0.0 -0.210" rpy="0 0 0"/>
+      <geometry><sphere radius="0.022"/></geometry>
+    </collision>
+  </link>
+
+</robot>

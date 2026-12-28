@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quadruped-qdd"
+version = "0.1.0"
+description = "Raspberry Pi 5 control stack for the Lean DIY QDD 12-DOF Quadruped Robot"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24.0",
+    "pyserial>=3.5",
+]
+
+[project.optional-dependencies]
+pi = [
+    "adafruit-circuitpython-bno08x>=1.2.4",
+    "adafruit-blinka>=8.20.0",
+]
+gamepad = [
+    "pygame>=2.5.0",
+]
+
+[project.scripts]
+quadruped-teleop = "quadruped.teleop:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["quadruped*"]
