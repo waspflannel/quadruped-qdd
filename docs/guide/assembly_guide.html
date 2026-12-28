@@ -1,0 +1,2561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Quadruped QDD — 12-DOF Lean DIY Assembly Manual</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 210mm;
+      background: #ffffff;
+      color: #14181F;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.92em;
+      background: #EDF1F5;
+      padding: 0.3mm 1.1mm;
+      border-radius: 1mm;
+      color: #0F172A;
+    }
+
+    /* EXACT A4 PAGE FRAME */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 11mm 12mm 12mm 12mm;
+      background: #ffffff;
+      position: relative;
+      page-break-after: always;
+      break-after: page;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+
+    /* HEADER & FOOTER */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #14181F;
+      padding-bottom: 2.2mm;
+      margin-bottom: 3.2mm;
+      flex-shrink: 0;
+    }
+    .ph-left { display: flex; align-items: center; gap: 2.8mm; }
+    .ph-title { font-size: 11.8pt; font-weight: 800; letter-spacing: -0.01em; color: #14181F; white-space: nowrap; }
+    .ph-num { font-size: 17pt; font-weight: 900; color: #14181F; line-height: 1; white-space: nowrap; }
+    .phase-pill {
+      display: inline-block;
+      padding: 1mm 2.4mm;
+      border-radius: 1.2mm;
+      font-size: 7.1pt;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill-blue { background: #0058A3; }
+    .pill-green { background: #1A7F4B; }
+    .pill-orange { background: #E66A15; }
+    .pill-dark { background: #14181F; }
+
+    .page-footer {
+      position: absolute;
+      left: 12mm; right: 12mm; bottom: 5.5mm;
+      border-top: 1px solid #CBD5E1;
+      padding-top: 1.5mm;
+      display: flex;
+      justify-content: space-between;
+      font-size: 6.8pt;
+      color: #64748B;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .section-intro {
+      font-size: 8.3pt;
+      line-height: 1.38;
+      color: #334155;
+      margin-bottom: 3.5mm;
+      flex-shrink: 0;
+    }
+
+    /* ================= COVER PAGE ================= */
+    .cover-page { padding: 13mm 14mm 12mm 14mm; justify-content: space-between; }
+    .cover-topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 3px solid #14181F; padding-bottom: 3mm;
+    }
+    .cover-brand { display: flex; align-items: center; gap: 3.5mm; }
+    .ikea-box {
+      background: #0058A3; color: #FFDA1A; font-weight: 900; font-size: 13pt;
+      padding: 1.6mm 3.6mm; border-radius: 1.5mm; letter-spacing: 0.05em;
+    }
+    .cover-series { font-size: 8.5pt; font-weight: 800; letter-spacing: 0.08em; color: #334155; }
+    .cover-rev { font-size: 8.5pt; font-weight: 800; color: #14181F; border: 1.5px solid #14181F; padding: 1mm 2.5mm; border-radius: 1mm; }
+
+    .cover-hero-title { margin-top: 4mm; text-align: left; }
+    .cover-hero-title h1 { font-size: 34pt; font-weight: 900; letter-spacing: -0.02em; line-height: 1.02; color: #14181F; }
+    .cover-subtitle { font-size: 14.5pt; font-weight: 700; color: #0058A3; margin-top: 1.2mm; }
+
+    .cover-art-box {
+      position: relative;
+      height: 122mm;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 3mm;
+      background: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      margin: 4mm 0;
+      overflow: hidden;
+    }
+    .cover-art-box img { max-width: 96%; max-height: 95%; object-fit: contain; }
+    .cover-dim-pill {
+      position: absolute;
+      background: #FFFFFF; border: 1.5px solid #0058A3; color: #0058A3;
+      font-size: 8pt; font-weight: 900; padding: 0.8mm 2.2mm; border-radius: 1.2mm;
+    }
+    .dim-l { bottom: 3.5mm; left: 5mm; }
+    .dim-w { bottom: 3.5mm; right: 5mm; }
+    .dim-h { top: 4mm; right: 5mm; }
+
+    .cover-phases { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-bottom: 3.5mm; }
+    .phase-summary-card {
+      border: 1.6px solid #14181F; border-radius: 2.5mm; padding: 3.5mm 4mm; background: #F8FAFC;
+    }
+    .p1-card { border-top: 4px solid #1A7F4B; }
+    .full-card { border-top: 4px solid #0058A3; }
+    .ps-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2mm; }
+    .ps-price { font-size: 13pt; font-weight: 900; color: #14181F; }
+    .phase-summary-card p { font-size: 7.9pt; line-height: 1.4; color: #1E293B; margin-bottom: 2.5mm; }
+    .ps-tags { display: flex; flex-wrap: wrap; gap: 1.5mm; }
+    .ps-tags span {
+      font-size: 6.7pt; font-weight: 800; background: #FFFFFF; border: 1px solid #CBD5E1;
+      padding: 0.6mm 1.8mm; border-radius: 1mm; color: #334155;
+    }
+
+    .cover-specs-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm;
+      background: #14181F; color: #FFFFFF; border-radius: 2mm; padding: 3mm 3.5mm;
+    }
+    .spec-cell { border-right: 1px solid #334155; padding-right: 2mm; }
+    .spec-cell:last-child { border-right: none; }
+    .spec-k { font-size: 6.2pt; font-weight: 700; color: #94A3B8; letter-spacing: 0.05em; }
+    .spec-v { font-size: 9pt; font-weight: 900; color: #FFFFFF; margin-top: 0.5mm; }
+
+    .cover-footer {
+      display: flex; justify-content: space-between; font-size: 6.8pt; color: #64748B;
+      border-top: 1px solid #CBD5E1; padding-top: 2mm; margin-top: 2mm;
+    }
+
+    /* ================= PAGE 2: TOOLS & SAFETY ================= */
+    .tools-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-bottom: 4.5mm;
+    }
+    .tool-card {
+      border: 1.4px solid #CBD5E1; border-radius: 2mm; padding: 2.5mm 3mm; background: #FFFFFF;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .tool-svg { width: 26mm; height: 20mm; margin-bottom: 1.2mm; }
+    .tool-name { font-size: 8.2pt; font-weight: 800; color: #14181F; margin-bottom: 0.8mm; }
+    .tool-desc { font-size: 7pt; line-height: 1.32; color: #475569; }
+
+    .safety-header {
+      background: #14181F; color: #FFFFFF; font-size: 8.5pt; font-weight: 900;
+      letter-spacing: 0.05em; padding: 1.6mm 3.5mm; border-radius: 1.5mm; margin-bottom: 2.8mm;
+    }
+    .safety-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+    .safety-box {
+      display: flex; gap: 2.8mm; padding: 2.8mm 3.2mm; border-radius: 2mm; border: 1.8px solid;
+      align-items: flex-start;
+    }
+    .sb-orange { background: #FFF4EB; border-color: #E66A15; }
+    .sb-red { background: #FDECEC; border-color: #D92B2B; }
+    .sb-icon {
+      flex-shrink: 0; width: 8.5mm; height: 8.5mm; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 8.5pt; color: #FFFFFF;
+    }
+    .sb-orange .sb-icon { background: #E66A15; }
+    .sb-red .sb-icon { background: #D92B2B; }
+    .sb-title { font-size: 7.7pt; font-weight: 900; color: #14181F; margin-bottom: 0.8mm; }
+    .sb-text { font-size: 7.1pt; line-height: 1.35; color: #1E293B; }
+
+    /* ================= PARTS INVENTORY GRIDS ================= */
+    .inv-grid-4x2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.8mm; }
+    .inv-grid-3x2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.2mm; }
+    .inv-grid-3x3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.2mm; }
+    .inv-grid-3x4 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.8mm; }
+
+    .inv-card {
+      border: 1.4px solid #CBD5E1; border-radius: 2mm; padding: 2.2mm 2.5mm;
+      background: #FFFFFF; display: flex; flex-direction: column;
+    }
+    .printed-card { min-height: 92mm; justify-content: space-between; }
+    .inv-grid-3x2 .printed-card { min-height: 78mm; }
+    .inv-grid-3x3 .vec-card { min-height: 67mm; }
+    .inv-grid-3x4 .vec-card { min-height: 52.5mm; }
+    .inv-grid-4x2 .vec-card { min-height: 50mm; }
+
+    .inv-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2mm; }
+    .id-badge {
+      font-size: 8pt; font-weight: 900; padding: 0.5mm 2mm; border-radius: 1mm; color: #FFFFFF;
+    }
+    .id-p { background: #14181F; }
+    .id-e { background: #1A7F4B; }
+    .id-w { background: #E66A15; }
+    .id-m { background: #0058A3; }
+
+    .qty-pills { display: flex; gap: 1mm; font-size: 6.4pt; font-weight: 800; }
+    .q-p1 { background: #EAF7F0; color: #1A7F4B; border: 1px solid #86EFAC; padding: 0.4mm 1.3mm; border-radius: 0.9mm; }
+    .q-full { background: #EBF4FC; color: #0058A3; border: 1px solid #93C5FD; padding: 0.4mm 1.3mm; border-radius: 0.9mm; }
+
+    .inv-img-wrap {
+      height: 52mm; display: flex; align-items: center; justify-content: center; margin: 1mm 0 1.5mm 0;
+    }
+    .inv-grid-3x2 .inv-img-wrap { height: 42mm; }
+    .inv-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    .inv-svg-wrap { height: 24mm; display: flex; align-items: center; justify-content: center; margin: 0.5mm 0 1mm 0; }
+    .inv-grid-3x3 .inv-svg-wrap { height: 34mm; }
+    .inv-grid-3x2 .inv-svg-wrap { height: 30mm; }
+    .inv-grid-4x2 .inv-svg-wrap { height: 23mm; }
+
+    .inv-name { font-size: 8pt; font-weight: 800; color: #14181F; line-height: 1.2; }
+    .inv-file { font-family: "Consolas", monospace; font-size: 6.3pt; color: #0058A3; margin-top: 0.5mm; word-break: break-all; }
+    .inv-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 1.2mm; }
+    .mat-tag { font-size: 6.2pt; font-weight: 800; padding: 0.4mm 1.4mm; border-radius: 0.8mm; }
+    .tag-petg { background: #EDF1F5; color: #1E293B; }
+    .tag-tpu { background: #FFF4EB; color: #C2410C; border: 1px solid #FDBA74; }
+    .mass-tag { font-size: 7pt; font-weight: 800; color: #14181F; }
+    .inv-sub { font-size: 6.7pt; color: #475569; line-height: 1.28; margin-top: 0.8mm; }
+
+    .summary-card { background: #F8FAFC; border-color: #14181F; justify-content: space-between; }
+    .sum-title { font-size: 8.4pt; font-weight: 900; color: #0058A3; border-bottom: 1.5px solid #0058A3; padding-bottom: 1mm; margin-bottom: 1.5mm; }
+    .sum-block { margin-bottom: 1.8mm; }
+    .sum-h { font-size: 7.4pt; font-weight: 800; color: #14181F; margin-bottom: 0.5mm; }
+    .sum-line { font-size: 6.9pt; color: #334155; line-height: 1.32; }
+    .sum-tip { font-size: 6.8pt; background: #EBF4FC; color: #0058A3; padding: 1.4mm 2mm; border-radius: 1.2mm; }
+
+    .slicer-strip {
+      margin-top: 4mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm;
+      background: #14181F; color: #FFFFFF; padding: 2.2mm 3mm; border-radius: 1.5mm; font-size: 7.3pt;
+    }
+    .footnote-bar {
+      margin-top: auto; margin-bottom: 5mm;
+      background: #F8FAFC; border-left: 3px solid #0058A3; padding: 1.8mm 3mm;
+      font-size: 7.4pt; color: #334155; line-height: 1.35;
+    }
+
+    .scale-guide-wrap { margin-top: 4.5mm; display: flex; justify-content: center; }
+
+    /* TABLES */
+    .ikea-table { width: 100%; border-collapse: collapse; font-size: 7.4pt; }
+    .ikea-table th {
+      background: #14181F; color: #FFFFFF; text-align: left; padding: 1.6mm 2.2mm; font-weight: 800;
+    }
+    .ikea-table td { border-bottom: 1px solid #CBD5E1; padding: 1.5mm 2.2mm; color: #1E293B; }
+    .ikea-table tr:nth-child(even) td { background: #F8FAFC; }
+
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 6.8pt; margin-top: 1.5mm; }
+    .mini-table th { background: #EDF1F5; color: #14181F; text-align: left; padding: 1mm 1.6mm; border-bottom: 1.2px solid #94A3B8; }
+    .mini-table td { padding: 0.9mm 1.6mm; border-bottom: 1px solid #E2E8F0; color: #1E293B; }
+
+    /* ================= STEP-BY-STEP CARDS ================= */
+    .step-card {
+      border: 1.6px solid #14181F; border-radius: 2.5mm; padding: 3.2mm 3.6mm;
+      margin-bottom: 3.8mm; background: #FFFFFF;
+    }
+    .step-card.compact {
+      padding: 3.2mm 3.6mm; margin-bottom: 4.5mm;
+      flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .step-card.compact:last-of-type { margin-bottom: 7mm; }
+    .step-card.full-step { flex: 1; margin-bottom: 6mm; display: flex; flex-direction: column; justify-content: space-between; }
+
+    .step-head { display: flex; align-items: flex-start; gap: 3mm; margin-bottom: 2.4mm; }
+    .step-badge {
+      background: #14181F; color: #FFFFFF; font-size: 11pt; font-weight: 900;
+      padding: 1.4mm 3.2mm; border-radius: 1.5mm; white-space: nowrap; flex-shrink: 0;
+    }
+    .step-title-wrap { flex: 1; }
+    .step-title { font-size: 11pt; font-weight: 800; color: #14181F; line-height: 1.15; margin-bottom: 1.2mm; }
+
+    .bubble-row { display: flex; flex-wrap: wrap; gap: 1.4mm; }
+    .part-bubble {
+      font-size: 7pt; font-weight: 700; padding: 0.5mm 2mm; border-radius: 10mm; border: 1.3px solid;
+      background: #FFFFFF;
+    }
+    .b-part { border-color: #14181F; color: #14181F; background: #F8FAFC; }
+    .b-elec { border-color: #1A7F4B; color: #1A7F4B; background: #EAF7F0; }
+    .b-pwr { border-color: #E66A15; color: #C2410C; background: #FFF4EB; }
+    .b-mech { border-color: #0058A3; color: #0058A3; background: #EBF4FC; }
+    .b-tool { border-color: #64748B; color: #334155; background: #F1F5F9; }
+
+    .step-body { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3.8mm; align-items: center; flex: 1; }
+    .step-visual {
+      border: 1px solid #E2E8F0; border-radius: 2mm; padding: 1.8mm; background: #FFFFFF;
+      display: flex; align-items: center; justify-content: center; min-height: 60mm;
+    }
+    .step-card.compact .step-visual { height: 84mm; }
+    .asm-img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+
+    .step-instructions { display: flex; flex-direction: column; justify-content: center; }
+    .step-bullets { padding-left: 4.2mm; font-size: 7.8pt; line-height: 1.42; color: #1E293B; }
+    .step-bullets li { margin-bottom: 1.8mm; }
+    .step-bullets li:last-child { margin-bottom: 0; }
+
+    .tip-strip {
+      margin-top: 2mm; background: #EBF4FC; border-left: 3px solid #0058A3;
+      padding: 1.4mm 2.2mm; font-size: 7.2pt; color: #0F172A; line-height: 1.32;
+    }
+    .warn-strip {
+      margin-top: 2mm; background: #FDECEC; border-left: 3px solid #D92B2B;
+      padding: 1.4mm 2.2mm; font-size: 7.2pt; color: #7F1D1D; line-height: 1.32;
+    }
+
+    /* FULL-PAGE STEP LAYOUTS (Pages 14 & 16) */
+    .hero-step-img {
+      height: 112mm; border: 1px solid #E2E8F0; border-radius: 2mm;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 3.5mm; background: #FFFFFF; padding: 2mm;
+    }
+    .hero-step-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .two-col-instr { display: grid; grid-template-columns: 1.05fr 1fr; gap: 4mm; align-items: start; }
+    .col-h {
+      font-size: 8.2pt; font-weight: 900; color: #0058A3; letter-spacing: 0.03em;
+      border-bottom: 1.5px solid #0058A3; padding-bottom: 0.8mm; margin-bottom: 2mm;
+    }
+
+    /* GO / NO-GO GATE BOX */
+    .gate-box {
+      border: 2px solid #1A7F4B; border-radius: 2mm; padding: 2.8mm 3.2mm; background: #F4FBF7;
+    }
+    .gate-title { font-size: 8pt; font-weight: 900; color: #1A7F4B; margin-bottom: 2mm; }
+    .chk-row { display: flex; gap: 2mm; align-items: flex-start; font-size: 7.4pt; line-height: 1.35; margin-bottom: 1.6mm; }
+    .chk-sq { width: 3.5mm; height: 3.5mm; border: 1.4px solid #1A7F4B; border-radius: 0.6mm; flex-shrink: 0; margin-top: 0.4mm; background: #FFFFFF; }
+    .gate-foot { margin-top: 2mm; font-size: 7.2pt; font-weight: 800; color: #14532D; background: #DCFCE7; padding: 1.2mm 2mm; border-radius: 1mm; }
+
+    /* OVERLAY CALLOUT TAGS ON 3D RENDERS */
+    .overlay-wrap { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .map-tag {
+      position: absolute; background: rgba(255,255,255,0.95); border: 1.4px solid #0058A3;
+      border-radius: 1.4mm; padding: 0.9mm 1.8mm; font-size: 6.3pt; line-height: 1.22; color: #14181F;
+    }
+    .mt-fl { top: 2mm; left: 2mm; }
+    .mt-fr { bottom: 2mm; left: 2mm; border-color: #1A7F4B; }
+    .mt-rl { top: 2mm; right: 2mm; }
+    .mt-rr { bottom: 2mm; right: 2mm; border-color: #1A7F4B; }
+
+    .bay-tag {
+      position: absolute; background: rgba(255,255,255,0.96); border: 1.4px solid #14181F;
+      border-radius: 1.4mm; padding: 1mm 2.2mm; font-size: 7.2pt; line-height: 1.25; color: #14181F;
+    }
+    .bay-tag span { font-size: 6.4pt; color: #475569; font-weight: 600; }
+    .bt-pi { top: 3mm; right: 30mm; border-color: #1A7F4B; }
+    .bt-estop { top: 3mm; right: 2mm; border-color: #D92B2B; }
+    .bt-imu { top: 22mm; left: 3mm; border-color: #E66A15; }
+    .bt-pdb { bottom: 24mm; right: 3mm; border-color: #0058A3; }
+    .bt-teensy { top: 3mm; left: 3mm; border-color: #0058A3; }
+    .bt-lipo { bottom: 3mm; left: 3mm; border-color: #0058A3; }
+
+    /* PAGE 17 WIRING */
+    .wiring-svg-box { height: 158mm; margin-bottom: 3.5mm; display: flex; align-items: center; justify-content: center; }
+    .pinout-duo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4mm; }
+
+    /* PAGE 18 CHECKLIST */
+    .checklist-grid { display: flex; flex-direction: column; gap: 3.2mm; flex: 1; }
+    .chk-section { border: 1.5px solid #CBD5E1; border-radius: 2mm; overflow: hidden; }
+    .chk-sec-head {
+      padding: 1.6mm 3mm; font-size: 8.2pt; font-weight: 900; color: #FFFFFF; letter-spacing: 0.03em;
+    }
+    .sh-red { background: #D92B2B; }
+    .sh-orange { background: #E66A15; }
+    .sh-blue { background: #0058A3; }
+    .sh-green { background: #1A7F4B; }
+
+    .chk-item {
+      display: flex; gap: 2.8mm; align-items: flex-start; padding: 2mm 3mm;
+      border-bottom: 1px solid #E2E8F0; font-size: 7.8pt; line-height: 1.38; color: #1E293B;
+    }
+    .chk-item:last-child { border-bottom: none; }
+    .chk-box {
+      width: 4.5mm; height: 4.5mm; border: 1.8px solid #14181F; border-radius: 0.8mm;
+      flex-shrink: 0; margin-top: 0.3mm; background: #FFFFFF;
+    }
+
+    .signoff-bar {
+      margin-top: 3mm; margin-bottom: 5.5mm;
+      display: flex; justify-content: space-between; align-items: center;
+      border: 1.6px solid #14181F; border-radius: 1.8mm; padding: 2.5mm 4mm;
+      background: #F8FAFC; font-size: 8.2pt;
+    }
+    </style>
+</head>
+<body>
+
+    <section class="page cover-page">
+      <div class="cover-topbar">
+        <div class="cover-brand">
+          <div class="ikea-box">QDD-12</div>
+          <div class="cover-series">LEAN DIY ROBOTICS • OPEN HARDWARE MANUAL</div>
+        </div>
+        <div class="cover-rev">REV 1.0 • 12-DOF</div>
+      </div>
+
+      <div class="cover-hero-title">
+        <h1>QUADRUPED QDD</h1>
+        <div class="cover-subtitle">12-DOF Lean DIY Assembly Manual</div>
+      </div>
+
+      <div class="cover-art-box">
+        <img src="renders/assemblies/hero_robot.png" alt="Assembled 12-DOF Quadruped QDD Robot"/>
+        <div class="cover-dim-pill dim-l">580 mm L</div>
+        <div class="cover-dim-pill dim-w">300 mm W</div>
+        <div class="cover-dim-pill dim-h">380 mm H</div>
+      </div>
+
+      <div class="cover-phases">
+        <div class="phase-summary-card p1-card">
+          <div class="ps-head">
+            <span class="phase-pill pill-green">PHASE 1 — SINGLE-LEG BENCH</span>
+            <span class="ps-price">$446.70</span>
+          </div>
+          <p>Build &amp; validate <b>1 complete Front-Left (FL) 3-DOF leg</b> (Nodes 0, 1, 2) on the printed desk-clamp test stand before committing to the full robot. <b>100% of Phase 1 hardware transfers directly into Phase 2</b> — zero throwaway parts.</p>
+          <div class="ps-tags"><span>3× 9:1 QDD</span><span>Teensy 4.1 + CAN1</span><span>6S LiPo + 30A Fuse</span><span>~1.24 kg Filament</span></div>
+        </div>
+        <div class="phase-summary-card full-card">
+          <div class="ps-head">
+            <span class="phase-pill pill-blue">FULL 12-DOF QUADRUPED</span>
+            <span class="ps-price">$1,515.93</span>
+          </div>
+          <p>Scale ×4 onto twin <b>16 mm 3K carbon-fiber rails</b> with Raspberry Pi 5, BNO086 9-DOF IMU, dual 1 Mbps CAN buses (500 Hz), MATEKSYS CANPDB, and 70 A hardware E-stop contactor. Target weight ~4.8–5.5 kg, 11.5 Nm joint torque.</p>
+          <div class="ps-tags"><span>12× 9:1 QDD</span><span>Pi 5 + BNO086</span><span>Dual 1 Mbps CAN</span><span>~3.80 kg Filament</span></div>
+        </div>
+      </div>
+
+      <div class="cover-specs-bar">
+        <div class="spec-cell"><div class="spec-k">FOOTPRINT (L×W×H)</div><div class="spec-v">580 × 300 × 380 mm</div></div>
+        <div class="spec-cell"><div class="spec-k">ACTUATORS</div><div class="spec-v">12× 9:1 Planetary QDD</div></div>
+        <div class="spec-cell"><div class="spec-k">POWER BUS</div><div class="spec-v">24 V (6S 5000mAh LiPo)</div></div>
+        <div class="spec-cell"><div class="spec-k">CONTROL LOOP</div><div class="spec-v">500 Hz Dual-CAN FOC</div></div>
+      </div>
+
+      <div class="cover-footer">
+        <span>Synced 1:1 with <code>bom/BOM.md</code> • <code>cad/stl/*.stl</code> • <code>cad/PRINT_SETTINGS.md</code> • <code>electronics/WIRING.md</code> • <code>firmware/include/config.h</code></span>
+        <span>01 / 18</span>
+      </div>
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-dark">BEFORE YOU START</span>
+        <span class="ph-title">Required Tools, Consumables & Critical Safety</span>
+      </div>
+      <div class="ph-num">02</div>
+    </div>
+    
+      <div class="section-intro">Gather all bench tools and shop consumables below before starting Phase 0. Every safety warning at the bottom prevents permanent hardware damage or personal injury.</div>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div class="tool-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 70" width="100%" height="100%" style="display:block;">
+            <rect x="14" y="10" width="62" height="50" rx="3" fill="#EDF1F5" stroke="#14181F" stroke-width="2"/>
+            <line x1="14" y1="24" x2="76" y2="24" stroke="#14181F" stroke-width="2"/>
+            <rect x="37" y="18" width="16" height="14" rx="2" fill="#FFFFFF" stroke="#14181F" stroke-width="1.8"/>
+            <polygon points="42,32 48,32 45,38" fill="#E66A15" stroke="#14181F" stroke-width="1.3"/>
+            <rect x="24" y="50" width="42" height="5" fill="#CBD5E1" stroke="#14181F" stroke-width="1.5"/>
+            <circle cx="45" cy="45" r="5" fill="#EBF4FC" stroke="#0058A3" stroke-width="1.6" stroke-dasharray="2 1.5"/>
+            <text x="45" y="18" text-anchor="middle" font-size="6.5" font-weight="700" fill="#14181F">0.4mm HS</text>
+        </svg></div>
+          <div class="tool-name">3D Printer + 0.4 mm Hardened Nozzle</div>
+          <div class="tool-desc">Hardened steel nozzle mandatory for PETG-CF / PA6-CF; 235×235+ mm bed (45° diagonal for thigh).</div>
+        </div>
+        
+        <div class="tool-card">
+          <div class="tool-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 70" width="100%" height="100%" style="display:block;">
+            <line x1="14" y1="54" x2="34" y2="38" stroke="#14181F" stroke-width="5" stroke-linecap="round"/>
+            <line x1="34" y1="38" x2="54" y2="22" stroke="#CBD5E1" stroke-width="3.2"/>
+            <polygon points="54,22 65,13 60,24" fill="#C88A1E" stroke="#14181F" stroke-width="1.4"/>
+            <rect x="64" y="25" width="10" height="12" rx="1.5" fill="#C88A1E" stroke="#14181F" stroke-width="1.5"/>
+            <line x1="66" y1="28" x2="72" y2="28" stroke="#14181F" stroke-width="1"/>
+            <line x1="66" y1="31" x2="72" y2="31" stroke="#14181F" stroke-width="1"/>
+            <line x1="66" y1="34" x2="72" y2="34" stroke="#14181F" stroke-width="1"/>
+            <path d="M58,8 Q61,12 58,15 M64,6 Q67,10 64,13" fill="none" stroke="#E66A15" stroke-width="1.5" stroke-linecap="round"/>
+            <text x="45" y="64" text-anchor="middle" font-size="7" font-weight="700" fill="#4A5568">≥60W • 235°C</text>
+        </svg></div>
+          <div class="tool-name">≥60 W Soldering Iron + Insert Tip</div>
+          <div class="tool-desc">Brass heat-set tip for M3×5.7 & M2.5×4 inserts (235°C PETG-CF, 275°C PA6-CF) + 60/40 solder.</div>
+        </div>
+        
+        <div class="tool-card">
+          <div class="tool-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 70" width="100%" height="100%" style="display:block;">
+            <g transform="translate(0,2)">
+              <rect x="14" y="14" width="22" height="10" rx="3" fill="#0058A3" stroke="#14181F" stroke-width="1.6"/>
+              <line x1="36" y1="19" x2="74" y2="19" stroke="#14181F" stroke-width="2.6"/>
+              <polygon points="74,17 78,19 74,21" fill="#14181F"/>
+              <rect x="14" y="34" width="24" height="12" rx="3" fill="#4A5568" stroke="#14181F" stroke-width="1.6"/>
+              <line x1="38" y1="40" x2="76" y2="40" stroke="#14181F" stroke-width="3.2"/>
+              <polygon points="76,38 80,40 76,42" fill="#14181F"/>
+              <text x="46" y="59" text-anchor="middle" font-size="7" font-weight="700" fill="#14181F">2.0 / 2.5 mm HEX</text>
+            </g>
+        </svg></div>
+          <div class="tool-name">Precision Hex Drivers (2.0 / 2.5 mm)</div>
+          <div class="tool-desc">2.5 mm for M3 SHCS fasteners, 2.0 mm for 20T pulley grub screws & M2.5 nylon standoffs.</div>
+        </div>
+        
+        <div class="tool-card">
+          <div class="tool-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 70" width="100%" height="100%" style="display:block;">
+            <rect x="24" y="6" width="42" height="58" rx="4" fill="#FFF4EB" stroke="#14181F" stroke-width="2"/>
+            <rect x="29" y="11" width="32" height="15" rx="2" fill="#FFFFFF" stroke="#14181F" stroke-width="1.4"/>
+            <text x="45" y="22" text-anchor="middle" font-size="10" font-weight="800" font-family="monospace" fill="#1A7F4B">OL Ω</text>
+            <circle cx="45" cy="40" r="9" fill="#FFFFFF" stroke="#14181F" stroke-width="1.6"/>
+            <line x1="45" y1="40" x2="51" y2="35" stroke="#14181F" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="34" cy="56" r="3" fill="#D92B2B" stroke="#14181F" stroke-width="1.2"/>
+            <circle cx="56" cy="56" r="3" fill="#14181F"/>
+        </svg></div>
+          <div class="tool-name">Digital Multimeter (Ω & DC V)</div>
+          <div class="tool-desc">Mandatory for OL (>10 MΩ) stator short check, 60 Ω CAN bus check, and 5.0–5.15 V UBEC check.</div>
+        </div>
+        
+        <div class="tool-card">
+          <div class="tool-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 70" width="100%" height="100%" style="display:block;">
+            <rect x="16" y="24" width="24" height="36" rx="3" fill="#0058A3" stroke="#14181F" stroke-width="1.8"/>
+            <polygon points="24,24 32,24 29,12 27,12" fill="#FFFFFF" stroke="#14181F" stroke-width="1.5"/>
+            <text x="28" y="45" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">243</text>
+            <rect x="50" y="24" width="24" height="36" rx="3" fill="#1A7F4B" stroke="#14181F" stroke-width="1.8"/>
+            <polygon points="58,24 66,24 63,12 61,12" fill="#FFFFFF" stroke="#14181F" stroke-width="1.5"/>
+            <text x="62" y="45" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">648</text>
+        </svg></div>
+          <div class="tool-name">Loctite 243 (Blue) & 648 (Green)</div>
+          <div class="tool-desc">243 on metal-to-metal screws (never bare plastic!); 648 retaining compound on 12T sun gear hub.</div>
+        </div>
+        
+        <div class="tool-card">
+          <div class="tool-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 70" width="100%" height="100%" style="display:block;">
+            <polygon points="16,44 62,22 68,34 22,56" fill="#EDF1F5" stroke="#14181F" stroke-width="1.8"/>
+            <polygon points="62,22 72,18 74,23 68,34" fill="#0058A3" stroke="#14181F" stroke-width="1.5"/>
+            <line x1="14" y1="46" x2="22" y2="58" stroke="#14181F" stroke-width="3"/>
+            <text x="44" y="42" text-anchor="middle" font-size="7" font-weight="800" fill="#0058A3" transform="rotate(-26 44 42)">PTFE 21030</text>
+        </svg></div>
+          <div class="tool-name">Super Lube 21030 PTFE Grease</div>
+          <div class="tool-desc">Light coat on 9:1 planetary teeth only (never petroleum lithium grease on PETG/Nylon gears!).</div>
+        </div>
+        
+        <div class="tool-card">
+          <div class="tool-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 70" width="100%" height="100%" style="display:block;">
+            <rect x="30" y="24" width="30" height="36" rx="4" fill="#FFFFFF" stroke="#14181F" stroke-width="1.8"/>
+            <rect x="30" y="34" width="30" height="14" fill="#FFF4EB" stroke="#14181F" stroke-width="1.2"/>
+            <polygon points="40,24 50,24 46,10 44,10" fill="#14181F"/>
+            <path d="M58,14 Q62,20 58,23 Q54,20 58,14 Z" fill="#0058A3" stroke="#14181F" stroke-width="1"/>
+            <text x="45" y="44" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14181F">CA</text>
+        </svg></div>
+          <div class="tool-name">Thin CA Glue</div>
+          <div class="tool-desc">Seals wet-cut 16 mm carbon-fiber tube ends against delamination and conductive dust shedding.</div>
+        </div>
+        
+        <div class="tool-card">
+          <div class="tool-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 70" width="100%" height="100%" style="display:block;">
+            <circle cx="38" cy="36" r="22" fill="#C88A1E" fill-opacity="0.35" stroke="#14181F" stroke-width="2"/>
+            <circle cx="38" cy="36" r="10" fill="#FFFFFF" stroke="#14181F" stroke-width="1.8"/>
+            <path d="M56,22 L76,22 L74,34 L59,34" fill="#C88A1E" fill-opacity="0.55" stroke="#14181F" stroke-width="1.6"/>
+            <text x="45" y="66" text-anchor="middle" font-size="6.8" font-weight="700" fill="#4A5568">KAPTON + VARNISH</text>
+        </svg></div>
+          <div class="tool-name">Kapton Tape + High-Temp Varnish</div>
+          <div class="tool-desc">Insulates rewound 5008 star neutral points; epoxy/varnish locks end-turns against vibration.</div>
+        </div>
+        
+        <div class="tool-card">
+          <div class="tool-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 70" width="100%" height="100%" style="display:block;">
+            <path d="M20,56 Q34,40 45,32 L68,14" fill="none" stroke="#D92B2B" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M20,16 Q34,32 45,32 L68,50" fill="none" stroke="#D92B2B" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M45,32 L72,18 L66,28 Z" fill="#CBD5E1" stroke="#14181F" stroke-width="1.5"/>
+            <path d="M45,32 L72,46 L66,36 Z" fill="#CBD5E1" stroke="#14181F" stroke-width="1.5"/>
+            <circle cx="45" cy="32" r="3.5" fill="#FFFFFF" stroke="#14181F" stroke-width="1.8"/>
+        </svg></div>
+          <div class="tool-name">Wire Strippers, Cutters & Zip Ties</div>
+          <div class="tool-desc">Strips 12/16/22 AWG silicone wire; Velcro cinch straps secure 6S LiPo cleanly inside battery bay.</div>
+        </div>
+        </div>
+
+      <div class="safety-header">CRITICAL SAFETY &amp; HARDWARE PROTECTION WARNINGS</div>
+      <div class="safety-grid">
+        <div class="safety-box sb-orange">
+          <div class="sb-icon">!</div>
+          <div>
+            <div class="sb-title">1. WET-CUT CARBON FIBER ONLY — WEAR RESPIRATOR</div>
+            <div class="sb-text">Carbon-fiber dust is both a lung hazard and electrically conductive (can short electronics). Cut the 16 mm CF tubes <b>submerged in water</b> or sprayed continuously while wearing an <b>N95/P100 respirator + safety glasses</b>, then seal cut ends with thin CA glue.</div>
+          </div>
+        </div>
+        <div class="safety-box sb-red">
+          <div class="sb-icon">Ω</div>
+          <div>
+            <div class="sb-title">2. MANDATORY MULTIMETER "OL" STATOR SHORT CHECK</div>
+            <div class="sb-text">After rewinding each 5008 BLDC, measure resistance from all 3 phase leads to the bare aluminum stator core. It <b>MUST read OL (&gt;10 MΩ)</b>. A single nicked enamel short instantly destroys an MKS XDrive Mini MOSFET half-bridge on power-up.</div>
+          </div>
+        </div>
+        <div class="safety-box sb-red">
+          <div class="sb-icon">3V3</div>
+          <div>
+            <div class="sb-title">3. STRICTLY 3.3 V CAN TRANSCEIVERS &amp; TEENSY GPIO</div>
+            <div class="sb-text">Teensy 4.1 pins are <b>NOT 5 V tolerant</b>. Power both Waveshare SN65HVD230 CAN modules strictly from Teensy's <b>3.3 V</b> pin — NEVER 5 V. Also verify UBEC output reads <b>5.00–5.15 V</b> before ever plugging into Raspberry Pi 5.</div>
+          </div>
+        </div>
+        <div class="safety-box sb-orange">
+          <div class="sb-icon">60A</div>
+          <div>
+            <div class="sb-title">4. 6S LIPO, 60 A FUSE &amp; USB GROUND-LOOP SAFETY</div>
+            <div class="sb-text">Always install the <b>30 A (P1) / 60 A (Full) MAXI fuse</b> directly after the anti-spark <b>XT90-S</b>. Use a real 6S LiPo for dynamic tests (absorbs regen spikes). <b>NEVER</b> plug a mains-grounded laptop into XDrive USB-C while powered from a grounded bench PSU — unplug laptop charger or use a USB isolator.</div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>Tools & Safety Reference</span>
+      <span>Page 2 of 18</span>
+    </div>
+    
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-blue">PARTS INVENTORY 1/6</span>
+        <span class="ph-title">3D-Printed Parts — QDD Gearbox & Upper Leg (P01–P08)</span>
+      </div>
+      <div class="ph-num">03</div>
+    </div>
+    
+      <div class="section-intro">Rendered directly from <code>cad/stl/*.stl</code> (all 13 meshes verified watertight via <code>cad/verify_meshes.py</code>). Use a <b>0.4 mm hardened steel nozzle</b>, <b>Arachne</b> perimeter generator, <b>Outer/Inner</b> wall order, and <b>0.15–0.20 mm Elephant Foot Compensation</b> on gears.</div>
+      <div class="inv-grid-4x2">
+    <div class="inv-card printed-card">
+      <div class="inv-top">
+        <span class="id-badge id-p">P01</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×3</span><span class="q-full">Full ×12</span></span>
+      </div>
+      <div class="inv-img-wrap">
+        <img src="renders/parts/qdd_sun_gear.png" alt="qdd_sun_gear.stl"/>
+      </div>
+      <div class="inv-name">QDD 12T Sun Gear</div>
+      <div class="inv-file">qdd_sun_gear.stl</div>
+      <div class="inv-meta">
+        <span class="mat-tag tag-petg">PETG-CF / PA6-CF</span>
+        <span class="mass-tag">2.0 g</span>
+      </div>
+      <div class="inv-sub">0.12mm • 5w • 100%</div>
+    </div>
+    
+    <div class="inv-card printed-card">
+      <div class="inv-top">
+        <span class="id-badge id-p">P02</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×9</span><span class="q-full">Full ×36</span></span>
+      </div>
+      <div class="inv-img-wrap">
+        <img src="renders/parts/qdd_planet_gear.png" alt="qdd_planet_gear.stl"/>
+      </div>
+      <div class="inv-name">QDD 42T Planet Gear</div>
+      <div class="inv-file">qdd_planet_gear.stl</div>
+      <div class="inv-meta">
+        <span class="mat-tag tag-petg">PETG-CF / PA6-CF</span>
+        <span class="mass-tag">5.0 g</span>
+      </div>
+      <div class="inv-sub">0.12mm • 5w • 100%</div>
+    </div>
+    
+    <div class="inv-card printed-card">
+      <div class="inv-top">
+        <span class="id-badge id-p">P03</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×3</span><span class="q-full">Full ×12</span></span>
+      </div>
+      <div class="inv-img-wrap">
+        <img src="renders/parts/qdd_ring_housing.png" alt="qdd_ring_housing.stl"/>
+      </div>
+      <div class="inv-name">QDD 96T Ring Housing</div>
+      <div class="inv-file">qdd_ring_housing.stl</div>
+      <div class="inv-meta">
+        <span class="mat-tag tag-petg">PETG-CF / PA6-CF</span>
+        <span class="mass-tag">112.3 g</span>
+      </div>
+      <div class="inv-sub">0.16mm • 5w • 40% Gyr</div>
+    </div>
+    
+    <div class="inv-card printed-card">
+      <div class="inv-top">
+        <span class="id-badge id-p">P04</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×3</span><span class="q-full">Full ×12</span></span>
+      </div>
+      <div class="inv-img-wrap">
+        <img src="renders/parts/qdd_planet_carrier.png" alt="qdd_planet_carrier.stl"/>
+      </div>
+      <div class="inv-name">QDD Planet Carrier</div>
+      <div class="inv-file">qdd_planet_carrier.stl</div>
+      <div class="inv-meta">
+        <span class="mat-tag tag-petg">PETG-CF / PA6-CF</span>
+        <span class="mass-tag">19.7 g</span>
+      </div>
+      <div class="inv-sub">0.16mm • 6w • 100%</div>
+    </div>
+    
+    <div class="inv-card printed-card">
+      <div class="inv-top">
+        <span class="id-badge id-p">P05</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×3</span><span class="q-full">Full ×12</span></span>
+      </div>
+      <div class="inv-img-wrap">
+        <img src="renders/parts/qdd_motor_backplate.png" alt="qdd_motor_backplate.stl"/>
+      </div>
+      <div class="inv-name">Motor & XDrive Backplate</div>
+      <div class="inv-file">qdd_motor_backplate.stl</div>
+      <div class="inv-meta">
+        <span class="mat-tag tag-petg">PETG-CF</span>
+        <span class="mass-tag">22.7 g</span>
+      </div>
+      <div class="inv-sub">0.20mm • 4w • 35% Gyr</div>
+    </div>
+    
+    <div class="inv-card printed-card">
+      <div class="inv-top">
+        <span class="id-badge id-p">P06</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×1</span><span class="q-full">Full ×4</span></span>
+      </div>
+      <div class="inv-img-wrap">
+        <img src="renders/parts/hip_abad_bracket.png" alt="hip_abad_bracket.stl"/>
+      </div>
+      <div class="inv-name">Hip Ab/Ad to Pitch Bracket</div>
+      <div class="inv-file">hip_abad_bracket.stl</div>
+      <div class="inv-meta">
+        <span class="mat-tag tag-petg">PETG-CF</span>
+        <span class="mass-tag">58.8 g</span>
+      </div>
+      <div class="inv-sub">0.20mm • 5w • 40% Gyr</div>
+    </div>
+    
+    <div class="inv-card printed-card">
+      <div class="inv-top">
+        <span class="id-badge id-p">P07</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×1</span><span class="q-full">Full ×4</span></span>
+      </div>
+      <div class="inv-img-wrap">
+        <img src="renders/parts/hip_pitch_yoke.png" alt="hip_pitch_yoke.stl"/>
+      </div>
+      <div class="inv-name">Hip Pitch Output Yoke</div>
+      <div class="inv-file">hip_pitch_yoke.stl</div>
+      <div class="inv-meta">
+        <span class="mat-tag tag-petg">PETG-CF</span>
+        <span class="mass-tag">44.3 g</span>
+      </div>
+      <div class="inv-sub">0.20mm • 5w • 45% Gyr*</div>
+    </div>
+    
+    <div class="inv-card printed-card">
+      <div class="inv-top">
+        <span class="id-badge id-p">P08</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×1</span><span class="q-full">Full ×4</span></span>
+      </div>
+      <div class="inv-img-wrap">
+        <img src="renders/parts/thigh_link_210mm.png" alt="thigh_link_210mm.stl"/>
+      </div>
+      <div class="inv-name">Thigh Link (210 mm)</div>
+      <div class="inv-file">thigh_link_210mm.stl</div>
+      <div class="inv-meta">
+        <span class="mat-tag tag-petg">PETG-CF</span>
+        <span class="mass-tag">118.1 g</span>
+      </div>
+      <div class="inv-sub">0.20mm • 5w • 35% Gyr</div>
+    </div>
+    </div>
+      <div class="footnote-bar">* <code>hip_pitch_yoke.stl</code> (P07) is the ONLY part requiring supports: enable <b>Tree Supports (buildplate only)</b> under the upper clevis ear. All other 12 parts print 100% support-free.</div>
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>3D-Printed Inventory (P01–P08) • cad/PRINT_SETTINGS.md</span>
+      <span>Page 3 of 18</span>
+    </div>
+    
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-blue">PARTS INVENTORY 2/6</span>
+        <span class="ph-title">3D-Printed Parts — Lower Leg, Chassis & Bench (P09–P13)</span>
+      </div>
+      <div class="ph-num">04</div>
+    </div>
+    
+      <div class="section-intro">Remaining 5 printed STL components plus complete Phase 1 vs. Full 12-DOF filament budget. †Print <code>chassis_tube_clamp.stl</code> (P11) as <b>2 normal + 2 X-mirrored</b> in your slicer for Left/Right symmetry.</div>
+      <div class="inv-grid-3x2">
+        
+    <div class="inv-card printed-card">
+      <div class="inv-top">
+        <span class="id-badge id-p">P09</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×1</span><span class="q-full">Full ×4</span></span>
+      </div>
+      <div class="inv-img-wrap">
+        <img src="renders/parts/shin_link_210mm.png" alt="shin_link_210mm.stl"/>
+      </div>
+      <div class="inv-name">Shin Link (210 mm)</div>
+      <div class="inv-file">shin_link_210mm.stl</div>
+      <div class="inv-meta">
+        <span class="mat-tag tag-petg">PETG-CF</span>
+        <span class="mass-tag">72.6 g</span>
+      </div>
+      <div class="inv-sub">0.20mm • 5w • 35% Gyr</div>
+    </div>
+    
+    <div class="inv-card printed-card">
+      <div class="inv-top">
+        <span class="id-badge id-p">P10</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×1</span><span class="q-full">Full ×4</span></span>
+      </div>
+      <div class="inv-img-wrap">
+        <img src="renders/parts/foot_pad_tpu.png" alt="foot_pad_tpu.stl"/>
+      </div>
+      <div class="inv-name">Compliant TPU Foot Pad</div>
+      <div class="inv-file">foot_pad_tpu.stl</div>
+      <div class="inv-meta">
+        <span class="mat-tag tag-tpu">TPU 95A</span>
+        <span class="mass-tag">15.8 g</span>
+      </div>
+      <div class="inv-sub">0.20mm • 4w • 25% Gyr</div>
+    </div>
+    
+    <div class="inv-card printed-card">
+      <div class="inv-top">
+        <span class="id-badge id-p">P11</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×0</span><span class="q-full">Full ×4†</span></span>
+      </div>
+      <div class="inv-img-wrap">
+        <img src="renders/parts/chassis_tube_clamp.png" alt="chassis_tube_clamp.stl"/>
+      </div>
+      <div class="inv-name">16 mm CF Tube Clamp</div>
+      <div class="inv-file">chassis_tube_clamp.stl</div>
+      <div class="inv-meta">
+        <span class="mat-tag tag-petg">PETG-CF</span>
+        <span class="mass-tag">56.1 g</span>
+      </div>
+      <div class="inv-sub">0.20mm • 5w • 40% Gyr</div>
+    </div>
+    
+    <div class="inv-card printed-card">
+      <div class="inv-top">
+        <span class="id-badge id-p">P12</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×0</span><span class="q-full">Full ×1</span></span>
+      </div>
+      <div class="inv-img-wrap">
+        <img src="renders/parts/electronics_battery_tray.png" alt="electronics_battery_tray.stl"/>
+      </div>
+      <div class="inv-name">Battery & Electronics Tray</div>
+      <div class="inv-file">electronics_battery_tray.stl</div>
+      <div class="inv-meta">
+        <span class="mat-tag tag-petg">PETG / PETG-CF</span>
+        <span class="mass-tag">281.8 g</span>
+      </div>
+      <div class="inv-sub">0.24mm • 4w • 25% Gyr</div>
+    </div>
+    
+    <div class="inv-card printed-card">
+      <div class="inv-top">
+        <span class="id-badge id-p">P13</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×1</span><span class="q-full">Full ×0</span></span>
+      </div>
+      <div class="inv-img-wrap">
+        <img src="renders/parts/phase1_test_bench_stand.png" alt="phase1_test_bench_stand.stl"/>
+      </div>
+      <div class="inv-name">Phase 1 Desk Test Stand</div>
+      <div class="inv-file">phase1_test_bench_stand.stl</div>
+      <div class="inv-meta">
+        <span class="mat-tag tag-petg">PETG / PLA+</span>
+        <span class="mass-tag">414.3 g</span>
+      </div>
+      <div class="inv-sub">0.24mm • 5w • 35% Gyr</div>
+    </div>
+    
+        <div class="inv-card summary-card">
+          <div class="sum-title">FILAMENT BUDGET SUMMARY</div>
+          <div class="sum-block">
+            <div class="sum-h">Phase 1 (1 Leg + Stand): <b>1.24 kg</b></div>
+            <div class="sum-line">• Gears &amp; Carriers (PA6/PETG-CF): <b>110 g</b></div>
+            <div class="sum-line">• 3× Ring Housings (PETG-CF): <b>337 g</b></div>
+            <div class="sum-line">• Backplates &amp; Leg Links (PETG-CF): <b>362 g</b></div>
+            <div class="sum-line">• 1× TPU 95A Foot Pad: <b>16 g</b></div>
+            <div class="sum-line">• 1× Desk Test Stand (PETG/PLA+): <b>414 g</b></div>
+          </div>
+          <div class="sum-block">
+            <div class="sum-h">Full 12-DOF (4 Legs + Chassis): <b>3.80 kg</b></div>
+            <div class="sum-line">• Gears &amp; Carriers (12× sets): <b>439 g</b></div>
+            <div class="sum-line">• 12× Ring Housings: <b>1,348 g</b></div>
+            <div class="sum-line">• Links, Clamps &amp; Backplates: <b>1,672 g</b></div>
+            <div class="sum-line">• Electronics Tray (PETG) + 4× Feet (TPU): <b>345 g</b></div>
+          </div>
+          <div class="sum-tip"><b>Bed Fit Tip:</b> Place <code>thigh_link_210mm</code> (268.5 mm) at 45° diagonal on 235–256 mm beds.</div>
+        </div>
+      </div>
+      <div class="slicer-strip">
+        <div><b>Nozzle:</b> 0.4 mm Hardened Steel</div>
+        <div><b>Wall Generator:</b> Arachne (m=0.7 teeth)</div>
+        <div><b>Wall Order:</b> Outer / Inner (bearings)</div>
+        <div><b>Z-Seam:</b> Aligned / Scarf (not Random)</div>
+      </div>
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>3D-Printed Inventory (P09–P13) • cad/PRINT_SETTINGS.md</span>
+      <span>Page 4 of 18</span>
+    </div>
+    
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-green">PARTS INVENTORY 3/6</span>
+        <span class="ph-title">Electronics, Compute & Sensors (E01–E12)</span>
+      </div>
+      <div class="ph-num">05</div>
+    </div>
+    
+      <div class="section-intro">Exact compute, sensing, motor, and FOC controller inventory matching <code>bom/BOM.md</code>. Phase 1 requires only Teensy 4.1, 1× SN65HVD230, 3× motors, 3× XDrive Minis, and 1 spool of 24 AWG magnet wire (100% reused in Full 12-DOF).</div>
+      <div class="inv-grid-3x4">
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-e">E01</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×0</span><span class="q-full">Full ×1</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="22" y="14" width="96" height="58" rx="4" fill="#EAF7F0" stroke="#14181F" stroke-width="2"/>
+            <rect x="28" y="18" width="66" height="8" rx="1" fill="#14181F"/>
+            <rect x="54" y="32" width="22" height="22" rx="2" fill="#CBD5E1" stroke="#14181F" stroke-width="1.5"/>
+            <text x="65" y="46" text-anchor="middle" font-size="6.8" font-weight="800" fill="#14181F">BCM</text>
+            <rect x="108" y="20" width="14" height="14" fill="#EDF1F5" stroke="#14181F" stroke-width="1.4"/>
+            <rect x="108" y="38" width="14" height="12" fill="#EDF1F5" stroke="#14181F" stroke-width="1.4"/>
+            <rect x="108" y="53" width="14" height="12" fill="#EDF1F5" stroke="#14181F" stroke-width="1.4"/>
+            <rect x="30" y="66" width="14" height="8" fill="#CBD5E1" stroke="#14181F" stroke-width="1.3"/>
+            <circle cx="27" cy="20" r="2.2" fill="#FFFFFF" stroke="#14181F" stroke-width="1.2"/>
+            <circle cx="95" cy="20" r="2.2" fill="#FFFFFF" stroke="#14181F" stroke-width="1.2"/>
+            <circle cx="27" cy="66" r="2.2" fill="#FFFFFF" stroke="#14181F" stroke-width="1.2"/>
+            <circle cx="95" cy="66" r="2.2" fill="#FFFFFF" stroke="#14181F" stroke-width="1.2"/>
+            <text x="38" y="56" text-anchor="middle" font-size="7.5" font-weight="900" fill="#1A7F4B">Pi 5</text>
+        </svg></div>
+      <div class="inv-name">Raspberry Pi 5 (4GB)</div>
+      <div class="inv-sub">BCM2712, Wi-Fi, USB-A, I2C1 • Gait & IK</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-e">E02</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×0</span><span class="q-full">Full ×1</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="24" y="18" width="92" height="50" rx="4" fill="#EDF1F5" stroke="#14181F" stroke-width="2"/>
+            <line x1="28" y1="24" x2="70" y2="24" stroke="#4A5568" stroke-width="1.8"/><line x1="28" y1="30" x2="70" y2="30" stroke="#4A5568" stroke-width="1.8"/><line x1="28" y1="36" x2="70" y2="36" stroke="#4A5568" stroke-width="1.8"/><line x1="28" y1="42" x2="70" y2="42" stroke="#4A5568" stroke-width="1.8"/><line x1="28" y1="48" x2="70" y2="48" stroke="#4A5568" stroke-width="1.8"/><line x1="28" y1="54" x2="70" y2="54" stroke="#4A5568" stroke-width="1.8"/><line x1="28" y1="60" x2="70" y2="60" stroke="#4A5568" stroke-width="1.8"/>
+            <circle cx="92" cy="43" r="19" fill="#FFFFFF" stroke="#14181F" stroke-width="2"/>
+            <circle cx="92" cy="43" r="6" fill="#CBD5E1" stroke="#14181F" stroke-width="1.5"/>
+            <line x1="92" y1="43" x2="107.0" y2="43.0" stroke="#14181F" stroke-width="1.6"/><line x1="92" y1="43" x2="100.1" y2="55.6" stroke="#14181F" stroke-width="1.6"/><line x1="92" y1="43" x2="85.8" y2="56.6" stroke="#14181F" stroke-width="1.6"/><line x1="92" y1="43" x2="77.2" y2="45.1" stroke="#14181F" stroke-width="1.6"/><line x1="92" y1="43" x2="82.2" y2="31.6" stroke="#14181F" stroke-width="1.6"/><line x1="92" y1="43" x2="96.3" y2="28.6" stroke="#14181F" stroke-width="1.6"/>
+            <text x="48" y="79" text-anchor="middle" font-size="6.5" font-weight="700" fill="#4A5568">PWM BLOWER + HEATSINK</text>
+        </svg></div>
+      <div class="inv-name">Official Pi 5 Active Cooler</div>
+      <div class="inv-sub">SC1148 heatsink + PWM temperature blower</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-e">E03</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×0</span><span class="q-full">Full ×1</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <path d="M46,12 L94,12 L94,74 L46,74 L46,42 L40,36 L40,26 L46,22 Z" fill="#14181F" stroke="#14181F" stroke-width="2"/>
+            <rect x="52" y="20" width="36" height="22" rx="2" fill="#FFFFFF"/>
+            <text x="70" y="33" text-anchor="middle" font-size="9" font-weight="800" fill="#14181F">64GB</text>
+            <text x="70" y="40" text-anchor="middle" font-size="5.5" font-weight="700" fill="#D92B2B">U3 • V30 • A2</text>
+            <text x="70" y="62" text-anchor="middle" font-size="6.5" font-weight="700" fill="#FFFFFF">microSDXC</text>
+        </svg></div>
+      <div class="inv-name">64GB microSDXC (U3/A2)</div>
+      <div class="inv-sub">Kingston Canvas Go! Plus • 64-bit RPi OS Lite</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-e">E04</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×1</span><span class="q-full">Full ×1</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="18" y="24" width="104" height="38" rx="3" fill="#EBF4FC" stroke="#14181F" stroke-width="2"/>
+            <rect x="12" y="36" width="10" height="14" rx="1" fill="#CBD5E1" stroke="#14181F" stroke-width="1.5"/>
+            <rect x="56" y="34" width="18" height="18" fill="#14181F" rx="1"/>
+            <rect x="94" y="31" width="22" height="24" fill="#EDF1F5" stroke="#14181F" stroke-width="1.4"/>
+            <circle cx="26.0" cy="28" r="1.4" fill="#C88A1E"/><circle cx="32.5" cy="28" r="1.4" fill="#C88A1E"/><circle cx="39.0" cy="28" r="1.4" fill="#C88A1E"/><circle cx="45.5" cy="28" r="1.4" fill="#C88A1E"/><circle cx="52.0" cy="28" r="1.4" fill="#C88A1E"/><circle cx="58.5" cy="28" r="1.4" fill="#C88A1E"/><circle cx="65.0" cy="28" r="1.4" fill="#C88A1E"/><circle cx="71.5" cy="28" r="1.4" fill="#C88A1E"/><circle cx="78.0" cy="28" r="1.4" fill="#C88A1E"/><circle cx="84.5" cy="28" r="1.4" fill="#C88A1E"/><circle cx="91.0" cy="28" r="1.4" fill="#C88A1E"/><circle cx="97.5" cy="28" r="1.4" fill="#C88A1E"/><circle cx="104.0" cy="28" r="1.4" fill="#C88A1E"/><circle cx="110.5" cy="28" r="1.4" fill="#C88A1E"/>
+            <circle cx="26.0" cy="58" r="1.4" fill="#C88A1E"/><circle cx="32.5" cy="58" r="1.4" fill="#C88A1E"/><circle cx="39.0" cy="58" r="1.4" fill="#C88A1E"/><circle cx="45.5" cy="58" r="1.4" fill="#C88A1E"/><circle cx="52.0" cy="58" r="1.4" fill="#C88A1E"/><circle cx="58.5" cy="58" r="1.4" fill="#C88A1E"/><circle cx="65.0" cy="58" r="1.4" fill="#C88A1E"/><circle cx="71.5" cy="58" r="1.4" fill="#C88A1E"/><circle cx="78.0" cy="58" r="1.4" fill="#C88A1E"/><circle cx="84.5" cy="58" r="1.4" fill="#C88A1E"/><circle cx="91.0" cy="58" r="1.4" fill="#C88A1E"/><circle cx="97.5" cy="58" r="1.4" fill="#C88A1E"/><circle cx="104.0" cy="58" r="1.4" fill="#C88A1E"/><circle cx="110.5" cy="58" r="1.4" fill="#C88A1E"/>
+            <text x="70" y="16" text-anchor="middle" font-size="7" font-weight="800" fill="#0058A3">CAN1 (22/23) • CAN2 (0/1) • 600MHz</text>
+        </svg></div>
+      <div class="inv-name">Teensy 4.1 (DEV-16771)</div>
+      <div class="inv-sub">600 MHz M7, Dual CAN (FlexCAN_T4), 3.3V</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-e">E05</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×1</span><span class="q-full">Full ×2</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="30" y="18" width="80" height="44" rx="3" fill="#EBF4FC" stroke="#14181F" stroke-width="2"/>
+            <rect x="56" y="28" width="22" height="22" rx="1" fill="#14181F"/>
+            <text x="67" y="42" text-anchor="middle" font-size="6" font-weight="700" fill="#FFFFFF">230</text>
+            <rect x="96" y="26" width="14" height="28" fill="#FFFFFF" stroke="#14181F" stroke-width="1.5"/>
+            <text x="103" y="37" text-anchor="middle" font-size="5.5" font-weight="800" fill="#C88A1E">H</text>
+            <text x="103" y="49" text-anchor="middle" font-size="5.5" font-weight="800" fill="#1A7F4B">L</text>
+            <rect x="34" y="66" width="72" height="14" rx="3" fill="#FDECEC" stroke="#D92B2B" stroke-width="1.4"/>
+            <text x="70" y="76" text-anchor="middle" font-size="7.5" font-weight="800" fill="#D92B2B">3.3V ONLY • 120Ω</text>
+        </svg></div>
+      <div class="inv-name">SN65HVD230 CAN Transceiver</div>
+      <div class="inv-sub">Waveshare 3.3V ONLY + onboard 120 Ω term</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-e">E06</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×0</span><span class="q-full">Full ×1</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="38" y="14" width="64" height="58" rx="4" fill="#FDECEC" stroke="#14181F" stroke-width="2"/>
+            <rect x="61" y="34" width="18" height="18" fill="#14181F" rx="1"/>
+            <rect x="36" y="34" width="10" height="16" fill="#FFFFFF" stroke="#14181F" stroke-width="1.4"/>
+            <rect x="94" y="34" width="10" height="16" fill="#FFFFFF" stroke="#14181F" stroke-width="1.4"/>
+            <line x1="70" y1="43" x2="88" y2="43" stroke="#D92B2B" stroke-width="1.8"/>
+            <line x1="70" y1="43" x2="70" y2="22" stroke="#1A7F4B" stroke-width="1.8"/>
+            <text x="90" y="45" font-size="6.5" font-weight="800" fill="#D92B2B">+X</text>
+            <text x="73" y="23" font-size="6.5" font-weight="800" fill="#1A7F4B">+Y</text>
+            <text x="70" y="67" text-anchor="middle" font-size="6.5" font-weight="800" fill="#14181F">BNO086 I2C 0x4A</text>
+        </svg></div>
+      <div class="inv-name">SparkFun BNO086 9-DOF IMU</div>
+      <div class="inv-sub">SEN-22857 hardware-fused • Qwiic I2C 0x4A</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-e">E07</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×3</span><span class="q-full">Full ×12</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <ellipse cx="70" cy="40" rx="38" ry="26" fill="#EDF1F5" stroke="#14181F" stroke-width="2"/>
+            <ellipse cx="70" cy="36" rx="38" ry="22" fill="#FFFFFF" stroke="#14181F" stroke-width="2"/>
+            <ellipse cx="70" cy="36" rx="22" ry="13" fill="#C88A1E" fill-opacity="0.35" stroke="#14181F" stroke-width="1.5"/>
+            <circle cx="70" cy="36" r="5" fill="#CBD5E1" stroke="#14181F" stroke-width="1.6"/>
+            <path d="M104,48 L126,56 M102,53 L124,63 M98,58 L120,70" stroke="#14181F" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="70" y="79" text-anchor="middle" font-size="7" font-weight="800" fill="#14181F">5008 • 12N14P • Ø58mm</text>
+        </svg></div>
+      <div class="inv-name">5008 335KV BLDC Motor</div>
+      <div class="inv-sub">12N14P, 4 mm shaft, 25/30 mm M3 • Rewind</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-e">E08</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×3</span><span class="q-full">Full ×12</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="34" y="10" width="72" height="62" rx="4" fill="#EAF7F0" stroke="#14181F" stroke-width="2"/>
+            <rect x="61" y="32" width="18" height="18" fill="#14181F" rx="1"/>
+            <circle cx="70" cy="41" r="5" fill="none" stroke="#E66A15" stroke-width="1.6"/>
+            <rect x="38" y="16" width="10" height="48" fill="#CBD5E1" stroke="#14181F" stroke-width="1.3"/>
+            <rect x="94" y="28" width="14" height="12" fill="#EDF1F5" stroke="#14181F" stroke-width="1.3"/>
+            <rect x="52" y="64" width="36" height="8" fill="#FFFFFF" stroke="#14181F" stroke-width="1.3"/>
+            <text x="74" y="23" text-anchor="middle" font-size="5.6" font-weight="800" fill="#1A7F4B">AS5047P + FOC</text>
+            <text x="70" y="82" text-anchor="middle" font-size="6.5" font-weight="700" fill="#4A5568">63×58mm • 8–56V</text>
+        </svg></div>
+      <div class="inv-name">MKS XDrive Mini FOC</div>
+      <div class="inv-sub">ODrive v3.6, 8–56V, 1 Mbps CAN, AS5047P</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-e">E09</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×3</span><span class="q-full">Full ×12</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <circle cx="54" cy="42" r="22" fill="#EDF1F5" stroke="#14181F" stroke-width="2"/>
+            <path d="M54,20 A22,22 0 0,1 54,64 Z" fill="#FDECEC" stroke="#14181F" stroke-width="1.6"/>
+            <path d="M54,20 A22,22 0 0,0 54,64 Z" fill="#EBF4FC" stroke="#14181F" stroke-width="1.6"/>
+            <line x1="54" y1="20" x2="54" y2="64" stroke="#14181F" stroke-width="2"/>
+            <text x="42" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="#0058A3">S</text>
+            <text x="66" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="#D92B2B">N</text>
+            <text x="106" y="34" text-anchor="middle" font-size="7.5" font-weight="800" fill="#14181F">Ø6×2.5</text>
+            <text x="106" y="46" text-anchor="middle" font-size="6.5" font-weight="700" fill="#0058A3">DIAMETRIC</text>
+            <text x="106" y="57" text-anchor="middle" font-size="6" fill="#4A5568">(Split side-by-side)</text>
+        </svg></div>
+      <div class="inv-name">6×2.5 mm Diametric Magnet</div>
+      <div class="inv-sub">Incl. w/ XDrive Mini • Split N|S across Ø</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-e">E10</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×1</span><span class="q-full">Full ×2</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <ellipse cx="70" cy="18" rx="30" ry="8" fill="#EDF1F5" stroke="#14181F" stroke-width="1.8"/>
+            <rect x="44" y="18" width="52" height="44" fill="#C88A1E" fill-opacity="0.7" stroke="#14181F" stroke-width="1.8"/>
+            <line x1="44" y1="24" x2="96" y2="24" stroke="#14181F" stroke-width="0.9" stroke-opacity="0.5"/><line x1="44" y1="29" x2="96" y2="29" stroke="#14181F" stroke-width="0.9" stroke-opacity="0.5"/><line x1="44" y1="34" x2="96" y2="34" stroke="#14181F" stroke-width="0.9" stroke-opacity="0.5"/><line x1="44" y1="39" x2="96" y2="39" stroke="#14181F" stroke-width="0.9" stroke-opacity="0.5"/><line x1="44" y1="44" x2="96" y2="44" stroke="#14181F" stroke-width="0.9" stroke-opacity="0.5"/><line x1="44" y1="49" x2="96" y2="49" stroke="#14181F" stroke-width="0.9" stroke-opacity="0.5"/><line x1="44" y1="54" x2="96" y2="54" stroke="#14181F" stroke-width="0.9" stroke-opacity="0.5"/>
+            <ellipse cx="70" cy="62" rx="30" ry="8" fill="#EDF1F5" stroke="#14181F" stroke-width="1.8"/>
+            <text x="70" y="81" text-anchor="middle" font-size="7" font-weight="800" fill="#14181F">24 AWG • 200°C • 395 ft</text>
+        </svg></div>
+      <div class="inv-name">24 AWG Magnet Wire (8 oz)</div>
+      <div class="inv-sub">Remington 24H200P.5 Class-H 200°C (~395 ft)</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-e">E11</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×0</span><span class="q-full">Full ×1</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <path d="M36,24 Q70,18 104,24 Q118,28 118,52 Q116,68 104,68 Q94,68 88,54 L52,54 Q46,68 36,68 Q24,68 22,52 Q22,28 36,24 Z" fill="#EDF1F5" stroke="#14181F" stroke-width="2"/>
+            <circle cx="44" cy="38" r="7" fill="#FFFFFF" stroke="#14181F" stroke-width="1.6"/>
+            <circle cx="84" cy="46" r="6" fill="#FFFFFF" stroke="#14181F" stroke-width="1.6"/>
+            <circle cx="98" cy="34" r="2.6" fill="#0058A3"/><circle cx="104" cy="39" r="2.6" fill="#D92B2B"/>
+            <circle cx="92" cy="39" r="2.6" fill="#1A7F4B"/><circle cx="98" cy="44" r="2.6" fill="#E66A15"/>
+            <rect x="58" y="34" width="24" height="6" rx="2" fill="#CBD5E1" stroke="#14181F" stroke-width="1.2"/>
+        </svg></div>
+      <div class="inv-name">8BitDo Ultimate 2C Gamepad</div>
+      <div class="inv-sub">2.4 GHz USB dongle, Hall sticks • teleop.py</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-e">E12</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×1</span><span class="q-full">Full ×1</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="16" y="32" width="26" height="18" rx="2" fill="#EDF1F5" stroke="#14181F" stroke-width="1.8"/>
+            <text x="29" y="44" text-anchor="middle" font-size="6.5" font-weight="800" fill="#14181F">USB-A</text>
+            <path d="M42,41 C56,41 56,22 70,22 C84,22 84,41 98,41" fill="none" stroke="#14181F" stroke-width="3.2"/>
+            <rect x="98" y="34" width="24" height="14" rx="2" fill="#EBF4FC" stroke="#14181F" stroke-width="1.8"/>
+            <text x="110" y="43.5" text-anchor="middle" font-size="6" font-weight="800" fill="#0058A3">µUSB</text>
+            <text x="70" y="68" text-anchor="middle" font-size="7" font-weight="700" fill="#4A5568">500 Hz COBS DATA + 5V</text>
+        </svg></div>
+      <div class="inv-name">USB-A to Micro-USB Cable</div>
+      <div class="inv-sub">Short data bridge Pi 5 → Teensy 4.1 (500 Hz)</div>
+    </div>
+    </div>
+      <div class="footnote-bar"><b>Drop-In Alternatives:</b> Adafruit BNO085 (#4754, $29.50) is 100% I2C compatible with SparkFun BNO086 (E06); RobotDigg 5008 335KV ($29) is direct stock backup for E07.</div>
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>Electronics & Compute Inventory (E01–E12) • bom/BOM.md</span>
+      <span>Page 5 of 18</span>
+    </div>
+    
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-orange">PARTS INVENTORY 4/6</span>
+        <span class="ph-title">Power, Safety & Protection (W01–W09)</span>
+      </div>
+      <div class="ph-num">06</div>
+    </div>
+    
+      <div class="section-intro">24 V LiPo power source, isolated 5 V Pi 5 regulator, star-wired CANPDB, regenerative-braking bulk caps &amp; TVS clamp, and MAXI inline fuse protection matching <code>bom/BOM.md</code> and <code>electronics/WIRING.md</code>.</div>
+      <div class="inv-grid-3x3">
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-w">W01</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×1</span><span class="q-full">Full ×1</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="18" y="20" width="84" height="46" rx="4" fill="#EBF4FC" stroke="#14181F" stroke-width="2"/>
+            <text x="60" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#14181F">6S 5000mAh</text>
+            <text x="60" y="54" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0058A3">22.2V • 65C LiPo</text>
+            <path d="M102,34 L116,34" stroke="#D92B2B" stroke-width="3.2"/><path d="M102,42 L116,42" stroke="#14181F" stroke-width="3.2"/>
+            <rect x="115" y="30" width="12" height="16" rx="2" fill="#C88A1E" stroke="#14181F" stroke-width="1.5"/>
+            <text x="121" y="57" text-anchor="middle" font-size="6" font-weight="800" fill="#14181F">XT90</text>
+        </svg></div>
+      <div class="inv-name">CNHL 6S 5000mAh 65C LiPo</div>
+      <div class="inv-sub">22.2V nom / 25.2V max, XT90 • Absorbs regen</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-w">W02</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×1</span><span class="q-full">Full ×1</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="26" y="14" width="88" height="58" rx="6" fill="#EDF1F5" stroke="#14181F" stroke-width="2"/>
+            <rect x="34" y="22" width="52" height="32" rx="2" fill="#14181F"/>
+            <text x="60" y="36" text-anchor="middle" font-size="8" font-weight="800" fill="#4ADE80">22.8V 6S</text>
+            <text x="60" y="48" text-anchor="middle" font-size="6.5" fill="#FFFFFF">200W • 8A BAL</text>
+            <circle cx="100" cy="38" r="8" fill="#FFFFFF" stroke="#14181F" stroke-width="1.6"/>
+            <text x="70" y="81" text-anchor="middle" font-size="6.5" font-weight="700" fill="#4A5568">iSDT Q6 NANO (1–6S)</text>
+        </svg></div>
+      <div class="inv-name">iSDT Q6 Nano 200W Charger</div>
+      <div class="inv-sub">1–6S 8A balance charger, XT60 DC input</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-w">W03</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×0</span><span class="q-full">Full ×1</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="36" y="20" width="68" height="44" rx="4" fill="#FFF4EB" stroke="#14181F" stroke-width="2"/>
+            <line x1="12" y1="34" x2="36" y2="34" stroke="#D92B2B" stroke-width="2.5"/>
+            <line x1="12" y1="48" x2="36" y2="48" stroke="#14181F" stroke-width="2.5"/>
+            <line x1="104" y1="34" x2="128" y2="34" stroke="#E66A15" stroke-width="2.5"/>
+            <line x1="104" y1="48" x2="128" y2="48" stroke="#14181F" stroke-width="2.5"/>
+            <text x="70" y="38" text-anchor="middle" font-size="9" font-weight="800" fill="#14181F">5V / 5A</text>
+            <text x="70" y="52" text-anchor="middle" font-size="6.8" font-weight="700" fill="#E66A15">UBEC 6–36V IN</text>
+        </svg></div>
+      <div class="inv-name">Hobbywing UBEC 5A Air</div>
+      <div class="inv-sub">6–36V in → isolated 5.0V / 5A cont for Pi 5</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-w">W04</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×0</span><span class="q-full">Full ×1</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="28" y="28" width="38" height="28" rx="4" fill="#CBD5E1" stroke="#14181F" stroke-width="2"/>
+            <rect x="66" y="22" width="46" height="40" rx="3" fill="#EBF4FC" stroke="#14181F" stroke-width="2"/>
+            <circle cx="96" cy="34" r="3.5" fill="#D92B2B" stroke="#14181F" stroke-width="1.2"/>
+            <circle cx="96" cy="50" r="3.5" fill="#14181F"/>
+            <text x="80" y="37" text-anchor="middle" font-size="6.5" font-weight="800" fill="#D92B2B">+5V</text>
+            <text x="80" y="53" text-anchor="middle" font-size="6.5" font-weight="800" fill="#14181F">GND</text>
+            <text x="47" y="45" text-anchor="middle" font-size="7" font-weight="800" fill="#14181F">USB-C</text>
+        </svg></div>
+      <div class="inv-name">Adafruit USB-C Breakout</div>
+      <div class="inv-sub">#5978 male USB-C plug for 18 AWG UBEC lead</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-w">W05</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×0</span><span class="q-full">Full ×1</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="28" y="14" width="84" height="58" rx="4" fill="#EDF1F5" stroke="#14181F" stroke-width="2"/>
+            <rect x="36" y="20" width="68" height="11" rx="1.5" fill="#FDECEC" stroke="#D92B2B" stroke-width="1.4"/>
+            <rect x="36" y="35" width="68" height="11" rx="1.5" fill="#CBD5E1" stroke="#14181F" stroke-width="1.4"/>
+            <text x="70" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#D92B2B">+24V BUS BAR</text>
+            <text x="70" y="43" text-anchor="middle" font-size="6.5" font-weight="800" fill="#14181F">GND BUS BAR</text>
+            <rect x="38" y="52" width="18" height="12" fill="#FFFFFF" stroke="#0058A3" stroke-width="1.4"/>
+            <rect x="61" y="52" width="18" height="12" fill="#FFFFFF" stroke="#0058A3" stroke-width="1.4"/>
+            <rect x="84" y="52" width="18" height="12" fill="#FFFFFF" stroke="#0058A3" stroke-width="1.4"/>
+            <text x="70" y="82" text-anchor="middle" font-size="6.5" font-weight="700" fill="#0058A3">PDB + JST-GH CAN HUB</text>
+        </svg></div>
+      <div class="inv-name">MATEKSYS CANPDB (2S–12S)</div>
+      <div class="inv-sub">High-current 24V PDB + JST-GH CAN hub</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-w">W06</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×0</span><span class="q-full">Full ×2</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="42" y="14" width="42" height="48" rx="5" fill="#14181F"/>
+            <rect x="72" y="14" width="10" height="48" fill="#CBD5E1"/>
+            <text x="77" y="42" text-anchor="middle" font-size="11" font-weight="900" fill="#14181F">−</text>
+            <text x="57" y="36" text-anchor="middle" font-size="6.4" font-weight="800" fill="#FFFFFF">1000µF</text>
+            <text x="57" y="48" text-anchor="middle" font-size="6.8" font-weight="700" fill="#C88A1E">35V</text>
+            <line x1="56" y1="62" x2="56" y2="78" stroke="#D92B2B" stroke-width="2.4"/>
+            <line x1="74" y1="62" x2="74" y2="74" stroke="#14181F" stroke-width="2.4"/>
+            <text x="106" y="42" text-anchor="middle" font-size="7" font-weight="800" fill="#14181F">LOW-ESR</text>
+            <text x="106" y="53" text-anchor="middle" font-size="6.5" fill="#4A5568">Stripe = GND</text>
+        </svg></div>
+      <div class="inv-name">1000 µF 35V Low-ESR Cap</div>
+      <div class="inv-sub">Panasonic FC-Series • 2× across PDB 24V/GND</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-w">W07</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×0</span><span class="q-full">Full ×2</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <line x1="16" y1="42" x2="42" y2="42" stroke="#14181F" stroke-width="3"/>
+            <line x1="98" y1="42" x2="124" y2="42" stroke="#D92B2B" stroke-width="3"/>
+            <rect x="42" y="24" width="56" height="36" rx="3" fill="#14181F"/>
+            <rect x="82" y="24" width="10" height="36" fill="#CBD5E1"/>
+            <text x="62" y="45" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">SMBJ28A</text>
+            <text x="90" y="17" text-anchor="middle" font-size="6.5" font-weight="800" fill="#D92B2B">Band → +24V</text>
+            <text x="70" y="75" text-anchor="middle" font-size="6.8" font-weight="700" fill="#4A5568">28V / 600W TVS CLAMP</text>
+        </svg></div>
+      <div class="inv-name">SMBJ28A 28V TVS Diode</div>
+      <div class="inv-sub">Littelfuse 600W clamp (1 on PDB + 1 spare)</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-w">W08</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×1</span><span class="q-full">Full ×1</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <line x1="10" y1="44" x2="36" y2="44" stroke="#D92B2B" stroke-width="5"/>
+            <line x1="104" y1="44" x2="130" y2="44" stroke="#D92B2B" stroke-width="5"/>
+            <rect x="36" y="20" width="68" height="44" rx="6" fill="#EDF1F5" stroke="#14181F" stroke-width="2"/>
+            <rect x="46" y="28" width="48" height="28" rx="3" fill="#FFFFFF" stroke="#14181F" stroke-width="1.5"/>
+            <text x="70" y="44.5" text-anchor="middle" font-size="6.6" font-weight="800" fill="#14181F">MAXI 8 AWG</text>
+        </svg></div>
+      <div class="inv-name">MAXI Inline Fuse Holder</div>
+      <div class="inv-sub">Del City 8 AWG weather-resistant (20–60A)</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-w">W09</span>
+        <span class="qty-pills"><span class="q-p1">P1 1×30A</span><span class="q-full">Full 1×60A+30A</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="20" y="16" width="42" height="34" rx="4" fill="#EAF7F0" stroke="#1A7F4B" stroke-width="2"/>
+            <rect x="28" y="50" width="8" height="18" fill="#CBD5E1" stroke="#14181F" stroke-width="1.4"/>
+            <rect x="46" y="50" width="8" height="18" fill="#CBD5E1" stroke="#14181F" stroke-width="1.4"/>
+            <text x="41" y="37" text-anchor="middle" font-size="10" font-weight="900" fill="#1A7F4B">30A</text>
+            <text x="41" y="78" text-anchor="middle" font-size="6.5" font-weight="700" fill="#1A7F4B">Phase 1</text>
+            <rect x="78" y="16" width="42" height="34" rx="4" fill="#EBF4FC" stroke="#0058A3" stroke-width="2"/>
+            <rect x="86" y="50" width="8" height="18" fill="#CBD5E1" stroke="#14181F" stroke-width="1.4"/>
+            <rect x="104" y="50" width="8" height="18" fill="#CBD5E1" stroke="#14181F" stroke-width="1.4"/>
+            <text x="99" y="37" text-anchor="middle" font-size="10" font-weight="900" fill="#0058A3">60A</text>
+            <text x="99" y="78" text-anchor="middle" font-size="6.5" font-weight="700" fill="#0058A3">Full 12-DOF</text>
+        </svg></div>
+      <div class="inv-name">30A & 60A MAXI Fuses</div>
+      <div class="inv-sub">Littelfuse 32V: 30A (P1) / 60A (Full robot)</div>
+    </div>
+    </div>
+      <div class="footnote-bar"><b>Why 6S LiPo over Power-Tool Packs?</b> Raw 6S LiPo cells natively absorb regenerative braking spikes during trot landings without tripping an internal BMS over-voltage disconnect.</div>
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>Power & Safety Inventory (W01–W09) • bom/BOM.md</span>
+      <span>Page 6 of 18</span>
+    </div>
+    
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-orange">PARTS INVENTORY 5/6</span>
+        <span class="ph-title">E-Stop, Connectors, Wire & Harnesses (W10–W14)</span>
+      </div>
+      <div class="ph-num">07</div>
+    </div>
+    
+      <div class="section-intro">Hardware emergency-stop kill path, anti-spark battery disconnect, per-actuator XT30 smoke-test drops, silicone power wire, and pre-crimped JST-GH/SH signal cables.</div>
+      <div class="inv-grid-3x2">
+        
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-w">W10</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×1</span><span class="q-full">Full ×1</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <ellipse cx="70" cy="24" rx="28" ry="12" fill="#D92B2B" stroke="#14181F" stroke-width="2"/>
+            <rect x="58" y="34" width="24" height="14" fill="#C88A1E" stroke="#14181F" stroke-width="1.8"/>
+            <rect x="44" y="48" width="52" height="24" rx="2" fill="#EDF1F5" stroke="#14181F" stroke-width="2"/>
+            <text x="70" y="27" text-anchor="middle" font-size="7.5" font-weight="900" fill="#FFFFFF">E-STOP</text>
+            <text x="70" y="63" text-anchor="middle" font-size="5.8" font-weight="800" fill="#14181F">1NO+1NC • Ø22</text>
+        </svg></div>
+      <div class="inv-name">22 mm Mushroom E-Stop</div>
+      <div class="inv-sub">DFRobot latching twist-release 1NO+1NC 10A</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-w">W11</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×0</span><span class="q-full">Full ×1</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="38" y="12" width="64" height="46" rx="4" fill="#EDF1F5" stroke="#14181F" stroke-width="2"/>
+            <text x="70" y="32" text-anchor="middle" font-size="9.5" font-weight="900" fill="#14181F">24V 70A</text>
+            <text x="70" y="46" text-anchor="middle" font-size="6.8" font-weight="700" fill="#4A5568">SPST-NO RELAY</text>
+            <rect x="46" y="58" width="8" height="16" fill="#C88A1E" stroke="#14181F" stroke-width="1.3"/>
+            <rect x="60" y="58" width="6" height="14" fill="#CBD5E1" stroke="#14181F" stroke-width="1.3"/>
+            <rect x="74" y="58" width="6" height="14" fill="#CBD5E1" stroke="#14181F" stroke-width="1.3"/>
+            <rect x="86" y="58" width="8" height="16" fill="#C88A1E" stroke="#14181F" stroke-width="1.3"/>
+            <text x="70" y="83" text-anchor="middle" font-size="6" font-weight="700" fill="#4A5568">30 / 87 LOAD • 85 / 86 COIL</text>
+        </svg></div>
+      <div class="inv-name">TE 24V 70A SPST-NO Relay</div>
+      <div class="inv-sub">Maxi ISO contactor (1-1393304-1) for 24V bus</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-w">W12</span>
+        <span class="qty-pills"><span class="q-p1">P1 1/2/5pr</span><span class="q-full">Full 1/2/15pr</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="14" y="18" width="38" height="32" rx="4" fill="#C88A1E" stroke="#14181F" stroke-width="1.8"/>
+            <text x="33" y="37" text-anchor="middle" font-size="7.5" font-weight="900" fill="#14181F">XT90-S</text>
+            <rect x="58" y="24" width="32" height="26" rx="3" fill="#C88A1E" fill-opacity="0.7" stroke="#14181F" stroke-width="1.8"/>
+            <text x="74" y="40" text-anchor="middle" font-size="7.5" font-weight="800" fill="#14181F">XT60H</text>
+            <rect x="96" y="30" width="28" height="20" rx="3" fill="#C88A1E" fill-opacity="0.5" stroke="#14181F" stroke-width="1.8"/>
+            <text x="110" y="43" text-anchor="middle" font-size="7" font-weight="800" fill="#14181F">XT30</text>
+            <text x="70" y="70" text-anchor="middle" font-size="6.8" font-weight="700" fill="#4A5568">Anti-Spark Main + Per-FOC</text>
+        </svg></div>
+      <div class="inv-name">XT90-S, XT60H & XT30 Kit</div>
+      <div class="inv-sub">Anti-spark main + charger + 12× FOC drops</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-w">W13</span>
+        <span class="qty-pills"><span class="q-p1">P1 3 sets</span><span class="q-full">Full 12 sets</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <circle cx="48" cy="40" r="22" fill="none" stroke="#D92B2B" stroke-width="5"/>
+            <circle cx="48" cy="40" r="14" fill="none" stroke="#D92B2B" stroke-width="3.5"/>
+            <circle cx="92" cy="40" r="22" fill="none" stroke="#14181F" stroke-width="5"/>
+            <circle cx="92" cy="40" r="14" fill="none" stroke="#14181F" stroke-width="3.5"/>
+            <text x="70" y="76" text-anchor="middle" font-size="7.5" font-weight="800" fill="#14181F">12 / 16 / 22 AWG SILICONE</text>
+        </svg></div>
+      <div class="inv-name">Silicone Wire (12/16/22G)</div>
+      <div class="inv-sub">1 ft Red + 1 ft Black tinned copper sets</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-w">W14</span>
+        <span class="qty-pills"><span class="q-p1">P1 1+1 pk</span><span class="q-full">Full 2+1 pk</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="18" y="20" width="22" height="28" rx="2" fill="#FFFFFF" stroke="#14181F" stroke-width="1.8"/>
+            <line x1="40" y1="26" x2="96" y2="26" stroke="#C88A1E" stroke-width="2.2"/>
+            <line x1="40" y1="34" x2="96" y2="34" stroke="#1A7F4B" stroke-width="2.2"/>
+            <line x1="40" y1="42" x2="96" y2="42" stroke="#14181F" stroke-width="2.2"/>
+            <rect x="96" y="20" width="22" height="28" rx="2" fill="#FFFFFF" stroke="#14181F" stroke-width="1.8"/>
+            <rect x="24" y="58" width="24" height="10" rx="2" fill="#D92B2B" stroke="#14181F" stroke-width="1.2"/>
+            <rect x="54" y="58" width="24" height="10" rx="2" fill="#14181F"/>
+            <rect x="84" y="58" width="24" height="10" rx="2" fill="#0058A3" stroke="#14181F" stroke-width="1.2"/>
+            <text x="70" y="81" text-anchor="middle" font-size="6.5" font-weight="700" fill="#4A5568">JST-GH/SH + HEAT SHRINK</text>
+        </svg></div>
+      <div class="inv-name">JST-GH/SH + Heat Shrink</div>
+      <div class="inv-sub">Pre-crimped CAN/Qwiic leads + polyolefin</div>
+    </div>
+    
+        <div class="inv-card summary-card">
+          <div class="sum-title">SILICONE WIRE ORDER GUIDE</div>
+          <div class="sum-block">
+            <div class="sum-h">Phase 1 (3 sets = 3 ft R + 3 ft B):</div>
+            <div class="sum-line">• 1× <b>12 AWG</b> (Battery → Fuse → FOCs)</div>
+            <div class="sum-line">• 1× <b>16 AWG</b> (3× XT30 motor power)</div>
+            <div class="sum-line">• 1× <b>22 AWG</b> (CAN1 + E-Stop logic)</div>
+          </div>
+          <div class="sum-block">
+            <div class="sum-h">Full 12-DOF (12 sets total):</div>
+            <div class="sum-line">• 2× <b>12 AWG</b> (Main 24V bus / relay)</div>
+            <div class="sum-line">• 7× <b>16 AWG</b> (12× XT30 FOC drops)</div>
+            <div class="sum-line">• 3× <b>22 AWG</b> (Twisted CAN1 &amp; CAN2)</div>
+          </div>
+        </div>
+      </div>
+
+      <table class="ikea-table" style="margin-top:4mm;">
+        <thead>
+          <tr><th>Circuit</th><th>Wire Gauge</th><th>Connector</th><th>Peak Current</th><th>Color Code</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Battery → Fuse → 70A Relay → PDB</b></td><td><code>10–12 AWG</code></td><td>XT90-S, M5 lugs</td><td>60 A cont / 120 A pk</td><td>Red (+24V), Black (GND)</td></tr>
+          <tr><td><b>PDB → Each MKS XDrive Mini (×12)</b></td><td><code>16 AWG</code></td><td>XT30 (per-FOC)</td><td>10 A cont / 25 A pk</td><td>Red (+24V), Black (GND)</td></tr>
+          <tr><td><b>5008 BLDC Motor Phases (×36)</b></td><td><code>16–18 AWG</code></td><td>Direct solder / 3.5 mm</td><td>25 A peak phase</td><td>Black / Sleeve U, V, W</td></tr>
+          <tr><td><b>PDB → 5V/5A UBEC → Pi 5</b></td><td><code>20G in / 18G out</code></td><td>USB-C plug (#5978)</td><td>1.5 A @24V / 5 A @5V</td><td>Red/Orange (+5V), Black</td></tr>
+          <tr><td><b>Dual 1 Mbps CAN1 &amp; CAN2</b></td><td><code>22–24 AWG twisted</code></td><td>JST-GH 4-pin</td><td>&lt; 50 mA</td><td>Yel (CANH), Grn (CANL), Blk</td></tr>
+          <tr><td><b>BNO086 I2C &amp; E-Stop Logic</b></td><td><code>24–26 AWG</code></td><td>JST-SH (Qwiic) / NC</td><td>&lt; 20 mA</td><td>Qwiic std / Red-Blk NC</td></tr>
+        </tbody>
+      </table>
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>Power & Wiring Inventory (W10–W14) • electronics/WIRING.md</span>
+      <span>Page 7 of 18</span>
+    </div>
+    
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-dark">PARTS INVENTORY 6/6</span>
+        <span class="ph-title">Mechanical Hardware, Bearings, Belts & Fasteners (M01–M08)</span>
+      </div>
+      <div class="ph-num">08</div>
+    </div>
+    
+      <div class="section-intro">Precision bearings, 3K carbon-fiber frame tubes, HTD 3M timing drive, and M3/M2.5 fasteners matching <code>bom/BOM.md</code> and <code>cad/src/params.py</code>. *Order 3× 100-packs M3×5.7 mm inserts (BOM baseline); add 1× pack if populating all optional tray &amp; M3×4 backplate bosses (340 full schedule).</div>
+      <div class="inv-grid-4x2">
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-m">M01</span>
+        <span class="qty-pills"><span class="q-p1">P1 4 (3 u)</span><span class="q-full">Full 12 pcs</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <circle cx="52" cy="43" r="30" fill="#CBD5E1" stroke="#14181F" stroke-width="2"/>
+            <circle cx="52" cy="43" r="24" fill="#4A5568" stroke="#14181F" stroke-width="1.5"/>
+            <circle cx="52" cy="43" r="19" fill="#EDF1F5" stroke="#14181F" stroke-width="1.5"/>
+            <circle cx="52" cy="43" r="15" fill="#FFFFFF" stroke="#14181F" stroke-width="2"/>
+            <text x="108" y="34" text-anchor="middle" font-size="8" font-weight="800" fill="#14181F">6808-2RS</text>
+            <text x="108" y="47" text-anchor="middle" font-size="7" font-weight="700" fill="#0058A3">40×52×7</text>
+            <text x="108" y="58" text-anchor="middle" font-size="6.5" fill="#4A5568">mm (1/QDD)</text>
+        </svg></div>
+      <div class="inv-name">6808-2RS Main Bearings</div>
+      <div class="inv-sub">40×52×7 mm thin-section (4-pk; 1/actuator)</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-m">M02</span>
+        <span class="qty-pills"><span class="q-p1">P1 20 (18u)</span><span class="q-full">Full 80 (72u)</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <circle cx="44" cy="43" r="21" fill="#CBD5E1" stroke="#14181F" stroke-width="2"/>
+            <circle cx="44" cy="43" r="15" fill="#4A5568" stroke="#14181F" stroke-width="1.4"/>
+            <circle cx="44" cy="43" r="8" fill="#FFFFFF" stroke="#14181F" stroke-width="2"/>
+            <rect x="78" y="25" width="12" height="36" rx="1" fill="#CBD5E1" stroke="#14181F" stroke-width="1.8"/>
+            <rect x="91" y="25" width="12" height="36" rx="1" fill="#EDF1F5" stroke="#14181F" stroke-width="1.8"/>
+            <text x="91" y="18" text-anchor="middle" font-size="7" font-weight="800" fill="#0058A3">2× STACKED</text>
+            <text x="91" y="75" text-anchor="middle" font-size="6.8" font-weight="700" fill="#14181F">8×16×5 (10mm)</text>
+        </svg></div>
+      <div class="inv-name">688-2RS Planet Bearings</div>
+      <div class="inv-sub">8×16×5 mm dual-stacked (20-pk; 6/actuator)</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-m">M03</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×0</span><span class="q-full">Full ×2</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="16" y="30" width="102" height="22" fill="#4A5568" stroke="#14181F" stroke-width="2"/>
+            <line x1="22" y1="30" x2="34" y2="52" stroke="#14181F" stroke-width="1.1" stroke-opacity="0.45"/><line x1="34" y1="30" x2="46" y2="52" stroke="#14181F" stroke-width="1.1" stroke-opacity="0.45"/><line x1="46" y1="30" x2="58" y2="52" stroke="#14181F" stroke-width="1.1" stroke-opacity="0.45"/><line x1="58" y1="30" x2="70" y2="52" stroke="#14181F" stroke-width="1.1" stroke-opacity="0.45"/><line x1="70" y1="30" x2="82" y2="52" stroke="#14181F" stroke-width="1.1" stroke-opacity="0.45"/><line x1="82" y1="30" x2="94" y2="52" stroke="#14181F" stroke-width="1.1" stroke-opacity="0.45"/><line x1="94" y1="30" x2="106" y2="52" stroke="#14181F" stroke-width="1.1" stroke-opacity="0.45"/><line x1="106" y1="30" x2="118" y2="52" stroke="#14181F" stroke-width="1.1" stroke-opacity="0.45"/>
+            <ellipse cx="118" cy="41" rx="5" ry="11" fill="#EDF1F5" stroke="#14181F" stroke-width="1.8"/>
+            <ellipse cx="118" cy="41" rx="3" ry="8" fill="#FFFFFF" stroke="#14181F" stroke-width="1.2"/>
+            <line x1="16" y1="64" x2="118" y2="64" stroke="#0058A3" stroke-width="1.5"/>
+            <text x="68" y="77" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0058A3">Ø16×14 → CUT 460 mm</text>
+        </svg></div>
+      <div class="inv-name">3K Carbon Fiber Tubes</div>
+      <div class="inv-sub">16 OD × 14 ID × 500 mm (wet-cut to 460 mm)</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-m">M04</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×1</span><span class="q-full">Full ×4</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="18" y="22" width="104" height="36" rx="18" fill="none" stroke="#14181F" stroke-width="6.5"/>
+            <rect x="18" y="22" width="104" height="36" rx="18" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="70" y="43" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14181F">480-3M-09</text>
+            <text x="70" y="74" text-anchor="middle" font-size="7" font-weight="700" fill="#4A5568">160T • 9 mm WIDE • HTD 3M</text>
+        </svg></div>
+      <div class="inv-name">HTD 3M Timing Belts</div>
+      <div class="inv-sub">480-3M-09 closed loop • 160T, 9 mm wide</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-m">M05</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×2</span><span class="q-full">Full ×8</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <circle cx="52" cy="42" r="24" fill="#EDF1F5" stroke="#14181F" stroke-width="2"/>
+            <circle cx="52" cy="42" r="19" fill="#CBD5E1" stroke="#14181F" stroke-width="1.5" stroke-dasharray="4 2.5"/>
+            <circle cx="52" cy="42" r="7" fill="#FFFFFF" stroke="#14181F" stroke-width="1.8"/>
+            <text x="106" y="34" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14181F">20T HTD3M</text>
+            <text x="106" y="47" text-anchor="middle" font-size="7" font-weight="700" fill="#0058A3">ALUMINUM</text>
+            <text x="106" y="59" text-anchor="middle" font-size="6.5" fill="#4A5568">2 / LEG (1:1)</text>
+        </svg></div>
+      <div class="inv-name">HTD 3M 20T Pulleys</div>
+      <div class="inv-sub">Aluminum, 10 mm width (drive + driven/leg)</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-m">M06</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×1 kit</span><span class="q-full">Full ×1 kit</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="20" y="20" width="12" height="16" rx="1.5" fill="#4A5568" stroke="#14181F" stroke-width="1.8"/>
+            <rect x="32" y="24" width="44" height="8" fill="#CBD5E1" stroke="#14181F" stroke-width="1.6"/>
+            <line x1="38" y1="24" x2="36" y2="32" stroke="#14181F" stroke-width="1"/><line x1="42" y1="24" x2="40" y2="32" stroke="#14181F" stroke-width="1"/><line x1="46" y1="24" x2="44" y2="32" stroke="#14181F" stroke-width="1"/><line x1="50" y1="24" x2="48" y2="32" stroke="#14181F" stroke-width="1"/><line x1="54" y1="24" x2="52" y2="32" stroke="#14181F" stroke-width="1"/><line x1="58" y1="24" x2="56" y2="32" stroke="#14181F" stroke-width="1"/><line x1="62" y1="24" x2="60" y2="32" stroke="#14181F" stroke-width="1"/><line x1="66" y1="24" x2="64" y2="32" stroke="#14181F" stroke-width="1"/><line x1="70" y1="24" x2="68" y2="32" stroke="#14181F" stroke-width="1"/>
+            <polygon points="94,20 104,20 109,28 104,36 94,36 89,28" fill="#EDF1F5" stroke="#14181F" stroke-width="1.6"/>
+            <circle cx="99" cy="28" r="3.5" fill="#FFFFFF" stroke="#14181F" stroke-width="1.4"/>
+            <circle cx="99" cy="54" r="9" fill="#EDF1F5" stroke="#14181F" stroke-width="1.6"/>
+            <circle cx="99" cy="54" r="4" fill="#FFFFFF" stroke="#14181F" stroke-width="1.4"/>
+            <text x="48" y="58" text-anchor="middle" font-size="7.5" font-weight="800" fill="#14181F">M3×6–30 SHCS</text>
+            <text x="48" y="69" text-anchor="middle" font-size="6.5" fill="#4A5568">Grade 12.9 + Nuts/Washers</text>
+        </svg></div>
+      <div class="inv-name">M3 SHCS Assortment Kit</div>
+      <div class="inv-sub">Grade 12.9 M3×6–30 mm + nuts/washers (~400)</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-m">M07</span>
+        <span class="qty-pills"><span class="q-p1">P1 1 pk*</span><span class="q-full">Full 3–4 pk*</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="32" y="22" width="38" height="36" rx="2" fill="#C88A1E" fill-opacity="0.75" stroke="#14181F" stroke-width="2"/>
+            <line x1="36" y1="22" x2="42" y2="58" stroke="#14181F" stroke-width="1"/><line x1="42" y1="22" x2="48" y2="58" stroke="#14181F" stroke-width="1"/><line x1="48" y1="22" x2="54" y2="58" stroke="#14181F" stroke-width="1"/><line x1="54" y1="22" x2="60" y2="58" stroke="#14181F" stroke-width="1"/><line x1="60" y1="22" x2="66" y2="58" stroke="#14181F" stroke-width="1"/>
+            <line x1="42" y1="22" x2="36" y2="58" stroke="#14181F" stroke-width="1"/><line x1="48" y1="22" x2="42" y2="58" stroke="#14181F" stroke-width="1"/><line x1="54" y1="22" x2="48" y2="58" stroke="#14181F" stroke-width="1"/><line x1="60" y1="22" x2="54" y2="58" stroke="#14181F" stroke-width="1"/><line x1="66" y1="22" x2="60" y2="58" stroke="#14181F" stroke-width="1"/>
+            <rect x="44" y="31" width="14" height="18" fill="#FFFFFF" stroke="#14181F" stroke-width="1.3"/>
+            <text x="104" y="34" text-anchor="middle" font-size="8" font-weight="800" fill="#14181F">M3×5.7 mm</text>
+            <text x="104" y="47" text-anchor="middle" font-size="7" font-weight="700" fill="#C88A1E">KNURLED BRASS</text>
+            <text x="104" y="59" text-anchor="middle" font-size="6.5" fill="#4A5568">Ø4.2mm Pocket</text>
+        </svg></div>
+      <div class="inv-name">M3×5.7 Brass Inserts</div>
+      <div class="inv-sub">Knurled for Ø4.2 mm pockets (100-packs)</div>
+    </div>
+    
+    <div class="inv-card vec-card">
+      <div class="inv-top">
+        <span class="id-badge id-m">M08</span>
+        <span class="qty-pills"><span class="q-p1">P1 ×0</span><span class="q-full">Full ×1 kit</span></span>
+      </div>
+      <div class="inv-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 86" width="100%" height="100%" style="display:block;">
+            <rect x="24" y="24" width="16" height="34" rx="1" fill="#14181F"/>
+            <rect x="29" y="14" width="6" height="10" fill="#4A5568" stroke="#14181F" stroke-width="1.2"/>
+            <rect x="52" y="30" width="16" height="28" rx="1" fill="#14181F"/>
+            <rect x="57" y="20" width="6" height="10" fill="#4A5568" stroke="#14181F" stroke-width="1.2"/>
+            <text x="104" y="34" text-anchor="middle" font-size="8" font-weight="800" fill="#14181F">M2.5 NYLON</text>
+            <text x="104" y="47" text-anchor="middle" font-size="7" font-weight="700" fill="#0058A3">ISOLATED</text>
+            <text x="104" y="59" text-anchor="middle" font-size="6.5" fill="#4A5568">Pi 5 / Teensy / IMU</text>
+        </svg></div>
+      <div class="inv-name">M2.5 Nylon Standoff Kit</div>
+      <div class="inv-sub">Adafruit #3299 (380-pc) Pi 5 / Teensy / IMU</div>
+    </div>
+    </div>
+      <div class="scale-guide-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 58" width="180mm" height="58mm" style="display:block; margin:0 auto;"><rect x="0" y="0" width="180" height="58" rx="2.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.4"/><text x="4" y="6.0" font-size="2.95" font-weight="800" fill="#14181F">1:1 TRUE-SCALE FASTENER &amp; INSERT CHECKER (PRINT AT 100% — HOLD SCREWS ON PAGE)</text><rect x="11.75" y="11.50" width="5.5" height="3.0" rx="0.4" fill="#14181F"/><rect x="13.00" y="14.50" width="3.0" height="6.00" fill="#4A5568" stroke="#14181F" stroke-width="0.3"/><line x1="13.00" y1="15.90" x2="16.00" y2="16.30" stroke="#FFFFFF" stroke-width="0.25"/><line x1="13.00" y1="17.30" x2="16.00" y2="17.70" stroke="#FFFFFF" stroke-width="0.25"/><line x1="13.00" y1="18.70" x2="16.00" y2="19.10" stroke="#FFFFFF" stroke-width="0.25"/><text x="14.50" y="24.30" text-anchor="middle" font-size="2.9" font-weight="800" fill="#0058A3">M3×6</text><text x="14.50" y="27.40" text-anchor="middle" font-size="2.0" fill="#4A5568">Sun gear, 6808 retainer</text><rect x="32.25" y="11.50" width="5.5" height="3.0" rx="0.4" fill="#14181F"/><rect x="33.50" y="14.50" width="3.0" height="8.00" fill="#4A5568" stroke="#14181F" stroke-width="0.3"/><line x1="33.50" y1="15.90" x2="36.50" y2="16.30" stroke="#FFFFFF" stroke-width="0.25"/><line x1="33.50" y1="17.30" x2="36.50" y2="17.70" stroke="#FFFFFF" stroke-width="0.25"/><line x1="33.50" y1="18.70" x2="36.50" y2="19.10" stroke="#FFFFFF" stroke-width="0.25"/><line x1="33.50" y1="20.10" x2="36.50" y2="20.50" stroke="#FFFFFF" stroke-width="0.25"/><text x="35.00" y="26.30" text-anchor="middle" font-size="2.9" font-weight="800" fill="#0058A3">M3×8</text><text x="35.00" y="29.40" text-anchor="middle" font-size="2.0" fill="#4A5568">5008 motor stator</text><rect x="52.75" y="11.50" width="5.5" height="3.0" rx="0.4" fill="#14181F"/><rect x="54.00" y="14.50" width="3.0" height="12.00" fill="#4A5568" stroke="#14181F" stroke-width="0.3"/><line x1="54.00" y1="15.90" x2="57.00" y2="16.30" stroke="#FFFFFF" stroke-width="0.25"/><line x1="54.00" y1="17.30" x2="57.00" y2="17.70" stroke="#FFFFFF" stroke-width="0.25"/><line x1="54.00" y1="18.70" x2="57.00" y2="19.10" stroke="#FFFFFF" stroke-width="0.25"/><line x1="54.00" y1="20.10" x2="57.00" y2="20.50" stroke="#FFFFFF" stroke-width="0.25"/><line x1="54.00" y1="21.50" x2="57.00" y2="21.90" stroke="#FFFFFF" stroke-width="0.25"/><line x1="54.00" y1="22.90" x2="57.00" y2="23.30" stroke="#FFFFFF" stroke-width="0.25"/><line x1="54.00" y1="24.30" x2="57.00" y2="24.70" stroke="#FFFFFF" stroke-width="0.25"/><text x="55.50" y="30.30" text-anchor="middle" font-size="2.9" font-weight="800" fill="#0058A3">M3×12</text><text x="55.50" y="33.40" text-anchor="middle" font-size="2.0" fill="#4A5568">QDD housing & backplate</text><rect x="73.25" y="11.50" width="5.5" height="3.0" rx="0.4" fill="#14181F"/><rect x="74.50" y="14.50" width="3.0" height="16.00" fill="#4A5568" stroke="#14181F" stroke-width="0.3"/><line x1="74.50" y1="15.90" x2="77.50" y2="16.30" stroke="#FFFFFF" stroke-width="0.25"/><line x1="74.50" y1="17.30" x2="77.50" y2="17.70" stroke="#FFFFFF" stroke-width="0.25"/><line x1="74.50" y1="18.70" x2="77.50" y2="19.10" stroke="#FFFFFF" stroke-width="0.25"/><line x1="74.50" y1="20.10" x2="77.50" y2="20.50" stroke="#FFFFFF" stroke-width="0.25"/><line x1="74.50" y1="21.50" x2="77.50" y2="21.90" stroke="#FFFFFF" stroke-width="0.25"/><line x1="74.50" y1="22.90" x2="77.50" y2="23.30" stroke="#FFFFFF" stroke-width="0.25"/><line x1="74.50" y1="24.30" x2="77.50" y2="24.70" stroke="#FFFFFF" stroke-width="0.25"/><line x1="74.50" y1="25.70" x2="77.50" y2="26.10" stroke="#FFFFFF" stroke-width="0.25"/><line x1="74.50" y1="27.10" x2="77.50" y2="27.50" stroke="#FFFFFF" stroke-width="0.25"/><line x1="74.50" y1="28.50" x2="77.50" y2="28.90" stroke="#FFFFFF" stroke-width="0.25"/><text x="76.00" y="34.30" text-anchor="middle" font-size="2.9" font-weight="800" fill="#0058A3">M3×16</text><text x="76.00" y="37.40" text-anchor="middle" font-size="2.0" fill="#4A5568">Planet post steel core</text><rect x="93.75" y="11.50" width="5.5" height="3.0" rx="0.4" fill="#14181F"/><rect x="95.00" y="14.50" width="3.0" height="22.00" fill="#4A5568" stroke="#14181F" stroke-width="0.3"/><line x1="95.00" y1="15.90" x2="98.00" y2="16.30" stroke="#FFFFFF" stroke-width="0.25"/><line x1="95.00" y1="17.30" x2="98.00" y2="17.70" stroke="#FFFFFF" stroke-width="0.25"/><line x1="95.00" y1="18.70" x2="98.00" y2="19.10" stroke="#FFFFFF" stroke-width="0.25"/><line x1="95.00" y1="20.10" x2="98.00" y2="20.50" stroke="#FFFFFF" stroke-width="0.25"/><line x1="95.00" y1="21.50" x2="98.00" y2="21.90" stroke="#FFFFFF" stroke-width="0.25"/><line x1="95.00" y1="22.90" x2="98.00" y2="23.30" stroke="#FFFFFF" stroke-width="0.25"/><line x1="95.00" y1="24.30" x2="98.00" y2="24.70" stroke="#FFFFFF" stroke-width="0.25"/><line x1="95.00" y1="25.70" x2="98.00" y2="26.10" stroke="#FFFFFF" stroke-width="0.25"/><line x1="95.00" y1="27.10" x2="98.00" y2="27.50" stroke="#FFFFFF" stroke-width="0.25"/><line x1="95.00" y1="28.50" x2="98.00" y2="28.90" stroke="#FFFFFF" stroke-width="0.25"/><line x1="95.00" y1="29.90" x2="98.00" y2="30.30" stroke="#FFFFFF" stroke-width="0.25"/><line x1="95.00" y1="31.30" x2="98.00" y2="31.70" stroke="#FFFFFF" stroke-width="0.25"/><line x1="95.00" y1="32.70" x2="98.00" y2="33.10" stroke="#FFFFFF" stroke-width="0.25"/><line x1="95.00" y1="34.10" x2="98.00" y2="34.50" stroke="#FFFFFF" stroke-width="0.25"/><text x="96.50" y="40.30" text-anchor="middle" font-size="2.9" font-weight="800" fill="#0058A3">M3×22</text><text x="96.50" y="43.40" text-anchor="middle" font-size="2.0" fill="#4A5568">TPU foot ankle cross-bolt</text><rect x="114.25" y="11.50" width="5.5" height="3.0" rx="0.4" fill="#14181F"/><rect x="115.50" y="14.50" width="3.0" height="30.00" fill="#4A5568" stroke="#14181F" stroke-width="0.3"/><line x1="115.50" y1="15.90" x2="118.50" y2="16.30" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="17.30" x2="118.50" y2="17.70" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="18.70" x2="118.50" y2="19.10" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="20.10" x2="118.50" y2="20.50" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="21.50" x2="118.50" y2="21.90" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="22.90" x2="118.50" y2="23.30" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="24.30" x2="118.50" y2="24.70" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="25.70" x2="118.50" y2="26.10" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="27.10" x2="118.50" y2="27.50" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="28.50" x2="118.50" y2="28.90" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="29.90" x2="118.50" y2="30.30" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="31.30" x2="118.50" y2="31.70" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="32.70" x2="118.50" y2="33.10" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="34.10" x2="118.50" y2="34.50" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="35.50" x2="118.50" y2="35.90" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="36.90" x2="118.50" y2="37.30" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="38.30" x2="118.50" y2="38.70" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="39.70" x2="118.50" y2="40.10" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="41.10" x2="118.50" y2="41.50" stroke="#FFFFFF" stroke-width="0.25"/><line x1="115.50" y1="42.50" x2="118.50" y2="42.90" stroke="#FFFFFF" stroke-width="0.25"/><text x="117.00" y="48.30" text-anchor="middle" font-size="2.9" font-weight="800" fill="#0058A3">M3×30</text><text x="117.00" y="51.40" text-anchor="middle" font-size="2.0" fill="#4A5568">Hip clevis & tube clamps</text><line x1="136" y1="10" x2="136" y2="54" stroke="#CBD5E1" stroke-width="0.4" stroke-dasharray="1.5 1.5"/><rect x="145.70" y="14" width="4.6" height="5.7" rx="0.3" fill="#C88A1E" stroke="#14181F" stroke-width="0.35"/><text x="153.00" y="16.5" font-size="2.8" font-weight="800" fill="#14181F">M3×5.7 mm</text><text x="153.00" y="19.5" font-size="2.1" fill="#4A5568">Ø4.2 mm hole</text><rect x="146.10" y="25" width="3.8" height="4.0" rx="0.3" fill="#C88A1E" stroke="#14181F" stroke-width="0.35"/><text x="153.00" y="27.2" font-size="2.8" font-weight="800" fill="#14181F">M2.5×4.0 mm</text><text x="153.00" y="30.0" font-size="2.1" fill="#4A5568">Pi 5 standoffs</text><line x1="140.0" y1="42.0" x2="175.0" y2="42.0" stroke="#14181F" stroke-width="0.4"/><line x1="140.0" y1="42.0" x2="140.0" y2="38.8" stroke="#14181F" stroke-width="0.3"/><text x="140.0" y="45.2" text-anchor="middle" font-size="2.3" font-weight="700" fill="#14181F">0</text><line x1="141.0" y1="42.0" x2="141.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="142.0" y1="42.0" x2="142.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="143.0" y1="42.0" x2="143.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="144.0" y1="42.0" x2="144.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="145.0" y1="42.0" x2="145.0" y2="40.0" stroke="#14181F" stroke-width="0.3"/><line x1="146.0" y1="42.0" x2="146.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="147.0" y1="42.0" x2="147.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="148.0" y1="42.0" x2="148.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="149.0" y1="42.0" x2="149.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="150.0" y1="42.0" x2="150.0" y2="38.8" stroke="#14181F" stroke-width="0.3"/><text x="150.0" y="45.2" text-anchor="middle" font-size="2.3" font-weight="700" fill="#14181F">10</text><line x1="151.0" y1="42.0" x2="151.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="152.0" y1="42.0" x2="152.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="153.0" y1="42.0" x2="153.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="154.0" y1="42.0" x2="154.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="155.0" y1="42.0" x2="155.0" y2="40.0" stroke="#14181F" stroke-width="0.3"/><line x1="156.0" y1="42.0" x2="156.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="157.0" y1="42.0" x2="157.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="158.0" y1="42.0" x2="158.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="159.0" y1="42.0" x2="159.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="160.0" y1="42.0" x2="160.0" y2="38.8" stroke="#14181F" stroke-width="0.3"/><text x="160.0" y="45.2" text-anchor="middle" font-size="2.3" font-weight="700" fill="#14181F">20</text><line x1="161.0" y1="42.0" x2="161.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="162.0" y1="42.0" x2="162.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="163.0" y1="42.0" x2="163.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="164.0" y1="42.0" x2="164.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="165.0" y1="42.0" x2="165.0" y2="40.0" stroke="#14181F" stroke-width="0.3"/><line x1="166.0" y1="42.0" x2="166.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="167.0" y1="42.0" x2="167.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="168.0" y1="42.0" x2="168.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="169.0" y1="42.0" x2="169.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="170.0" y1="42.0" x2="170.0" y2="38.8" stroke="#14181F" stroke-width="0.3"/><text x="170.0" y="45.2" text-anchor="middle" font-size="2.3" font-weight="700" fill="#14181F">30</text><line x1="171.0" y1="42.0" x2="171.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="172.0" y1="42.0" x2="172.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="173.0" y1="42.0" x2="173.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="174.0" y1="42.0" x2="174.0" y2="40.8" stroke="#14181F" stroke-width="0.3"/><line x1="175.0" y1="42.0" x2="175.0" y2="40.0" stroke="#14181F" stroke-width="0.3"/><text x="157.5" y="49.5" text-anchor="middle" font-size="2.2" font-weight="700" fill="#4A5568">mm (verify 100% scale)</text></svg>
+      </div>
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>Mechanical Hardware & 1:1 Screw Scale • bom/BOM.md</span>
+      <span>Page 8 of 18</span>
+    </div>
+    
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-blue">PHASE 0 — PREP</span>
+        <span class="ph-title">Heat-Set Brass Inserts & 5008 BLDC Motor Rewinding</span>
+      </div>
+      <div class="ph-num">09</div>
+    </div>
+    
+      
+    <div class="step-card compact">
+      <div class="step-head">
+        <div class="step-badge">STEP 1</div>
+        <div class="step-title-wrap">
+          <div class="step-title">Press M3 & M2.5 Brass Heat-Set Inserts</div>
+          <div class="bubble-row"><span class="part-bubble b-mech"><b>M07</b> ×89 P1 / ×340 Full</span><span class="part-bubble b-mech"><b>M08</b> ×4 M2.5 (Pi 5)</span><span class="part-bubble b-tool"><b>T2</b> Iron 235°C</span></div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="step-visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="100%" height="100%" style="display:block;">
+        <rect x="4" y="4" width="512" height="212" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <!-- Stage A: Press 90% with iron weight -->
+        <text x="130" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#14181F">A. PRESS 90% STRAIGHT DOWN</text>
+        <path d="M55,142 L105,142 L105,186 L155,186 L155,142 L205,142 L205,198 L55,198 Z" fill="#EDF1F5" stroke="#14181F" stroke-width="2"/>
+        <rect x="109" y="106" width="42" height="44" rx="2" fill="#C88A1E" fill-opacity="0.8" stroke="#14181F" stroke-width="2"/>
+        <line x1="115" y1="112" x2="145" y2="144" stroke="#14181F" stroke-width="1"/><line x1="145" y1="112" x2="115" y2="144" stroke="#14181F" stroke-width="1"/>
+        <!-- Iron tip -->
+        <polygon points="118,52 142,52 137,104 123,104" fill="#FFF4EB" stroke="#14181F" stroke-width="2"/>
+        <rect x="115" y="34" width="30" height="18" rx="2" fill="#4A5568" stroke="#14181F" stroke-width="1.8"/>
+        <!-- Down arrow -->
+        <line x1="176" y1="64" x2="176" y2="116" stroke="#0058A3" stroke-width="3.2"/>
+        <polygon points="168,112 184,112 176,126" fill="#0058A3"/>
+        <text x="192" y="88" font-size="9.5" font-weight="800" fill="#E66A15">235°C</text>
+        <text x="192" y="100" font-size="8" font-weight="700" fill="#4A5568">PETG-CF</text>
+        <text x="192" y="114" font-size="9.5" font-weight="800" fill="#D92B2B">275°C</text>
+        <text x="192" y="125" font-size="8" font-weight="700" fill="#4A5568">PA6-CF</text>
+        <text x="130" y="195" text-anchor="middle" font-size="7.5" font-weight="800" fill="#14181F">Pilot Hole: Ø4.2 × 6.2 mm</text>
+
+        <!-- Divider arrow -->
+        <line x1="252" y1="115" x2="278" y2="115" stroke="#0058A3" stroke-width="3"/>
+        <polygon points="274,108 288,115 274,122" fill="#0058A3"/>
+
+        <!-- Stage B: Cold plate flush seat -->
+        <text x="392" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#14181F">B. FLUSH PRESS ON COLD PLATE (3s)</text>
+        <path d="M312,142 L362,142 L362,186 L412,186 L412,142 L462,142 L462,198 L312,198 Z" fill="#EDF1F5" stroke="#14181F" stroke-width="2"/>
+        <rect x="366" y="142" width="42" height="40" rx="1.5" fill="#C88A1E" fill-opacity="0.85" stroke="#14181F" stroke-width="2"/>
+        <!-- Cold steel ruler pressing flush -->
+        <rect x="304" y="126" width="166" height="16" rx="2" fill="#CBD5E1" stroke="#14181F" stroke-width="2"/>
+        <text x="387" y="137.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14181F">COLD ALUMINUM / STEEL PLATE</text>
+        <line x1="387" y1="78" x2="387" y2="114" stroke="#0058A3" stroke-width="3.2"/>
+        <polygon points="379,110 395,110 387,124" fill="#0058A3"/>
+        <rect x="322" y="54" width="130" height="20" rx="4" fill="#EAF7F0" stroke="#1A7F4B" stroke-width="1.4"/>
+        <text x="387" y="67.5" text-anchor="middle" font-size="9" font-weight="800" fill="#1A7F4B">✓ DEAD FLUSH (0.0 mm)</text>
+    </svg></div>
+        <div class="step-instructions">
+          <ul class="step-bullets"><li>Set soldering iron with brass heat-set tip to <b>235 °C (PETG-CF)</b> or <b>275–285 °C (PA6-CF)</b>.</li><li>Let iron weight sink each insert 90% straight down into Ø4.2 mm pilot holes, then press hot part flat on a cold steel/aluminum plate for <b>3 seconds</b> so mating faces stay dead flush.</li><li>Chase blind holes with a spare M3×10 bolt to clear any tiny melted plastic curl.</li></ul>
+          
+      <div class="mini-table-wrap">
+        <table class="mini-table">
+          <tr><th>Part</th><th>Insert</th><th>Qty/Pt</th><th>P1</th><th>Full</th></tr>
+          <tr><td><b>P03</b> Ring Housing</td><td>M3×5.7</td><td>15</td><td>45</td><td>180</td></tr>
+          <tr><td><b>P04</b> Planet Carrier</td><td>M3×5.7</td><td>6</td><td>18</td><td>72</td></tr>
+          <tr><td><b>P05</b> Motor Backplate</td><td>M3×4/5</td><td>4</td><td>12</td><td>48</td></tr>
+          <tr><td><b>P07</b> Hip Pitch Yoke</td><td>M3×5.7</td><td>4</td><td>4</td><td>16</td></tr>
+          <tr><td><b>P11/P12/P13</b> Frame/Stand</td><td>M3 / M2.5</td><td>2/16+4/10</td><td>10</td><td>24+4</td></tr>
+        </table>
+      </div>
+    
+        </div>
+      </div>
+    </div>
+    
+      
+    <div class="step-card compact">
+      <div class="step-head">
+        <div class="step-badge">STEP 2</div>
+        <div class="step-title-wrap">
+          <div class="step-title">Rewind 5008 BLDC Stators (335 KV → ~90 KV Wye)</div>
+          <div class="bubble-row"><span class="part-bubble b-elec"><b>E07</b> ×3 P1 / ×12 Full</span><span class="part-bubble b-elec"><b>E10</b> 24 AWG 200°C</span><span class="part-bubble b-tool"><b>T8</b> Kapton + Varnish</span></div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="step-visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 236" width="100%" height="100%" style="display:block;"><rect x="2" y="2" width="516" height="232" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/><circle cx="140" cy="118" r="32" fill="#EDF1F5" stroke="#14181F" stroke-width="2"/><circle cx="140" cy="118" r="16" fill="#FFFFFF" stroke="#14181F" stroke-width="1.6"/><text x="140" y="120.5" text-anchor="middle" font-size="6.8" font-weight="900" fill="#14181F">12N14P</text><line x1="140.0" y1="86.0" x2="140.0" y2="44.0" stroke="#CBD5E1" stroke-width="10" stroke-linecap="butt"/><line x1="140.0" y1="86.0" x2="140.0" y2="44.0" stroke="#D92B2B" stroke-width="6.5" stroke-dasharray="3 2"/><circle cx="140.0" cy="29.0" r="10.5" fill="#FFFFFF" stroke="#D92B2B" stroke-width="1.8"/><text x="140.0" y="32.5" text-anchor="middle" font-size="10" font-weight="900" fill="#D92B2B">A</text><text x="140.0" y="67.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#14181F">1</text><line x1="156.0" y1="90.3" x2="177.0" y2="53.9" stroke="#CBD5E1" stroke-width="10" stroke-linecap="butt"/><line x1="156.0" y1="90.3" x2="177.0" y2="53.9" stroke="#D92B2B" stroke-width="6.5" stroke-dasharray="3 2"/><circle cx="184.5" cy="40.9" r="10.5" fill="#FFFFFF" stroke="#D92B2B" stroke-width="1.8"/><text x="184.5" y="44.4" text-anchor="middle" font-size="10" font-weight="900" fill="#D92B2B">a</text><text x="166.5" y="74.6" text-anchor="middle" font-size="6.5" font-weight="800" fill="#14181F">2</text><line x1="167.7" y1="102.0" x2="204.1" y2="81.0" stroke="#CBD5E1" stroke-width="10" stroke-linecap="butt"/><line x1="167.7" y1="102.0" x2="204.1" y2="81.0" stroke="#0058A3" stroke-width="6.5" stroke-dasharray="3 2"/><circle cx="217.1" cy="73.5" r="10.5" fill="#FFFFFF" stroke="#0058A3" stroke-width="1.8"/><text x="217.1" y="77.0" text-anchor="middle" font-size="10" font-weight="900" fill="#0058A3">b</text><text x="185.9" y="94.0" text-anchor="middle" font-size="6.5" font-weight="800" fill="#14181F">3</text><line x1="172.0" y1="118.0" x2="214.0" y2="118.0" stroke="#CBD5E1" stroke-width="10" stroke-linecap="butt"/><line x1="172.0" y1="118.0" x2="214.0" y2="118.0" stroke="#0058A3" stroke-width="6.5" stroke-dasharray="3 2"/><circle cx="229.0" cy="118.0" r="10.5" fill="#FFFFFF" stroke="#0058A3" stroke-width="1.8"/><text x="229.0" y="121.5" text-anchor="middle" font-size="10" font-weight="900" fill="#0058A3">B</text><text x="193.0" y="120.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#14181F">4</text><line x1="167.7" y1="134.0" x2="204.1" y2="155.0" stroke="#CBD5E1" stroke-width="10" stroke-linecap="butt"/><line x1="167.7" y1="134.0" x2="204.1" y2="155.0" stroke="#1A7F4B" stroke-width="6.5" stroke-dasharray="3 2"/><circle cx="217.1" cy="162.5" r="10.5" fill="#FFFFFF" stroke="#1A7F4B" stroke-width="1.8"/><text x="217.1" y="166.0" text-anchor="middle" font-size="10" font-weight="900" fill="#1A7F4B">C</text><text x="185.9" y="147.0" text-anchor="middle" font-size="6.5" font-weight="800" fill="#14181F">5</text><line x1="156.0" y1="145.7" x2="177.0" y2="182.1" stroke="#CBD5E1" stroke-width="10" stroke-linecap="butt"/><line x1="156.0" y1="145.7" x2="177.0" y2="182.1" stroke="#1A7F4B" stroke-width="6.5" stroke-dasharray="3 2"/><circle cx="184.5" cy="195.1" r="10.5" fill="#FFFFFF" stroke="#1A7F4B" stroke-width="1.8"/><text x="184.5" y="198.6" text-anchor="middle" font-size="10" font-weight="900" fill="#1A7F4B">c</text><text x="166.5" y="166.4" text-anchor="middle" font-size="6.5" font-weight="800" fill="#14181F">6</text><line x1="140.0" y1="150.0" x2="140.0" y2="192.0" stroke="#CBD5E1" stroke-width="10" stroke-linecap="butt"/><line x1="140.0" y1="150.0" x2="140.0" y2="192.0" stroke="#D92B2B" stroke-width="6.5" stroke-dasharray="3 2"/><circle cx="140.0" cy="207.0" r="10.5" fill="#FFFFFF" stroke="#D92B2B" stroke-width="1.8"/><text x="140.0" y="210.5" text-anchor="middle" font-size="10" font-weight="900" fill="#D92B2B">A</text><text x="140.0" y="173.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#14181F">7</text><line x1="124.0" y1="145.7" x2="103.0" y2="182.1" stroke="#CBD5E1" stroke-width="10" stroke-linecap="butt"/><line x1="124.0" y1="145.7" x2="103.0" y2="182.1" stroke="#D92B2B" stroke-width="6.5" stroke-dasharray="3 2"/><circle cx="95.5" cy="195.1" r="10.5" fill="#FFFFFF" stroke="#D92B2B" stroke-width="1.8"/><text x="95.5" y="198.6" text-anchor="middle" font-size="10" font-weight="900" fill="#D92B2B">a</text><text x="113.5" y="166.4" text-anchor="middle" font-size="6.5" font-weight="800" fill="#14181F">8</text><line x1="112.3" y1="134.0" x2="75.9" y2="155.0" stroke="#CBD5E1" stroke-width="10" stroke-linecap="butt"/><line x1="112.3" y1="134.0" x2="75.9" y2="155.0" stroke="#0058A3" stroke-width="6.5" stroke-dasharray="3 2"/><circle cx="62.9" cy="162.5" r="10.5" fill="#FFFFFF" stroke="#0058A3" stroke-width="1.8"/><text x="62.9" y="166.0" text-anchor="middle" font-size="10" font-weight="900" fill="#0058A3">b</text><text x="94.1" y="147.0" text-anchor="middle" font-size="6.5" font-weight="800" fill="#14181F">9</text><line x1="108.0" y1="118.0" x2="66.0" y2="118.0" stroke="#CBD5E1" stroke-width="10" stroke-linecap="butt"/><line x1="108.0" y1="118.0" x2="66.0" y2="118.0" stroke="#0058A3" stroke-width="6.5" stroke-dasharray="3 2"/><circle cx="51.0" cy="118.0" r="10.5" fill="#FFFFFF" stroke="#0058A3" stroke-width="1.8"/><text x="51.0" y="121.5" text-anchor="middle" font-size="10" font-weight="900" fill="#0058A3">B</text><text x="87.0" y="120.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#14181F">10</text><line x1="112.3" y1="102.0" x2="75.9" y2="81.0" stroke="#CBD5E1" stroke-width="10" stroke-linecap="butt"/><line x1="112.3" y1="102.0" x2="75.9" y2="81.0" stroke="#1A7F4B" stroke-width="6.5" stroke-dasharray="3 2"/><circle cx="62.9" cy="73.5" r="10.5" fill="#FFFFFF" stroke="#1A7F4B" stroke-width="1.8"/><text x="62.9" y="77.0" text-anchor="middle" font-size="10" font-weight="900" fill="#1A7F4B">C</text><text x="94.1" y="94.0" text-anchor="middle" font-size="6.5" font-weight="800" fill="#14181F">11</text><line x1="124.0" y1="90.3" x2="103.0" y2="53.9" stroke="#CBD5E1" stroke-width="10" stroke-linecap="butt"/><line x1="124.0" y1="90.3" x2="103.0" y2="53.9" stroke="#1A7F4B" stroke-width="6.5" stroke-dasharray="3 2"/><circle cx="95.5" cy="40.9" r="10.5" fill="#FFFFFF" stroke="#1A7F4B" stroke-width="1.8"/><text x="95.5" y="44.4" text-anchor="middle" font-size="10" font-weight="900" fill="#1A7F4B">c</text><text x="113.5" y="74.6" text-anchor="middle" font-size="6.5" font-weight="800" fill="#14181F">12</text>
+        <rect x="275" y="14" width="232" height="114" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+        <text x="391" y="32" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14181F">STAR (WYE / Y) TERMINATION</text>
+        <!-- Wye center neutral -->
+        <circle cx="385" cy="80" r="6" fill="#C88A1E" stroke="#14181F" stroke-width="1.8"/>
+        <line x1="385" y1="74" x2="385" y2="45" stroke="#D92B2B" stroke-width="3"/>
+        <line x1="380" y1="84" x2="338" y2="108" stroke="#0058A3" stroke-width="3"/>
+        <line x1="390" y1="84" x2="432" y2="108" stroke="#1A7F4B" stroke-width="3"/>
+        <text x="385" y="42" text-anchor="middle" font-size="9.5" font-weight="900" fill="#D92B2B">Phase A (Start)</text>
+        <text x="322" y="114" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0058A3">Phase B</text>
+        <text x="448" y="114" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1A7F4B">Phase C</text>
+        <text x="448" y="75" text-anchor="middle" font-size="7.5" font-weight="800" fill="#C88A1E">Solder A+B+C</text>
+        <text x="448" y="85" text-anchor="middle" font-size="7.5" font-weight="700" fill="#4A5568">ends + Kapton</text>
+
+        <!-- Formula box -->
+        <rect x="262" y="138" width="248" height="80" rx="5" fill="#EBF4FC" stroke="#0058A3" stroke-width="1.4"/>
+        <text x="386" y="155" text-anchor="middle" font-size="9" font-weight="800" fill="#0058A3">24 AWG CLASS-H (200°C) TARGETS</text>
+        <text x="270" y="172" font-size="7.6" font-weight="800" fill="#14181F">• ~90 KV (Lean Spec): 32–36 turns/tooth (~48 ft/motor)</text>
+        <text x="270" y="185" font-size="7.2" fill="#4A5568">   Kt ≈ 0.092 Nm/A  |  14.9 Nm @ 20 A (clamped 11.5 Nm)</text>
+        <text x="270" y="200" font-size="7.6" font-weight="800" fill="#14181F">• ~150 KV (Fast Trot): 20–24 turns/tooth (~32 ft/motor)</text>
+        <text x="270" y="212" font-size="7.2" fill="#4A5568">   Kt ≈ 0.055 Nm/A  |  Matches default config.h</text>
+        <text x="140" y="228" text-anchor="middle" font-size="8.5" font-weight="800" fill="#4A5568">UPPERCASE = CW  |  lowercase = CCW (looking inward)</text>
+    </svg></div>
+        <div class="step-instructions">
+          <ul class="step-bullets"><li>Pull rotor bell straight off (strong N52 magnets!) and unwind stock 335 KV copper while keeping green slot liners intact.</li><li>Wind single-strand <b>24 AWG Class-H wire</b> in <code>12N14P</code> pattern <b>AabBCcAabBCc</b> (UPPER = CW, lower = CCW looking inward): <b>~32–36 turns/tooth</b> for ~90 KV lean spec (~48 ft/motor; or 20–24 turns for ~150 KV).</li><li>Terminate in <b>Star (Wye / Y)</b>: solder A+B+C finish leads together, insulate neutral with Kapton + heat shrink, and bring A/B/C start leads to 16–18 AWG silicone phase wires.</li></ul>
+          <div class="tip-strip"><b>Firmware Sync:</b> For ~90 KV rewind set <code>MOTOR_KT_NM_PER_A = 0.092f</code> in <code>firmware/include/config.h</code> (default <code>0.055f</code> matches ~150 KV).</div>
+        </div>
+      </div>
+    </div>
+    
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>Phase 0 — Mechanical & Motor Prep</span>
+      <span>Page 9 of 18</span>
+    </div>
+    
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-blue">PHASE 0 — PREP</span>
+        <span class="ph-title">Mandatory Stator Short Test & Diametric Encoder Magnet</span>
+      </div>
+      <div class="ph-num">10</div>
+    </div>
+    
+      
+    <div class="step-card compact">
+      <div class="step-head">
+        <div class="step-badge">STEP 3</div>
+        <div class="step-title-wrap">
+          <div class="step-title">Mandatory Multimeter 'OL' Stator Short Check & Varnish</div>
+          <div class="bubble-row"><span class="part-bubble b-elec"><b>E07</b> Rewound 5008</span><span class="part-bubble b-tool"><b>T4</b> Multimeter Ω</span><span class="part-bubble b-tool"><b>T8</b> High-Temp Varnish</span></div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="step-visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="100%" height="100%" style="display:block;">
+        <rect x="2" y="2" width="516" height="216" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <!-- Stator core -->
+        <circle cx="96" cy="108" r="52" fill="#EDF1F5" stroke="#14181F" stroke-width="2.2"/>
+        <circle cx="96" cy="108" r="24" fill="#FFFFFF" stroke="#14181F" stroke-width="1.8"/>
+        <text x="96" y="106" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14181F">BARE</text>
+        <text x="96" y="117" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14181F">STATOR</text>
+        <!-- 3 Phase leads -->
+        <line x1="145" y1="88" x2="188" y2="66" stroke="#D92B2B" stroke-width="3.2"/>
+        <line x1="148" y1="108" x2="188" y2="108" stroke="#0058A3" stroke-width="3.2"/>
+        <line x1="145" y1="128" x2="188" y2="150" stroke="#1A7F4B" stroke-width="3.2"/>
+        <text x="196" y="70" font-size="10" font-weight="900" fill="#D92B2B">A</text>
+        <text x="196" y="112" font-size="10" font-weight="900" fill="#0058A3">B</text>
+        <text x="196" y="154" font-size="10" font-weight="900" fill="#1A7F4B">C</text>
+
+        <!-- Multimeter -->
+        <rect x="242" y="24" width="110" height="168" rx="8" fill="#FFF4EB" stroke="#14181F" stroke-width="2.2"/>
+        <rect x="254" y="38" width="86" height="40" rx="3" fill="#FFFFFF" stroke="#14181F" stroke-width="1.8"/>
+        <text x="297" y="64" text-anchor="middle" font-size="22" font-weight="900" font-family="monospace" fill="#1A7F4B">OL</text>
+        <text x="297" y="74" text-anchor="middle" font-size="7.5" font-weight="700" fill="#4A5568">&gt; 10 MΩ OPEN</text>
+        <circle cx="297" cy="116" r="22" fill="#FFFFFF" stroke="#14181F" stroke-width="2"/>
+        <line x1="297" y1="116" x2="312" y2="104" stroke="#14181F" stroke-width="3" stroke-linecap="round"/>
+        <text x="319" y="100" font-size="9" font-weight="900" fill="#14181F">Ω</text>
+        <circle cx="272" cy="166" r="7" fill="#D92B2B" stroke="#14181F" stroke-width="1.6"/>
+        <circle cx="322" cy="166" r="7" fill="#14181F"/>
+        <!-- Probe wires -->
+        <path d="M272,166 C230,196 205,82 188,66" fill="none" stroke="#D92B2B" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <path d="M322,166 C270,210 130,206 96,160" fill="none" stroke="#14181F" stroke-width="2.2" stroke-dasharray="5 3"/>
+
+        <!-- PASS / FAIL boxes -->
+        <rect x="372" y="24" width="130" height="62" rx="5" fill="#EAF7F0" stroke="#1A7F4B" stroke-width="1.8"/>
+        <text x="437" y="44" text-anchor="middle" font-size="11" font-weight="900" fill="#1A7F4B">✓ PASS: OL (&gt;10 MΩ)</text>
+        <text x="437" y="60" text-anchor="middle" font-size="8.5" fill="#14181F">Test A, B, C to bare core</text>
+        <text x="437" y="74" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1A7F4B">R_AB ≈ R_BC ≈ R_CA (±3%)</text>
+
+        <rect x="372" y="100" width="130" height="92" rx="5" fill="#FDECEC" stroke="#D92B2B" stroke-width="1.8"/>
+        <text x="437" y="120" text-anchor="middle" font-size="11" font-weight="900" fill="#D92B2B">✕ FAIL: ANY OHMS</text>
+        <text x="437" y="138" text-anchor="middle" font-size="8.5" font-weight="800" fill="#D92B2B">DO NOT POWER FOC!</text>
+        <text x="437" y="154" text-anchor="middle" font-size="8" fill="#14181F">A single nicked enamel wire</text>
+        <text x="437" y="166" text-anchor="middle" font-size="8" fill="#14181F">instantly destroys XDrive</text>
+        <text x="437" y="178" text-anchor="middle" font-size="8" fill="#14181F">MOSFETs. Strip &amp; rewind!</text>
+    </svg></div>
+        <div class="step-instructions">
+          <ul class="step-bullets"><li>Probe resistance from each phase lead (<b>A, B, C</b>) to the bare aluminum stator core: multimeter <b>MUST read OL (&gt;10 MΩ)</b> on every single motor.</li><li>Verify phase-to-phase resistances (<b>R_AB, R_BC, R_CA</b>) match within <b>±3%</b> (confirms equal turn counts across all 3 phases).</li><li>Brush high-temp thin epoxy or motor varnish onto end-turns and cure completely so vibration never chafes enamel insulation.</li></ul>
+          <div class="warn-strip"><b>STOP IF NOT OL:</b> Even a 1 kΩ stator leak will instantly blow an MKS XDrive Mini MOSFET half-bridge! Strip and rewind any failing stator.</div>
+        </div>
+      </div>
+    </div>
+    
+      
+    <div class="step-card compact">
+      <div class="step-head">
+        <div class="step-badge">STEP 4</div>
+        <div class="step-title-wrap">
+          <div class="step-title">Glue 6×2.5 mm Diametric Encoder Magnet on Rotor Shaft</div>
+          <div class="bubble-row"><span class="part-bubble b-elec"><b>E07</b> 5008 Rotor</span><span class="part-bubble b-elec"><b>E09</b> ×1 Diametric Magnet</span><span class="part-bubble b-tool"><b>T7</b> CA / Epoxy</span></div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="step-visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 214" width="100%" height="100%" style="display:block;">
+        <rect x="2" y="2" width="516" height="210" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <!-- Cross-section cutaway -->
+        <text x="175" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14181F">AXIAL AIR GAP &amp; CONCENTRICITY CUTAWAY</text>
+        <!-- Motor body -->
+        <rect x="24" y="48" width="94" height="122" rx="4" fill="#EDF1F5" stroke="#14181F" stroke-width="2"/>
+        <text x="71" y="104" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14181F">5008 BLDC</text>
+        <text x="71" y="118" text-anchor="middle" font-size="8" fill="#4A5568">Rear Shaft</text>
+        <!-- Rotor shaft -->
+        <rect x="118" y="92" width="34" height="34" fill="#CBD5E1" stroke="#14181F" stroke-width="1.8"/>
+        <!-- Backplate wall with 16mm window -->
+        <rect x="132" y="38" width="18" height="44" fill="#FFFFFF" stroke="#14181F" stroke-width="1.8"/>
+        <rect x="132" y="136" width="18" height="44" fill="#FFFFFF" stroke="#14181F" stroke-width="1.8"/>
+        <text x="141" y="34" text-anchor="middle" font-size="7.5" font-weight="700" fill="#4A5568">P05</text>
+
+        <!-- Diametric Magnet 6x2.5mm -->
+        <rect x="152" y="90" width="18" height="19" fill="#FDECEC" stroke="#14181F" stroke-width="1.8"/>
+        <rect x="152" y="109" width="18" height="19" fill="#EBF4FC" stroke="#14181F" stroke-width="1.8"/>
+        <text x="161" y="103" text-anchor="middle" font-size="9" font-weight="900" fill="#D92B2B">N</text>
+        <text x="161" y="122" text-anchor="middle" font-size="9" font-weight="900" fill="#0058A3">S</text>
+
+        <!-- Air gap callout -->
+        <line x1="170" y1="68" x2="170" y2="90" stroke="#0058A3" stroke-width="1.3" stroke-dasharray="2 2"/>
+        <line x1="210" y1="68" x2="210" y2="90" stroke="#0058A3" stroke-width="1.3" stroke-dasharray="2 2"/>
+        <line x1="170" y1="74" x2="210" y2="74" stroke="#0058A3" stroke-width="2.2"/>
+        <text x="190" y="64" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0058A3">1.0–1.5 mm</text>
+
+        <!-- AS5047P IC + XDrive PCB -->
+        <rect x="210" y="94" width="14" height="30" fill="#14181F"/>
+        <rect x="224" y="42" width="18" height="134" rx="2" fill="#EAF7F0" stroke="#14181F" stroke-width="2"/>
+        <text x="233" y="112" text-anchor="middle" font-size="8" font-weight="800" fill="#1A7F4B" transform="rotate(-90 233 112)">MKS XDRIVE MINI</text>
+        <text x="208" y="140" text-anchor="end" font-size="8" font-weight="800" fill="#14181F">AS5047P</text>
+
+        <!-- Center axis -->
+        <line x1="16" y1="109" x2="255" y2="109" stroke="#D92B2B" stroke-width="1.1" stroke-dasharray="6 3"/>
+        <text x="190" y="196" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14181F">Concentric runout ≤ 0.2 mm</text>
+
+        <!-- Right side: Diametric vs Axial check -->
+        <rect x="294" y="24" width="208" height="78" rx="5" fill="#EAF7F0" stroke="#1A7F4B" stroke-width="1.8"/>
+        <circle cx="332" cy="63" r="22" fill="#FFFFFF" stroke="#14181F" stroke-width="1.8"/>
+        <path d="M332,41 A22,22 0 0,1 332,85 Z" fill="#FDECEC" stroke="#14181F" stroke-width="1.5"/>
+        <path d="M332,41 A22,22 0 0,0 332,85 Z" fill="#EBF4FC" stroke="#14181F" stroke-width="1.5"/>
+        <text x="321" y="67" text-anchor="middle" font-size="10" font-weight="900" fill="#0058A3">S</text>
+        <text x="343" y="67" text-anchor="middle" font-size="10" font-weight="900" fill="#D92B2B">N</text>
+        <text x="424" y="52" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1A7F4B">✓ DIAMETRIC (USE)</text>
+        <text x="424" y="68" text-anchor="middle" font-size="8.5" fill="#14181F">Poles split side-by-side</text>
+        <text x="424" y="81" text-anchor="middle" font-size="8" fill="#4A5568">Included w/ XDrive Mini</text>
+
+        <rect x="294" y="114" width="208" height="78" rx="5" fill="#FDECEC" stroke="#D92B2B" stroke-width="1.8"/>
+        <rect x="310" y="138" width="44" height="15" fill="#FDECEC" stroke="#14181F" stroke-width="1.6"/>
+        <rect x="310" y="153" width="44" height="15" fill="#EBF4FC" stroke="#14181F" stroke-width="1.6"/>
+        <text x="332" y="149" text-anchor="middle" font-size="8.5" font-weight="900" fill="#D92B2B">N</text>
+        <text x="332" y="164" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0058A3">S</text>
+        <text x="424" y="142" text-anchor="middle" font-size="10.5" font-weight="900" fill="#D92B2B">✕ AXIAL (WRONG!)</text>
+        <text x="424" y="158" text-anchor="middle" font-size="8.5" fill="#14181F">Poles on flat faces —</text>
+        <text x="424" y="171" text-anchor="middle" font-size="8.5" fill="#14181F">AS5047P will NOT read!</text>
+    </svg></div>
+        <div class="step-instructions">
+          <ul class="step-bullets"><li>Confirm you are using the supplied <b>6×2.5 mm diametrically magnetized</b> magnet (poles split side-by-side — test by rolling near another magnet; axial magnets will NOT work!).</li><li>Clean rear rotor shaft recess with IPA and bond the magnet dead concentric (<b>≤ 0.2 mm radial runout</b>) using thin epoxy or gel CA.</li><li>Verify <b>1.0–1.5 mm axial air gap</b> between the magnet face and the onboard <b>AS5047P</b> IC when MKS XDrive Mini is mounted on backplate standoffs.</li></ul>
+          <div class="tip-strip"><b>Runout Tip:</b> Spin the rotor slowly by hand while checking magnet wobble through the Ø16 mm window in <code>qdd_motor_backplate</code> (P05) before adhesive cures.</div>
+        </div>
+      </div>
+    </div>
+    
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>Phase 0 — Electrical Verification & Encoder Magnet</span>
+      <span>Page 10 of 18</span>
+    </div>
+    
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-blue">PHASE 1A • 9:1 QDD</span>
+        <span class="ph-title">Bearing Press-Fits, Sun Gear & Planetary Build (×3 P1 / ×12 Full)</span>
+      </div>
+      <div class="ph-num">11</div>
+    </div>
+    
+      
+    <div class="step-card compact">
+      <div class="step-head">
+        <div class="step-badge">STEP 5</div>
+        <div class="step-title-wrap">
+          <div class="step-title">Press 6808-2RS Main & Dual-Stacked 688-2RS Planet Bearings</div>
+          <div class="bubble-row"><span class="part-bubble b-part"><b>P02</b> ×3</span><span class="part-bubble b-part"><b>P03</b> ×1</span><span class="part-bubble b-part"><b>P04</b> ×1</span><span class="part-bubble b-mech"><b>M01</b> ×1 (6808)</span><span class="part-bubble b-mech"><b>M02</b> ×6 (688)</span><span class="part-bubble b-mech"><b>M06</b> 3× M3×16 + 3× M3×6</span></div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="step-visual"><img class="asm-img" src="renders/assemblies/step_qdd_bearings.png" alt="Bearing press-fit exploded view"/></div>
+        <div class="step-instructions">
+          <ul class="step-bullets"><li>Drive <b>3× M3×16 steel screws</b> coaxially into the Ø2.9 mm cores of <code>qdd_planet_carrier</code> (P04) posts to reinforce shear strength against trot impact loads.</li><li>Press <b>2× stacked 688-2RS bearings</b> (2 × 5 mm = 10 mm flush) squarely into each of the 3× <code>qdd_planet_gear</code> (P02) bores (6 bearings/actuator).</li><li>Insert carrier (P04) into <code>qdd_ring_housing</code> (P03) from the <b>rear</b>; press <b>6808-2RS</b> (M01) from the front onto both seats and lock outer race with <b>3× M3×6 screws + M3 fender washers</b>.</li></ul>
+          <div class="tip-strip"><b>Press-Fit Rule:</b> Press squarely with flat vise jaws—never push through the inner race to seat an outer race!</div>
+        </div>
+      </div>
+    </div>
+    
+      
+    <div class="step-card compact">
+      <div class="step-head">
+        <div class="step-badge">STEP 6</div>
+        <div class="step-title-wrap">
+          <div class="step-title">Mount 12T Sun Gear & Mesh 3× Planet Gears + PTFE Lube</div>
+          <div class="bubble-row"><span class="part-bubble b-part"><b>P01</b> ×1</span><span class="part-bubble b-part"><b>P02</b> ×3 w/ 688</span><span class="part-bubble b-part"><b>P03</b> ×1</span><span class="part-bubble b-part"><b>P04</b> ×1</span><span class="part-bubble b-elec"><b>E07</b> ×1</span><span class="part-bubble b-tool"><b>T5</b> Loctite 648/243</span><span class="part-bubble b-tool"><b>T6</b> Super Lube</span></div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="step-visual"><img class="asm-img" src="renders/assemblies/step_qdd_geartrain.png" alt="9:1 planetary geartrain exploded view"/></div>
+        <div class="step-instructions">
+          <ul class="step-bullets"><li>Bolt <code>qdd_sun_gear</code> (P01) to the 5008 rotor bell front (4× M3×6 on Ø19/16 mm PCD w/ blue <b>Loctite 243</b>) plus a drop of green <b>Loctite 648</b> on the central alignment pilot.</li><li>Flip housing rear-up and drop all 3× bearing-equipped <code>qdd_planet_gear</code>s (P02) onto carrier posts, meshing cleanly into the 96T ring teeth (exact integer symmetry: <code>(12+96)/3 = 36</code>).</li><li>Apply a <b>light coat</b> of <b>Super Lube 21030</b> PTFE grease on gear teeth — never overpack (excess grease ruins QDD backdrivability).</li></ul>
+          
+        </div>
+      </div>
+    </div>
+    
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>Phase 1A — 9:1 Planetary QDD Mechanical Build (Steps 5–6)</span>
+      <span>Page 11 of 18</span>
+    </div>
+    
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-blue">PHASE 1A • 9:1 QDD</span>
+        <span class="ph-title">Motor Backplate, XDrive Mini FOC & CANSimple Calibration</span>
+      </div>
+      <div class="ph-num">12</div>
+    </div>
+    
+      
+    <div class="step-card compact">
+      <div class="step-head">
+        <div class="step-badge">STEP 7</div>
+        <div class="step-title-wrap">
+          <div class="step-title">Bolt 5008 Motor, Backplate & MKS XDrive Mini FOC</div>
+          <div class="bubble-row"><span class="part-bubble b-part"><b>P05</b> ×1</span><span class="part-bubble b-elec"><b>E07</b> ×1</span><span class="part-bubble b-elec"><b>E08</b> ×1</span><span class="part-bubble b-mech"><b>M06</b> 4×M3×8 + 6×M3×12</span><span class="part-bubble b-mech"><b>M08</b> 4× M3×6 Standoffs</span></div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="step-visual"><img class="asm-img" src="renders/assemblies/step_qdd_closing.png" alt="QDD rear motor backplate and XDrive Mini exploded view"/></div>
+        <div class="step-instructions">
+          <ul class="step-bullets"><li>Bolt 5008 stator rear to <code>qdd_motor_backplate</code> (P05) with <b>4× M3×8 SHCS</b> (Ø25 or Ø30 mm PCD) + Loctite 243; route the 3 phase leads through the bottom wire slot.</li><li>Slide motor + sun gear into housing rear (gently twist rotor to mesh 12T sun into the 3 planets) and torque <b>6× M3×12 SHCS</b> in a star pattern (~0.8 Nm).</li><li>Mount <b>MKS XDrive Mini</b> (E08) on 4× standoffs over the Ø16 mm window (1.0–1.5 mm gap to magnet). Hand-spin output hub (wires unplugged): must spin 360° smoothly (~0.15–0.30 Nm backdrive).</li></ul>
+          
+        </div>
+      </div>
+    </div>
+    
+      
+    <div class="step-card compact">
+      <div class="step-head">
+        <div class="step-badge">STEP 8</div>
+        <div class="step-title-wrap">
+          <div class="step-title">USB-C FOC Calibration, Node IDs (0–11) & 120 Ω Bus Rule</div>
+          <div class="bubble-row"><span class="part-bubble b-elec"><b>E08</b> MKS XDrive Mini</span><span class="part-bubble b-elec"><b>E05</b> SN65HVD230</span><span class="part-bubble b-tool"><b>T4</b> Multimeter 60 Ω</span></div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="step-visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 172" width="100%" height="100%" style="display:block;">
+        <rect x="2" y="2" width="516" height="168" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <text x="260" y="20" text-anchor="middle" font-size="10.5" font-weight="900" fill="#14181F">DUAL 1 Mbps CAN DAISY-CHAIN &amp; 120 Ω TERMINATION RULE (STUBS &lt; 50 mm)</text>
+        <!-- Twisted pair bus lines -->
+        <line x1="68" y1="62" x2="462" y2="62" stroke="#C88A1E" stroke-width="2.8"/>
+        <line x1="68" y1="74" x2="462" y2="74" stroke="#1A7F4B" stroke-width="2.8"/>
+        <text x="22" y="65" font-size="7.5" font-weight="800" fill="#C88A1E">CANH</text>
+        <text x="22" y="77" font-size="7.5" font-weight="800" fill="#1A7F4B">CANL</text>
+
+        <!-- Left end: SN65HVD230 120 Ohm ON -->
+        <rect x="46" y="42" width="76" height="50" rx="4" fill="#EBF4FC" stroke="#0058A3" stroke-width="2"/>
+        <text x="84" y="58" text-anchor="middle" font-size="8" font-weight="800" fill="#0058A3">SN65HVD230</text>
+        <rect x="56" y="64" width="56" height="18" rx="3" fill="#1A7F4B" />
+        <text x="84" y="76" text-anchor="middle" font-size="8" font-weight="900" fill="#FFFFFF">120 Ω ON</text>
+
+        <!-- Intermediate nodes (OFF) -->
+        <rect x="144" y="46" width="42" height="44" rx="3" fill="#EDF1F5" stroke="#14181F" stroke-width="1.5"/><text x="165" y="61" text-anchor="middle" font-size="8" font-weight="800" fill="#14181F">N0</text><text x="165" y="73" text-anchor="middle" font-size="6.5" font-weight="700" fill="#4A5568">(N6)</text><text x="165" y="84" text-anchor="middle" font-size="6.8" font-weight="800" fill="#D92B2B">TERM OFF</text><rect x="194" y="46" width="42" height="44" rx="3" fill="#EDF1F5" stroke="#14181F" stroke-width="1.5"/><text x="215" y="61" text-anchor="middle" font-size="8" font-weight="800" fill="#14181F">N1</text><text x="215" y="73" text-anchor="middle" font-size="6.5" font-weight="700" fill="#4A5568">(N7)</text><text x="215" y="84" text-anchor="middle" font-size="6.8" font-weight="800" fill="#D92B2B">TERM OFF</text><rect x="244" y="46" width="42" height="44" rx="3" fill="#EDF1F5" stroke="#14181F" stroke-width="1.5"/><text x="265" y="61" text-anchor="middle" font-size="8" font-weight="800" fill="#14181F">N2</text><text x="265" y="73" text-anchor="middle" font-size="6.5" font-weight="700" fill="#4A5568">(N8)</text><text x="265" y="84" text-anchor="middle" font-size="6.8" font-weight="800" fill="#D92B2B">TERM OFF</text><rect x="294" y="46" width="42" height="44" rx="3" fill="#EDF1F5" stroke="#14181F" stroke-width="1.5"/><text x="315" y="61" text-anchor="middle" font-size="8" font-weight="800" fill="#14181F">N3</text><text x="315" y="73" text-anchor="middle" font-size="6.5" font-weight="700" fill="#4A5568">(N9)</text><text x="315" y="84" text-anchor="middle" font-size="6.8" font-weight="800" fill="#D92B2B">TERM OFF</text><rect x="344" y="46" width="42" height="44" rx="3" fill="#EDF1F5" stroke="#14181F" stroke-width="1.5"/><text x="365" y="61" text-anchor="middle" font-size="8" font-weight="800" fill="#14181F">N4</text><text x="365" y="73" text-anchor="middle" font-size="6.5" font-weight="700" fill="#4A5568">(N10)</text><text x="365" y="84" text-anchor="middle" font-size="6.8" font-weight="800" fill="#D92B2B">TERM OFF</text>
+
+        <!-- Far end node: Node 5 / Node 11 (or Node 2 in Phase 1) 120 Ohm ON -->
+        <rect x="400" y="42" width="96" height="50" rx="4" fill="#EBF4FC" stroke="#0058A3" stroke-width="2"/>
+        <text x="448" y="57" text-anchor="middle" font-size="8" font-weight="800" fill="#14181F">Node 5 / Node 11</text>
+        <rect x="414" y="64" width="68" height="18" rx="3" fill="#1A7F4B"/>
+        <text x="448" y="76" text-anchor="middle" font-size="8" font-weight="900" fill="#FFFFFF">120 Ω ON</text>
+        <text x="448" y="104" text-anchor="middle" font-size="7" font-weight="700" fill="#4A5568">(Node 2 in Phase 1)</text>
+
+        <!-- Power-off ohmmeter check bar -->
+        <rect x="30" y="114" width="460" height="42" rx="5" fill="#EAF7F0" stroke="#1A7F4B" stroke-width="1.6"/>
+        <text x="260" y="131" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1A7F4B">POWER-OFF MULTIMETER CHECK ACROSS CANH ↔ CANL = 60 Ω ± 3 Ω</text>
+        <text x="260" y="147" text-anchor="middle" font-size="8.2" fill="#14181F">Reads ~120 Ω → Missing 1 end terminator   |   Reads ≤ 40 Ω → Intermediate node still terminated   |   OL → Open wire</text>
+    </svg></div>
+        <div class="step-instructions">
+          <ul class="step-bullets"><li>Power <b>one</b> actuator on battery (or unplugged laptop + 24 V / 5 A PSU). In <code>odrivetool==0.5.1.post0</code> set <code>pole_pairs=7</code>, <code>current_lim=25</code>, <code>torque_constant=0.092</code> (~90KV) or <code>0.055</code> (~150KV), <code>can.baud_rate=1000000</code>, <code>heartbeat=10ms</code>, <code>encoder=2ms</code>, <code>iq=10ms</code>.</li><li>Set unique <code>node_id</code> (<b>CAN1:</b> FL 0–2, FR 3–5; <b>CAN2:</b> RL 6–8, RR 9–11), run <code>requested_state=3</code> (full calibration), confirm zero errors, set <code>pre_calibrated=True</code> (motor &amp; encoder), and run <code>save_configuration()</code>.</li><li><b>120 Ω Rule:</b> Remove/disable 120 Ω termination on intermediate nodes (<b>0–4</b> &amp; <b>6–10</b>). Keep 120 Ω ONLY at bus ends (SN65HVD230 + Node 5 / Node 11, or Node 2 in Phase 1). Verify <b>60 Ω ± 3 Ω</b> power-off!</li></ul>
+          <div class="warn-strip"><b>USB Ground-Loop Warning:</b> Never connect a mains-grounded laptop charger to XDrive USB-C while powered by a grounded bench PSU!</div>
+        </div>
+      </div>
+    </div>
+    
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>Phase 1A — QDD Final Assembly & FOC Calibration (Steps 7–8)</span>
+      <span>Page 12 of 18</span>
+    </div>
+    
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-blue">PHASE 1B • 3-DOF LEG</span>
+        <span class="ph-title">Hip Module, Thigh, Knee Belt Transmission, Shin & TPU Foot</span>
+      </div>
+      <div class="ph-num">13</div>
+    </div>
+    
+      
+    <div class="step-card compact">
+      <div class="step-head">
+        <div class="step-badge">STEP 9</div>
+        <div class="step-title-wrap">
+          <div class="step-title">Assemble Hip Ab/Ad Bracket & Hip Pitch Output Yoke</div>
+          <div class="bubble-row"><span class="part-bubble b-part"><b>P06</b> ×1</span><span class="part-bubble b-part"><b>P07</b> ×1</span><span class="part-bubble b-part"><b>QDD</b> ×2 (Ab/Ad + Hip)</span><span class="part-bubble b-mech"><b>M06</b> 18× M3×12 SHCS</span><span class="part-bubble b-tool"><b>T5</b> Loctite 243</span></div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="step-visual"><img class="asm-img" src="renders/assemblies/step_leg_hip.png" alt="Hip module exploded view"/></div>
+        <div class="step-instructions">
+          <ul class="step-bullets"><li>Bolt <code>hip_abad_bracket</code> (P06) vertical pilot recess onto the <b>Ab/Ad QDD</b> (Node 0) output carrier hub using <b>6× M3×12 SHCS</b> on Ø30 mm PCD.</li><li>Bolt the <b>Hip Pitch QDD</b> (Node 1) housing onto P06's Ø87 mm circular flange using <b>6× M3×12 SHCS</b> on Ø76.5 mm PCD (body facing inboard, output facing outboard).</li><li>Insert <code>hip_pitch_yoke</code> (P07) stepped neck through the Ø58 mm bore onto the Hip Pitch carrier hub; drive <b>6× M3×12 SHCS</b> straight through the Ø38 mm hex-driver access window in the upper clevis ear.</li></ul>
+          
+        </div>
+      </div>
+    </div>
+    
+      
+    <div class="step-card compact">
+      <div class="step-head">
+        <div class="step-badge">STEP 10</div>
+        <div class="step-title-wrap">
+          <div class="step-title">Mount Thigh, Knee QDD, 20T Pulleys + 480-3M-09 Belt, Shin & Foot</div>
+          <div class="bubble-row"><span class="part-bubble b-part"><b>P08</b> ×1</span><span class="part-bubble b-part"><b>P09</b> ×1</span><span class="part-bubble b-part"><b>P10</b> ×1</span><span class="part-bubble b-part"><b>QDD</b> ×1 Knee</span><span class="part-bubble b-mech"><b>M04</b> ×1 Belt</span><span class="part-bubble b-mech"><b>M05</b> ×2 20T</span><span class="part-bubble b-mech"><b>M06</b> 4×M3×30 + 1×M3×22</span></div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="step-visual"><img class="asm-img" src="renders/assemblies/step_leg_lower.png" alt="Lower leg exploded view with belt and TPU foot"/></div>
+        <div class="step-instructions">
+          <ul class="step-bullets"><li>Slide <code>thigh_link_210mm</code> (P08) upper tongue into P07's 22.3 mm clevis slot and lock with <b>4× M3×30 SHCS</b> into P07's lower-ear brass inserts.</li><li>Bolt <b>Knee QDD</b> (Node 2) onto thigh flange (6× M3×12) and install the 1:1 <b>20T drive &amp; driven pulleys</b> (M05, lock grub screws w/ Loctite 243) + <b>480-3M-09 belt</b> (M04, tension for <b>1.5–2.0 mm</b> mid-span deflection @ 10 N). Attach <code>shin_link_210mm</code> (P09) with 6× M3×12.</li><li>Press <code>foot_pad_tpu</code> (P10) fully onto shin's 14×14 mm ankle tenon (exact <code>L_SHIN = 210 mm</code> to sphere center) and lock with <b>1× M3×22 cross-bolt + locknut</b>.</li></ul>
+          
+        </div>
+      </div>
+    </div>
+    
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>Phase 1B — 3-DOF Leg Mechanical Assembly (Steps 9–10)</span>
+      <span>Page 13 of 18</span>
+    </div>
+    
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-green">PHASE 1B • BENCH GATE</span>
+        <span class="ph-title">Desk Test Bench Stand & Single-Leg Bring-Up Before Phase 2</span>
+      </div>
+      <div class="ph-num">14</div>
+    </div>
+    
+      <div class="step-card full-step">
+        <div class="step-head">
+          <div class="step-badge">STEP 11</div>
+          <div class="step-title-wrap">
+            <div class="step-title">Clamp FL Leg on Phase 1 Test Bench &amp; Pass Go/No-Go Gate</div>
+            <div class="bubble-row"><span class="part-bubble b-part"><b>P13</b> ×1 Stand</span><span class="part-bubble b-elec"><b>E04</b> Teensy 4.1</span><span class="part-bubble b-elec"><b>E05</b> ×1 CAN1</span><span class="part-bubble b-pwr"><b>W01</b> 6S LiPo</span><span class="part-bubble b-pwr"><b>W09</b> 30A Fuse</span><span class="part-bubble b-pwr"><b>W10</b> E-Stop NC</span></div>
+          </div>
+        </div>
+        <div class="hero-step-img">
+          <img src="renders/assemblies/step_phase1_bench.png" alt="Phase 1 desk-clamp test stand with complete 3-DOF FL leg"/>
+        </div>
+        <div class="two-col-instr">
+          <div>
+            <div class="col-h">BENCH RIG SETUP &amp; FIRMWARE TESTS</div>
+            <ul class="step-bullets">
+              <li>Slide <code>phase1_test_bench_stand</code> (P13) onto a sturdy workbench edge (10–45 mm thick). Drop 2× M8 hex nuts into the lower jaw pockets and tighten <b>2× M8×60 bolts</b> (use scrap wood/TPU pad) until rock-solid.</li>
+              <li>Bolt the FL <b>Ab/Ad QDD (Node 0)</b> directly to P13's cantilevered front flange (6× M3×12 on Ø76.5 PCD) so the entire 3-DOF leg hangs free with ≥450 mm clearance below the hip.</li>
+              <li>Wire Teensy 4.1 (<code>Pin 22/23</code>) → <b>SN65HVD230 #1 (3.3V!)</b> → daisy-chain <b>Nodes 0 → 1 → 2 (120 Ω ON at Node 2)</b>; confirm <b>60 Ω</b> power-off. Wire E-Stop NC to Teensy <code>Pin 2 ↔ GND</code>.</li>
+              <li>Flash <code>pio run -e single_actuator_test -t upload</code> (test compliance &amp; E-stop), then <code>pio run -e phase1_single_leg -t upload</code>: hold calibration pose (<code>abd=0, hip=+0.70, knee=-1.40 rad</code>), press <code>z</code> to zero, verify joint signs, press <code>e</code> for 0.4 Hz squat soak!</li>
+            </ul>
+          </div>
+          <div class="gate-box">
+            <div class="gate-title">PHASE 1 GO / NO-GO GATE (MUST PASS BEFORE PHASE 2!)</div>
+            <div class="chk-row"><span class="chk-sq"></span><span>All 3 FL nodes report <code>active=0x007</code>, zero CAN drops &amp; zero ODrive faults over a 5-min run.</span></div>
+            <div class="chk-row"><span class="chk-sq"></span><span>Knee <code>480-3M-09</code> belt shows zero tooth skip under a <b>25 N</b> upward foot push.</span></div>
+            <div class="chk-row"><span class="chk-sq"></span><span>Smooth squat tracking with <b>&lt; 3 mm</b> foot-tip backlash and silky backdrivability.</span></div>
+            <div class="chk-row"><span class="chk-sq"></span><span>5-min thermal soak (15–20 N foot load): motor <b>&lt; 60 °C</b>, XDrive <b>&lt; 65 °C</b>, housing <b>&lt; 45 °C</b>.</span></div>
+            <div class="chk-row"><span class="chk-sq"></span><span>Hardware E-Stop drops leg to limp mode in <b>&lt; 10 ms</b> (Teensy LED rapid strobe).</span></div>
+            <div class="gate-foot">Passed all 5 checks? Proceed to order Phase 2 ($1,069.23 delta) and build Steps 12–15!</div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>Phase 1B — Desk Test Bench Verification (Step 11) • docs/PHASE1_SINGLE_LEG.md</span>
+      <span>Page 14 of 18</span>
+    </div>
+    
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-blue">PHASE 2A • CHASSIS & LEGS</span>
+        <span class="ph-title">Carbon-Fiber Rail Frame & Symmetric 4-Leg Mounting</span>
+      </div>
+      <div class="ph-num">15</div>
+    </div>
+    
+      
+    <div class="step-card compact">
+      <div class="step-head">
+        <div class="step-badge">STEP 12</div>
+        <div class="step-title-wrap">
+          <div class="step-title">Wet-Cut 460 mm CF Tubes, Slide Clamps & Central Tray</div>
+          <div class="bubble-row"><span class="part-bubble b-mech"><b>M03</b> ×2 CF Tubes</span><span class="part-bubble b-part"><b>P11</b> ×4 (2 Norm + 2 Mirr)</span><span class="part-bubble b-part"><b>P12</b> ×1 Tray</span><span class="part-bubble b-mech"><b>M06</b> 8× M3×20 Pinch</span><span class="part-bubble b-tool"><b>T7</b> Thin CA Glue</span></div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="step-visual"><img class="asm-img" src="renders/assemblies/step_chassis_frame.png" alt="Exploded CF tubes, 4 tube clamps, and central electronics tray"/></div>
+        <div class="step-instructions">
+          <ul class="step-bullets"><li><b>WET-CUT ONLY</b> (wear N95/P100 + goggles): trim both 16×14×500 mm 3K CF tubes (M03) to exact <b>460.0 mm</b> and seal all 4 cut ends with thin CA glue.</li><li>Slide <b>2× normal + 2× X-mirrored</b> <code>chassis_tube_clamp</code>s (P11) onto the twin tubes (130 mm center-to-center) flanking <code>electronics_battery_tray</code> (P12).</li><li>Square the frame before tightening pinch bolts (~1.0 Nm, never crush CF!): verify longitudinal hip pitch spacing = <b>400.0 mm ± 0.5 mm</b> and matching diagonals within <b>≤ 1.0 mm</b>.</li></ul>
+          
+        </div>
+      </div>
+    </div>
+    
+      
+    <div class="step-card compact">
+      <div class="step-head">
+        <div class="step-badge">STEP 13</div>
+        <div class="step-title-wrap">
+          <div class="step-title">Bolt FL / FR / RL / RR Legs & Audit Dual-CAN Node Map</div>
+          <div class="bubble-row"><span class="part-bubble b-part"><b>Legs</b> 2× Left + 2× Right</span><span class="part-bubble b-mech"><b>M06</b> 24× M3×12 SHCS</span><span class="part-bubble b-tool"><b>T5</b> Loctite 243</span></div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="step-visual">
+    <div class="overlay-wrap">
+      <img class="asm-img" src="renders/assemblies/step_chassis_4legs.png" alt="4-leg quadruped integration with Node ID map"/>
+      <div class="map-tag mt-fl"><b>FL (CAN1)</b><br/>0: ABD • 1: HIP • 2: KNEE</div>
+      <div class="map-tag mt-fr"><b>FR (CAN1) ★</b><br/>3: ABD • 4: HIP • 5: KNEE (120Ω)</div>
+      <div class="map-tag mt-rl"><b>RL (CAN2)</b><br/>6: ABD • 7: HIP • 8: KNEE</div>
+      <div class="map-tag mt-rr"><b>RR (CAN2) ★</b><br/>9: ABD • 10: HIP • 11: KNEE (120Ω)</div>
+    </div>
+    </div>
+        <div class="step-instructions">
+          <ul class="step-bullets"><li><b>Mirror Check:</b> Assemble 2 Left legs (<b>FL, RL</b>) and 2 Right legs (<b>FR, RR</b>) so all four knees point <b>backward</b> in the mammal/dog standing posture (<code>q1 &gt; 0, q2 &lt; 0</code>).</li><li>Bolt all 4 Ab/Ad QDD housings into their corner tube clamps (6× M3×12 each) matching the exact Node ID map above (<b>CAN1:</b> 0–5, 120 Ω on Node 5; <b>CAN2:</b> 6–11, 120 Ω on Node 11).</li><li>Route each leg's 3× XT30 power leads + CAN daisy-chain with generous service loops across the abduction hinge; sweep <code>±0.65 rad</code> by hand to confirm zero wire pinching.</li></ul>
+          
+        </div>
+      </div>
+    </div>
+    
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>Phase 2A — Carbon-Fiber Chassis & 4-Leg Integration (Steps 12–13) • docs/ASSEMBLY.md</span>
+      <span>Page 15 of 18</span>
+    </div>
+    
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-orange">PHASE 2B • ELECTRONICS BAY</span>
+        <span class="ph-title">Populate Central Battery Cradle & Upper Compute Deck</span>
+      </div>
+      <div class="ph-num">16</div>
+    </div>
+    
+      <div class="step-card full-step">
+        <div class="step-head">
+          <div class="step-badge">STEP 14</div>
+          <div class="step-title-wrap">
+            <div class="step-title">Mount Compute, IMU, PDB, Bulk Caps, TVS, Relay, E-Stop &amp; 6S LiPo</div>
+            <div class="bubble-row"><span class="part-bubble b-part"><b>P12</b> Tray</span><span class="part-bubble b-elec"><b>E01–E06</b> Compute+IMU</span><span class="part-bubble b-pwr"><b>W01</b> 6S LiPo</span><span class="part-bubble b-pwr"><b>W03–W11</b> Power+Safety</span><span class="part-bubble b-mech"><b>M08</b> M2.5 Nylon</span></div>
+          </div>
+        </div>
+        <div class="hero-step-img">
+    <div class="overlay-wrap bay-wrap">
+      <img class="asm-img" src="renders/assemblies/step_electronics_bay.png" alt="Populated central electronics and battery tray"/>
+      <div class="bay-tag bt-pi"><b>E01 + E02</b> Pi 5 + Cooler<br/><span>M2.5 Nylon Standoffs</span></div>
+      <div class="bay-tag bt-estop"><b>W10</b> 22mm E-Stop<br/><span>Top Rear Deck</span></div>
+      <div class="bay-tag bt-imu"><b>E06</b> BNO086 IMU<br/><span>Center • +X Fwd +Y Left</span></div>
+      <div class="bay-tag bt-pdb"><b>W05 + W06 + W07</b><br/><span>CANPDB + 2×1000µF + TVS</span></div>
+      <div class="bay-tag bt-teensy"><b>E04 + 2× E05</b><br/><span>Teensy 4.1 + 3.3V CAN1/2</span></div>
+      <div class="bay-tag bt-lipo"><b>W01</b> 6S 5000mAh LiPo<br/><span>Lower Bay + Velcro Straps</span></div>
+    </div>
+    </div>
+        <div class="two-col-instr">
+          <div>
+            <div class="col-h">LOWER BAY &amp; HIGH-CURRENT STACK</div>
+            <ul class="step-bullets">
+              <li><b>6S LiPo (W01):</b> Slide into P12's lower cradle (158×58×48 mm) over a non-slip silicone pad and cinch tightly with 2–3 wide Velcro straps through the floor/deck slots so CG sits at <code>(x=0, y=0)</code>.</li>
+              <li><b>CANPDB Prep (W05):</b> Before bolting down (45×45 mm M3 standoffs), solder <b>2× 1000 µF 35V low-ESR caps (W06)</b> (<code>−</code> stripe to GND!) and <b>1× SMBJ28A TVS diode (W07)</b> (<b>cathode band to +24V!</b>) directly across PDB <code>24V / GND</code> pads.</li>
+              <li><b>Fuse, Relay &amp; E-Stop (W08–W11):</b> Install <b>XT90-S → 60 A MAXI Fuse → 70 A Relay (pins 30/87) → PDB</b> in 10–12 AWG. Mount the <b>22 mm Mushroom E-Stop</b> prominently on the top rear deck.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="col-h">UPPER COMPUTE, IMU &amp; ISOLATED 5 V RAIL</div>
+            <ul class="step-bullets">
+              <li><b>5V/5A UBEC (W03 + W04):</b> Tap UBEC input <b>upstream of the 70 A motor relay</b> so Pi 5 &amp; Teensy telemetry stay alive when E-stop is slapped! Solder 18 AWG output to USB-C breakout (#5978).</li>
+              <li><b>Pi 5 + Cooler (E01–E03):</b> Attach Official Active Cooler, insert flashed 64 GB microSDXC, and bolt onto P12's 58×49 mm bosses with <b>M2.5 nylon standoffs (M08)</b> for electrical isolation.</li>
+              <li><b>Teensy 4.1 + Dual CAN (E04, 2× E05):</b> Snap Teensy into the 62×19 mm rails; link to Pi 5 with short USB-A→µUSB (E12). Keep 22 AWG twisted CAN leads away from 12/16 AWG motor cables.</li>
+              <li><b>BNO086 IMU (E06):</b> Mount rigidly at chassis center aligned strictly to body frame (<b>+X forward, +Y left, +Z up</b>), away from PDB power traces.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>Phase 2B — Electronics Bay Integration (Step 14) • docs/ASSEMBLY.md</span>
+      <span>Page 16 of 18</span>
+    </div>
+    
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-orange">PHASE 2B • FULL WIRING</span>
+        <span class="ph-title">24V Power, E-Stop Contactor, 5V UBEC, IMU & Dual 1 Mbps CAN</span>
+      </div>
+      <div class="ph-num">17</div>
+    </div>
+    
+      <div class="step-head" style="margin-bottom:2.5mm;">
+        <div class="step-badge">STEP 15</div>
+        <div class="step-title-wrap">
+          <div class="step-title">Wire Complete Power Distribution, Safety Loop &amp; Dual-CAN Buses</div>
+          <div class="bubble-row"><span class="part-bubble b-pwr"><b>W01–W14</b> Full Harness</span><span class="part-bubble b-elec"><b>E01/E04/E05/E06</b> Logic & Buses</span><span class="part-bubble b-elec"><b>E08</b> 12× FOC Drivers</span></div>
+        </div>
+      </div>
+
+      <div class="wiring-svg-box">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="100%" height="100%" style="display:block;">
+        <rect x="2" y="2" width="756" height="556" rx="6" fill="#FFFFFF" stroke="#14181F" stroke-width="1.6"/>
+
+        <!-- SECTION A: 24V POWER & SAFETY PATH (TOP BAND) -->
+        <rect x="14" y="12" width="732" height="190" rx="5" fill="#FFFDFB" stroke="#D92B2B" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <text x="26" y="31" font-size="10.5" font-weight="900" fill="#D92B2B">A. 24V HIGH-CURRENT POWER &amp; HARDWARE E-STOP PATH (10–12 AWG RED / BLACK)</text>
+
+        <!-- Battery -->
+        <rect x="26" y="48" width="114" height="70" rx="5" fill="#EBF4FC" stroke="#14181F" stroke-width="2"/>
+        <text x="83" y="68" text-anchor="middle" font-size="10" font-weight="900" fill="#14181F">6S 5000mAh LiPo</text>
+        <text x="83" y="83" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0058A3">22.2V nom / 25.2V</text>
+        <text x="83" y="98" text-anchor="middle" font-size="8" font-weight="800" fill="#C88A1E">XT90-S Anti-Spark</text>
+        <text x="83" y="110" text-anchor="middle" font-size="7.2" fill="#4A5568">W01 + W12</text>
+
+        <!-- Arrow -> Fuse -->
+        <line x1="140" y1="74" x2="174" y2="74" stroke="#D92B2B" stroke-width="4"/>
+        <line x1="140" y1="92" x2="174" y2="92" stroke="#14181F" stroke-width="4"/>
+        <text x="157" y="66" text-anchor="middle" font-size="7.5" font-weight="800" fill="#D92B2B">10–12G</text>
+
+        <!-- MAXI Fuse -->
+        <rect x="174" y="50" width="96" height="64" rx="5" fill="#FFF4EB" stroke="#E66A15" stroke-width="2"/>
+        <text x="222" y="70" text-anchor="middle" font-size="9.5" font-weight="900" fill="#14181F">MAXI FUSE</text>
+        <text x="222" y="84" text-anchor="middle" font-size="9" font-weight="800" fill="#0058A3">60A Full</text>
+        <text x="222" y="97" text-anchor="middle" font-size="8" font-weight="700" fill="#1A7F4B">(30A Phase 1)</text>
+        <text x="222" y="109" text-anchor="middle" font-size="7" fill="#4A5568">W08 + W09</text>
+
+        <!-- Arrow -> 70A Relay -->
+        <line x1="270" y1="74" x2="314" y2="74" stroke="#D92B2B" stroke-width="4"/>
+        <line x1="270" y1="92" x2="452" y2="92" stroke="#14181F" stroke-width="4"/>
+
+        <!-- Upstream tap to 5V UBEC (stays alive on E-stop!) -->
+        <circle cx="292" cy="74" r="4" fill="#D92B2B"/>
+        <line x1="292" y1="74" x2="292" y2="146" stroke="#D92B2B" stroke-width="2.5"/>
+        <circle cx="282" cy="92" r="4" fill="#14181F"/>
+        <line x1="282" y1="92" x2="282" y2="162" stroke="#14181F" stroke-width="2.5"/>
+
+        <!-- 70A Relay -->
+        <rect x="314" y="44" width="106" height="68" rx="5" fill="#EDF1F5" stroke="#14181F" stroke-width="2"/>
+        <text x="367" y="63" text-anchor="middle" font-size="9.5" font-weight="900" fill="#14181F">70A RELAY (W11)</text>
+        <text x="367" y="77" text-anchor="middle" font-size="8" font-weight="700" fill="#D92B2B">30 → 87 (Load)</text>
+        <text x="367" y="90" text-anchor="middle" font-size="8" font-weight="700" fill="#0058A3">85/86 (24V Coil)</text>
+        <text x="367" y="103" text-anchor="middle" font-size="7" fill="#4A5568">Cut by E-Stop NC</text>
+
+        <!-- Mushroom E-Stop connected to Relay coil & Teensy Pin 2 -->
+        <rect x="314" y="132" width="114" height="64" rx="5" fill="#FDECEC" stroke="#D92B2B" stroke-width="2"/>
+        <text x="371" y="150" text-anchor="middle" font-size="9.5" font-weight="900" fill="#D92B2B">22mm E-STOP (W10)</text>
+        <text x="371" y="164" text-anchor="middle" font-size="7.8" font-weight="700" fill="#14181F">Pole 1 NC → Relay Coil</text>
+        <text x="371" y="177" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0058A3">Pole 2 NC → Teensy Pin 2</text>
+        <text x="371" y="189" text-anchor="middle" font-size="7" fill="#4A5568">(ESTOP_NC_LOGIC = true)</text>
+        <line x1="367" y1="112" x2="367" y2="132" stroke="#D92B2B" stroke-width="2" stroke-dasharray="3 2"/>
+
+        <!-- Arrow -> CANPDB -->
+        <line x1="420" y1="74" x2="452" y2="74" stroke="#D92B2B" stroke-width="4"/>
+
+        <!-- MATEKSYS CANPDB -->
+        <rect x="452" y="42" width="154" height="90" rx="5" fill="#EDF1F5" stroke="#14181F" stroke-width="2.2"/>
+        <text x="529" y="60" text-anchor="middle" font-size="10" font-weight="900" fill="#14181F">MATEKSYS CANPDB</text>
+        <text x="529" y="75" text-anchor="middle" font-size="8" font-weight="800" fill="#D92B2B">+ 2× 1000µF 35V Caps (W06)</text>
+        <text x="529" y="89" text-anchor="middle" font-size="8" font-weight="800" fill="#E66A15">+ SMBJ28A TVS (Band→+24V)</text>
+        <text x="529" y="104" text-anchor="middle" font-size="7.8" font-weight="700" fill="#4A5568">Star-Wired 24V Motor Bus</text>
+        <text x="529" y="119" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0058A3">12× 16 AWG + XT30 Drops</text>
+
+        <!-- 4 Leg Power Blocks -->
+        <line x1="606" y1="56" x2="634" y2="56" stroke="#D92B2B" stroke-width="2.4"/><line x1="606" y1="64" x2="634" y2="64" stroke="#14181F" stroke-width="2.4"/><rect x="634" y="44" width="102" height="28" rx="4" fill="#FFFFFF" stroke="#14181F" stroke-width="1.6"/><text x="685" y="56" text-anchor="middle" font-size="8" font-weight="900" fill="#14181F">FL (Nodes 0–2)</text><text x="685" y="67" text-anchor="middle" font-size="7" fill="#4A5568">3× XT30 (16 AWG)</text><line x1="606" y1="92" x2="634" y2="92" stroke="#D92B2B" stroke-width="2.4"/><line x1="606" y1="100" x2="634" y2="100" stroke="#14181F" stroke-width="2.4"/><rect x="634" y="80" width="102" height="28" rx="4" fill="#FFFFFF" stroke="#14181F" stroke-width="1.6"/><text x="685" y="92" text-anchor="middle" font-size="8" font-weight="900" fill="#14181F">FR (Nodes 3–5)</text><text x="685" y="103" text-anchor="middle" font-size="7" fill="#4A5568">3× XT30 (16 AWG)</text><line x1="606" y1="128" x2="634" y2="128" stroke="#D92B2B" stroke-width="2.4"/><line x1="606" y1="136" x2="634" y2="136" stroke="#14181F" stroke-width="2.4"/><rect x="634" y="116" width="102" height="28" rx="4" fill="#FFFFFF" stroke="#14181F" stroke-width="1.6"/><text x="685" y="128" text-anchor="middle" font-size="8" font-weight="900" fill="#14181F">RL (Nodes 6–8)</text><text x="685" y="139" text-anchor="middle" font-size="7" fill="#4A5568">3× XT30 (16 AWG)</text><line x1="606" y1="164" x2="634" y2="164" stroke="#D92B2B" stroke-width="2.4"/><line x1="606" y1="172" x2="634" y2="172" stroke="#14181F" stroke-width="2.4"/><rect x="634" y="152" width="102" height="28" rx="4" fill="#FFFFFF" stroke="#14181F" stroke-width="1.6"/><text x="685" y="164" text-anchor="middle" font-size="8" font-weight="900" fill="#14181F">RR (Nodes 9–11)</text><text x="685" y="175" text-anchor="middle" font-size="7" fill="#4A5568">3× XT30 (16 AWG)</text>
+
+        <!-- 5V UBEC (tapped upstream of relay!) -->
+        <rect x="148" y="136" width="124" height="58" rx="5" fill="#FFF4EB" stroke="#E66A15" stroke-width="2"/>
+        <text x="210" y="154" text-anchor="middle" font-size="9.5" font-weight="900" fill="#14181F">5V/5A UBEC (W03)</text>
+        <text x="210" y="168" text-anchor="middle" font-size="7.8" font-weight="700" fill="#E66A15">Tap UPSTREAM of Relay</text>
+        <text x="210" y="181" text-anchor="middle" font-size="7.5" font-weight="700" fill="#4A5568">18G → USB-C (5.00–5.15V)</text>
+        <line x1="292" y1="146" x2="272" y2="146" stroke="#D92B2B" stroke-width="2.5"/>
+        <line x1="282" y1="162" x2="272" y2="162" stroke="#14181F" stroke-width="2.5"/>
+
+        <!-- SECTION B: COMPUTE, IMU & LOGIC (MIDDLE BAND) -->
+        <rect x="14" y="226" width="732" height="144" rx="5" fill="#F8FBFF" stroke="#0058A3" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <text x="26" y="242" font-size="10.2" font-weight="900" fill="#0058A3">B. COMPUTE, 9-DOF IMU &amp; REAL-TIME BRIDGE (5V ISOLATED + STRICTLY 3.3V LOGIC!)</text>
+
+        <!-- UBEC 5V line down to Pi 5 -->
+        <line x1="210" y1="194" x2="210" y2="254" stroke="#E66A15" stroke-width="3.2"/>
+        <rect x="216" y="206" width="84" height="14" rx="2" fill="#FFFFFF"/>
+        <text x="220" y="216" font-size="7.6" font-weight="900" fill="#E66A15">5.1V USB-C (W04)</text>
+
+        <!-- Raspberry Pi 5 -->
+        <rect x="136" y="254" width="150" height="96" rx="5" fill="#EAF7F0" stroke="#1A7F4B" stroke-width="2"/>
+        <text x="211" y="274" text-anchor="middle" font-size="10.2" font-weight="900" fill="#14181F">RASPBERRY PI 5 (E01)</text>
+        <text x="211" y="289" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1A7F4B">+ Official Active Cooler (E02)</text>
+        <text x="211" y="303" text-anchor="middle" font-size="7.6" fill="#14181F">• Gait, IK, IMU &amp; Teleop (500 Hz)</text>
+        <text x="211" y="316" text-anchor="middle" font-size="7.6" fill="#14181F">• USB Dongle: 8BitDo 2C (E11)</text>
+        <text x="211" y="330" text-anchor="middle" font-size="7.0" font-weight="700" fill="#0058A3">• I2C1: Pin 1(3V3) 3(SDA) 5(SCL) 6(GND)</text>
+
+        <!-- BNO086 IMU -->
+        <rect x="24" y="264" width="88" height="76" rx="5" fill="#FDECEC" stroke="#14181F" stroke-width="1.8"/>
+        <text x="68" y="284" text-anchor="middle" font-size="9.5" font-weight="900" fill="#14181F">BNO086 IMU</text>
+        <text x="68" y="298" text-anchor="middle" font-size="8" font-weight="700" fill="#D92B2B">I2C 0x4A (400k)</text>
+        <text x="68" y="312" text-anchor="middle" font-size="7.5" fill="#14181F">+X Fwd, +Y Left</text>
+        <text x="68" y="325" text-anchor="middle" font-size="7.5" fill="#4A5568">+Z Up (Center)</text>
+        <line x1="112" y1="302" x2="136" y2="302" stroke="#0058A3" stroke-width="2.5"/>
+        <text x="124" y="296" text-anchor="middle" font-size="7" font-weight="800" fill="#0058A3">Qwiic</text>
+
+        <!-- USB Bridge Pi 5 -> Teensy 4.1 -->
+        <line x1="286" y1="302" x2="352" y2="302" stroke="#14181F" stroke-width="3.2"/>
+        <text x="319" y="295" text-anchor="middle" font-size="7.2" font-weight="800" fill="#14181F">USB-A → µUSB</text>
+        <text x="319" y="314" text-anchor="middle" font-size="6.7" font-weight="700" fill="#4A5568">500 Hz COBS+5V</text>
+
+        <!-- Teensy 4.1 -->
+        <rect x="352" y="252" width="166" height="104" rx="5" fill="#EBF4FC" stroke="#0058A3" stroke-width="2.2"/>
+        <text x="435" y="271" text-anchor="middle" font-size="10.5" font-weight="900" fill="#14181F">TEENSY 4.1 (E04)</text>
+        <text x="435" y="285" text-anchor="middle" font-size="8" font-weight="800" fill="#D92B2B">STRICTLY 3.3V GPIO (NO 5V!)</text>
+        <text x="362" y="301" font-size="8" font-weight="800" fill="#0058A3">CAN1: TX=Pin 22, RX=Pin 23</text>
+        <text x="362" y="315" font-size="8" font-weight="800" fill="#0058A3">CAN2: TX=Pin 1,  RX=Pin 0</text>
+        <text x="362" y="329" font-size="8" font-weight="800" fill="#D92B2B">E-Stop: Pin 2 ↔ GND (NC)</text>
+        <text x="362" y="343" font-size="8" font-weight="700" fill="#4A5568">Buzzer: Pin 4 | LED: Pin 13</text>
+
+        <!-- E-stop logic line from E-stop to Teensy Pin 2 -->
+        <path d="M428,174 L446,174 L446,252" fill="none" stroke="#D92B2B" stroke-width="2" stroke-dasharray="4 2"/>
+        <rect x="450" y="206" width="54" height="14" rx="2" fill="#FFFFFF"/>
+        <text x="454" y="216" font-size="7.4" font-weight="800" fill="#D92B2B">NC → Pin 2</text>
+
+        <!-- Dual SN65HVD230 Transceivers -->
+        <rect x="558" y="252" width="174" height="46" rx="4" fill="#FFFFFF" stroke="#0058A3" stroke-width="2"/>
+        <text x="645" y="269" text-anchor="middle" font-size="9" font-weight="900" fill="#0058A3">SN65HVD230 #1 (CAN1)</text>
+        <text x="645" y="284" text-anchor="middle" font-size="7.8" font-weight="800" fill="#D92B2B">3.3V VCC ONLY • 120 Ω ON</text>
+        <line x1="518" y1="275" x2="558" y2="275" stroke="#0058A3" stroke-width="2.4"/>
+        <text x="538" y="269" text-anchor="middle" font-size="7" font-weight="800" fill="#0058A3">22/23</text>
+
+        <rect x="558" y="310" width="174" height="46" rx="4" fill="#FFFFFF" stroke="#0058A3" stroke-width="2"/>
+        <text x="645" y="327" text-anchor="middle" font-size="9" font-weight="900" fill="#0058A3">SN65HVD230 #2 (CAN2)</text>
+        <text x="645" y="342" text-anchor="middle" font-size="7.8" font-weight="800" fill="#D92B2B">3.3V VCC ONLY • 120 Ω ON</text>
+        <line x1="518" y1="333" x2="558" y2="333" stroke="#0058A3" stroke-width="2.4"/>
+        <text x="538" y="327" text-anchor="middle" font-size="7" font-weight="800" fill="#0058A3">0 / 1</text>
+
+        <!-- SECTION C: DUAL 1 Mbps CAN DAISY-CHAINS (BOTTOM BAND) -->
+        <rect x="14" y="382" width="732" height="162" rx="5" fill="#F9FAFB" stroke="#1A7F4B" stroke-width="1.5"/>
+        <text x="26" y="400" font-size="10.5" font-weight="900" fill="#1A7F4B">C. DUAL 1 Mbps CANSimple DAISY-CHAINS (22 AWG TWISTED: YEL=CANH, GRN=CANL, BLK=GND • STUBS &lt; 50 mm)</text>
+
+        <!-- CAN1 Row -->
+        <text x="26" y="432" font-size="9.5" font-weight="900" fill="#0058A3">CAN1 (FRONT)</text>
+        <text x="26" y="445" font-size="7.5" font-weight="800" fill="#1A7F4B">60 Ω Check</text>
+        <line x1="108" y1="432" x2="720" y2="432" stroke="#C88A1E" stroke-width="2.6"/>
+        <line x1="108" y1="440" x2="720" y2="440" stroke="#1A7F4B" stroke-width="2.6"/>
+        <rect x="122" y="414" width="88" height="44" rx="4" fill="#FFFFFF" stroke="#14181F" stroke-width="1.5"/><text x="166" y="430" text-anchor="middle" font-size="8.5" font-weight="900" fill="#14181F">Node 0: FL_ABD</text><text x="166" y="444" text-anchor="middle" font-size="7.2" font-weight="800" fill="#4A5568">120 Ω OFF</text><rect x="222" y="414" width="88" height="44" rx="4" fill="#FFFFFF" stroke="#14181F" stroke-width="1.5"/><text x="266" y="430" text-anchor="middle" font-size="8.5" font-weight="900" fill="#14181F">Node 1: FL_HIP</text><text x="266" y="444" text-anchor="middle" font-size="7.2" font-weight="800" fill="#4A5568">120 Ω OFF</text><rect x="322" y="414" width="88" height="44" rx="4" fill="#FFFFFF" stroke="#14181F" stroke-width="1.5"/><text x="366" y="430" text-anchor="middle" font-size="8.5" font-weight="900" fill="#14181F">Node 2: FL_KNEE</text><text x="366" y="444" text-anchor="middle" font-size="7.2" font-weight="800" fill="#4A5568">120 Ω OFF</text><rect x="422" y="414" width="88" height="44" rx="4" fill="#FFFFFF" stroke="#14181F" stroke-width="1.5"/><text x="466" y="430" text-anchor="middle" font-size="8.5" font-weight="900" fill="#14181F">Node 3: FR_ABD</text><text x="466" y="444" text-anchor="middle" font-size="7.2" font-weight="800" fill="#4A5568">120 Ω OFF</text><rect x="522" y="414" width="88" height="44" rx="4" fill="#FFFFFF" stroke="#14181F" stroke-width="1.5"/><text x="566" y="430" text-anchor="middle" font-size="8.5" font-weight="900" fill="#14181F">Node 4: FR_HIP</text><text x="566" y="444" text-anchor="middle" font-size="7.2" font-weight="800" fill="#4A5568">120 Ω OFF</text><rect x="622" y="414" width="88" height="44" rx="4" fill="#EBF4FC" stroke="#0058A3" stroke-width="2.0"/><text x="666" y="430" text-anchor="middle" font-size="8.5" font-weight="900" fill="#14181F">Node 5: FR_KNEE</text><text x="666" y="444" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1A7F4B">120 Ω ON ✓</text>
+
+        <!-- CAN2 Row -->
+        <text x="26" y="498" font-size="9.5" font-weight="900" fill="#0058A3">CAN2 (REAR)</text>
+        <text x="26" y="511" font-size="7.5" font-weight="800" fill="#1A7F4B">60 Ω Check</text>
+        <line x1="108" y1="498" x2="720" y2="498" stroke="#C88A1E" stroke-width="2.6"/>
+        <line x1="108" y1="506" x2="720" y2="506" stroke="#1A7F4B" stroke-width="2.6"/>
+        <rect x="122" y="480" width="88" height="44" rx="4" fill="#FFFFFF" stroke="#14181F" stroke-width="1.5"/><text x="166" y="496" text-anchor="middle" font-size="8.5" font-weight="900" fill="#14181F">Node 6: RL_ABD</text><text x="166" y="510" text-anchor="middle" font-size="7.2" font-weight="800" fill="#4A5568">120 Ω OFF</text><rect x="222" y="480" width="88" height="44" rx="4" fill="#FFFFFF" stroke="#14181F" stroke-width="1.5"/><text x="266" y="496" text-anchor="middle" font-size="8.5" font-weight="900" fill="#14181F">Node 7: RL_HIP</text><text x="266" y="510" text-anchor="middle" font-size="7.2" font-weight="800" fill="#4A5568">120 Ω OFF</text><rect x="322" y="480" width="88" height="44" rx="4" fill="#FFFFFF" stroke="#14181F" stroke-width="1.5"/><text x="366" y="496" text-anchor="middle" font-size="8.5" font-weight="900" fill="#14181F">Node 8: RL_KNEE</text><text x="366" y="510" text-anchor="middle" font-size="7.2" font-weight="800" fill="#4A5568">120 Ω OFF</text><rect x="422" y="480" width="88" height="44" rx="4" fill="#FFFFFF" stroke="#14181F" stroke-width="1.5"/><text x="466" y="496" text-anchor="middle" font-size="8.5" font-weight="900" fill="#14181F">Node 9: RR_ABD</text><text x="466" y="510" text-anchor="middle" font-size="7.2" font-weight="800" fill="#4A5568">120 Ω OFF</text><rect x="522" y="480" width="88" height="44" rx="4" fill="#FFFFFF" stroke="#14181F" stroke-width="1.5"/><text x="566" y="496" text-anchor="middle" font-size="8.5" font-weight="900" fill="#14181F">Node 10: RR_HIP</text><text x="566" y="510" text-anchor="middle" font-size="7.2" font-weight="800" fill="#4A5568">120 Ω OFF</text><rect x="622" y="480" width="88" height="44" rx="4" fill="#EBF4FC" stroke="#0058A3" stroke-width="2.0"/><text x="666" y="496" text-anchor="middle" font-size="8.5" font-weight="900" fill="#14181F">Node 11: RR_KNEE</text><text x="666" y="510" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1A7F4B">120 Ω ON ✓</text>
+    </svg>
+      </div>
+
+      <div class="pinout-duo">
+        <div>
+          <div class="col-h">TEENSY 4.1 EXACT PINOUT (<code>firmware/include/config.h</code>)</div>
+          <table class="mini-table">
+            <tr><th>Teensy Pin</th><th>Signal</th><th>Connects To</th></tr>
+            <tr><td><code>Pin 22 / 23</code></td><td>CAN1 TX / RX</td><td>SN65HVD230 #1 CTX / CRX (Front 0–5)</td></tr>
+            <tr><td><code>Pin 1 / 0</code></td><td>CAN2 TX / RX</td><td>SN65HVD230 #2 CTX / CRX (Rear 6–11)</td></tr>
+            <tr><td><code>Pin 2</code></td><td>ESTOP_IN</td><td>E-Stop Aux NC Contact ↔ GND (Pullup)</td></tr>
+            <tr><td><code>3.3V / GND</code></td><td>Logic Power</td><td>SN65HVD230 #1 &amp; #2 VCC (<b>NEVER 5V!</b>)</td></tr>
+            <tr><td><code>Pin 4 / 13</code></td><td>Buzzer / LED</td><td>Optional 3.3V Piezo / SafetyState LED</td></tr>
+            <tr><td><code>Micro-USB</code></td><td>COBS Bridge</td><td>Pi 5 USB-A (Data + 5V; cut VUSB if VIN)</td></tr>
+          </table>
+        </div>
+        <div>
+          <div class="col-h">BNO086 IMU → RASPBERRY PI 5 (I2C1 @ 400 kHz)</div>
+          <table class="mini-table">
+            <tr><th>BNO086</th><th>Pi 5 Header</th><th>Function / Notes</th></tr>
+            <tr><td><code>VIN / 3V3</code></td><td>Pin 1 (3.3V)</td><td>Logic &amp; sensor power (Qwiic Red)</td></tr>
+            <tr><td><code>GND</code></td><td>Pin 6 (GND)</td><td>Ground reference (Qwiic Black)</td></tr>
+            <tr><td><code>SDA</code></td><td>Pin 3 (GPIO 2)</td><td>I2C1_SDA (Qwiic Blue) • Addr <code>0x4A</code></td></tr>
+            <tr><td><code>SCL</code></td><td>Pin 5 (GPIO 3)</td><td>I2C1_SCL (Qwiic Yellow) • PS0/PS1=LOW</td></tr>
+          </table>
+          <div class="warn-strip" style="margin-top:2.2mm;"><b>Double-Check Polarity:</b> Reverse DC+/DC− on an XT30 instantly destroys an MKS XDrive Mini! Verify every connector with a multimeter before plugging in.</div>
+        </div>
+      </div>
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>Phase 2B — Full Wiring & Pinout Specification (Step 15) • electronics/WIRING.md</span>
+      <span>Page 17 of 18</span>
+    </div>
+    
+    </section>
+    
+    <section class="page">
+      
+    <div class="page-header">
+      <div class="ph-left">
+        <span class="phase-pill pill-green">PHASE 2C — COMMISSIONING CHECKLIST</span>
+        <span class="ph-title">Pre-Power Safety Audit, Bring-Up & First Stand-Up</span>
+      </div>
+      <div class="ph-num">18</div>
+    </div>
+    
+      <div class="section-intro">Print and check off <b>every single box in strict order</b> before ever connecting the 6S LiPo battery or arming the robot on the floor! Place the robot on a padded stand with all 4 legs hanging free for Stages 1–6.</div>
+
+      <div class="checklist-grid">
+        <div class="chk-section">
+          <div class="chk-sec-head sh-red">1. POWER-OFF CONTINUITY &amp; POLARITY AUDIT (BATTERY DISCONNECTED)</div>
+          <div class="chk-item"><span class="chk-box"></span><div><b>Visual Polarity Audit:</b> Verify every XT90-S, XT30, PDB pad, 1000 µF cap (<code>−</code> stripe → GND), SMBJ28A TVS (cathode band → <code>+24V</code>), and UBEC in/out polarity.</div></div>
+          <div class="chk-item"><span class="chk-box"></span><div><b>Main 24V Bus Short Check:</b> Probe across PDB <code>24V+</code> and <code>GND</code> in Ω mode — capacitance charges upward to <b>&gt; 10 kΩ</b>. <b>STOP</b> if &lt; 100 Ω!</div></div>
+          <div class="chk-item"><span class="chk-box"></span><div><b>Logic Rail Short Check:</b> Probe UBEC <code>5V ↔ GND</code> (Pi 5 unplugged) → <b>&gt; 1 kΩ</b>. Probe Teensy <code>3.3V ↔ GND</code> → <b>&gt; 500 Ω</b>.</div></div>
+          <div class="chk-item"><span class="chk-box"></span><div><b>Dual-CAN Termination Check (Power OFF):</b> Measure <code>CAN1_H ↔ CAN1_L</code> = <b>60 Ω ± 3 Ω</b> AND <code>CAN2_H ↔ CAN2_L</code> = <b>60 Ω ± 3 Ω</b>.</div></div>
+        </div>
+
+        <div class="chk-section">
+          <div class="chk-sec-head sh-orange">2. ISOLATED 5 V UBEC, LOGIC &amp; E-STOP TEST (MOTOR XT30s UNPLUGGED)</div>
+          <div class="chk-item"><span class="chk-box"></span><div><b>UBEC Voltage Verification (Pi 5 UNPLUGGED!):</b> Feed 24.0 V / 0.5 A current-limited bench PSU → confirm USB-C breakout reads exactly <b>5.00 V – 5.15 V</b> with correct polarity before plugging Pi 5.</div></div>
+          <div class="chk-item"><span class="chk-box"></span><div><b>Pi 5, Teensy &amp; IMU Check:</b> Boot Pi 5 + Teensy 4.1 (<code>pio run -e full_12dof_bridge -t upload</code>). Confirm Teensy LED blinks slowly (<code>DISARMED</code>) and <code>sudo i2cdetect -y 1</code> detects BNO086 at <b>0x4a</b>.</div></div>
+          <div class="chk-item"><span class="chk-box"></span><div><b>Hardware E-Stop Cut Test:</b> Slap the red 22 mm mushroom switch → confirm 70 A relay clicks open immediately AND Teensy LED switches to rapid strobe (<code>ESTOP</code>). Twist to release.</div></div>
+        </div>
+
+        <div class="chk-section">
+          <div class="chk-sec-head sh-blue">3. ONE-BY-ONE XT30 SMOKE TEST &amp; 12-DOF ZERO CALIBRATION</div>
+          <div class="chk-item"><span class="chk-box"></span><div><b>One-by-One FOC Bring-Up (24.0 V, 2.0 A PSU Limit):</b> Plug in <b>one</b> MKS XDrive Mini XT30 at a time (~40–60 mA idle each; ~0.6 A total for 12). Verify telemetry reports <code>active_mask == 0x0FFF</code> and <code>fault_mask == 0x0000</code>.</div></div>
+          <div class="chk-item"><span class="chk-box"></span><div><b>Joint Sign Audit (Motors DISARMED):</b> Move all 12 joints by hand: Abduction leftward = <code>+q0</code>, Thigh backward = <code>+q1</code>, Knee tucking = <code>−q2</code>. Fix any inverted sign in <code>JOINT_CFG[i].dir</code>.</div></div>
+          <div class="chk-item"><span class="chk-box"></span><div><b>Crouched Home Zeroing &amp; IMU Level:</b> Seat robot flat in crouched home pose (<code>[0, +0.70, -1.40]</code>), record/save <code>zero_turns</code>, confirm all 4 legs match within ±0.02 rad, and run <code>imu.tare_level()</code>.</div></div>
+        </div>
+
+        <div class="chk-section">
+          <div class="chk-sec-head sh-green">4. 6S LIPO HANDOVER, FIRST CROUCH &amp; PROGRESSIVE STAND-UP</div>
+          <div class="chk-item"><span class="chk-box"></span><div><b>Battery Handover:</b> Disconnect bench PSU, confirm E-stop is <b>PRESSED</b>, plug in balanced 6S LiPo via <b>XT90-S</b> (3.85–4.20 V/cell), twist E-stop to release, and verify <code>bus_voltage = 22.0–25.2 V</code>.</div></div>
+          <div class="chk-item"><span class="chk-box"></span><div><b>Air Test on Stand (Half Gains):</b> Run <code>python -m quadruped.teleop --port /dev/ttyACM0 --no-imu</code>. Test <code>1</code> (Sit) → <code>e</code> (Arm) → <code>2</code> (Stand) → <code>3</code> (Trot diagonal pairs FL+RR / FR+RL).</div></div>
+          <div class="chk-item"><span class="chk-box"></span><div><b>First Ground Stand (High-Traction Mat + Loose Overhead Tether):</b> Nominal gains (<code>KP=32/35/35, KD=1.1/1.2/1.2</code>). Start in <code>SIT</code>, press <code>e</code> → <code>2</code> (Stand, ~4–8 A draw, 0.30 m height). Enable IMU leveling (<code>i</code>) before in-place trot!</div></div>
+        </div>
+      </div>
+
+      <div class="signoff-bar">
+        <span><b>BUILDER SIGN-OFF:</b> _______________________</span>
+        <span><b>DATE:</b> ____ / ____ / ______</span>
+        <span><b>FIRST STAND V_BUS:</b> ______ V</span>
+      </div>
+      
+    <div class="page-footer">
+      <span>QUADRUPED QDD — 12-DOF LEAN DIY ASSEMBLY MANUAL</span>
+      <span>Phase 2C — Pre-Power & Commissioning Sign-Off</span>
+      <span>Page 18 of 18</span>
+    </div>
+    
+    </section>
+    
+</body>
+</html>
